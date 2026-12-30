@@ -769,7 +769,9 @@ const KIND = {vuelo:"Día de vuelo",fuera:"Fuera de casa",blanco:"Día B (blanco
 /* Plan: rutinas de Coke (Focus Training). Día 1 = lunes 9 de noviembre de 2026 (se reinició ese día); cada semana son
    7 días corridos desde el día 1 (lunes a domingo). Cada rutina avanza un nivel (1 a 4 de Coke) cada vez que se hace, no por fecha:
    si los vuelos impiden una sesión, el bloque se alarga hasta completar las 4 de cada rutina. */
-const PLAN_START = "2026-11-09", COKE_WEEKS = 4;
+const PLAN_START0 = "2026-11-09", COKE_WEEKS = 4;
+/* El inicio del bloque se puede cambiar desde la app ("Iniciar nuevo bloque"); se guarda en S.cfg.block */
+let PLAN_START = PLAN_START0;
 let PLAN_END = "2026-12-06", PLAN_WEEKS = 4;
 const W_START = 95.3, W_GOAL = 86;
 const BASE_W = {"2026-08-10":95.3,"2026-09-15":96.6};
@@ -948,6 +950,7 @@ function rebuild(){
   duties.sort((a,b) => a.s-b.s);
   lastKey = Object.keys(m).sort().at(-1) || "";
   PLAN = {};
+  PLAN_START = (S.cfg.block && /^\d{4}-\d{2}-\d{2}$/.test(S.cfg.block.start||"")) ? S.cfg.block.start : PLAN_START0;
   const cnt = {INF:0, SUP:0, FB:0, CIR:0};
   let tail = [], ws = PLAN_START, guard = 0;
   while (Object.values(cnt).some(c => c<COKE_WEEKS) && guard++ < 12){
@@ -965,6 +968,26 @@ function rebuild(){
     ws = addD(ws,7);
   }
   PLAN_END = addD(ws,-1); PLAN_WEEKS = weekOf(PLAN_END);
+  /* Mantención: después del bloque el plan sigue, con las 4 rutinas en su último nivel, hasta 4 semanas
+     más allá de hoy o de la programación cargada. Las semanas muy antiguas se saltan para no recalcular de más. */
+  const t0 = today(), horizon = [addD(t0,28), addD(lastKey||t0,7)].sort().at(-1);
+  let skip = Math.max(0, Math.floor(diffD(ws, addD(t0,-42))/7)); ws = addD(ws, 7*skip); tail = [];
+  for (let g=0; ws<=horizon && g<80; g++, ws = addD(ws,7)){
+    const wk = Array.from({length:7}, (_,i) => addD(ws,i));
+    const cls = {}; wk.forEach(s => cls[s] = dayCls(s));
+    const asg = bestWeek(wk, ["INF","SUP","FB","CIR","C2"], cls, {}, tail);
+    wk.forEach(s => {
+      const k = asg[s] || (cls[s].c==="X" && info(s).type==="vuelo" ? "P" : "R");
+      PLAN[s] = Object.assign({s, key:k, orig:k, cls:cls[s].c, sleep:cls[s].sleep, maint:true}, ROUT[k] ? {cw:COKE_WEEKS} : {});
+    });
+    tail = wk.slice(-3).map(s => [s, PLAN[s].key]);
+  }
+}
+/* Etiqueta de la semana: dentro del bloque o en mantención */
+function wkLabel(s){
+  if (s<PLAN_START) return "Antes del bloque";
+  if (s<=PLAN_END) return `Semana ${weekOf(s)} de ${PLAN_WEEKS}`;
+  return `Mantención · semana ${Math.floor(diffD(addD(PLAN_END,1),s)/7)+1}`;
 }
 
 /* Presentación en la hora local del aeropuerto de salida; término en la del último aeropuerto */
@@ -983,7 +1006,7 @@ const hr = d => +fHour.format(d);
 function sleepOpp(s){
   const i = info(s), pv = info(addD(s,-1));
   if (i.type==="vuelo" && ymd(i.duty.s)!==s) return 0;
-  let bed = T(addD(s,-1), "19:00");
+  let bed = TL(addD(s,-1), "19:00", "SCL");
   if (pv.type==="vuelo" && arrOf(pv.duty).getTime()+RC().wind*6e4 > bed.getTime()) bed = new Date(arrOf(pv.duty).getTime()+RC().wind*6e4);
   const td = i.type==="vuelo" ? i.duty : null;
   if (td){
@@ -994,7 +1017,7 @@ function sleepOpp(s){
   }
   const cap = {blanco:"08:00", guardia:"08:00", reunion: i.hs ? `${String(Math.max(0,+i.hs.slice(0,2)-1)).padStart(2,"0")}:30` : "10:00"}[i.type];
   if (!cap) return 8;
-  return Math.max(0, Math.min(8, (T(s, cap) - bed)/36e5));
+  return Math.max(0, Math.min(8, (TL(s, cap, "SCL") - bed)/36e5));
 }
 function dayCls(s){
   const i = info(s), pv = info(addD(s,-1)), sl = sleepOpp(s);
@@ -1545,10 +1568,10 @@ function weekStats(ws){
 function weekCloseHtml(){
   const t = today(), w0 = weekStart(t), k = diffD(w0,t); let ws = null;
   if (k===6) ws = w0; else if (k===0) ws = addD(w0,-7);
-  if (!ws || ws<PLAN_START || ws>PLAN_END || (k===0 && S.weeks[ws]?.done)) return "";
+  if (!ws || ws<PLAN_START || (k===0 && S.weeks[ws]?.done)) return "";
   const st = weekStats(ws), wk = S.weeks[ws] || {};
   return `<div class="card" data-w="${ws}">
-    <h3>Cierre de la semana ${weekOf(ws)} <small>${sh(ws)} al ${sh(addD(ws,6))}</small></h3>
+    <h3>Cierre: ${wkLabel(ws).toLowerCase()} <small>${sh(ws)} al ${sh(addD(ws,6))}</small></h3>
     <div class="close-stats">
       <div class="kpi"><span>Sesiones</span><b>${st.c.toLocaleString("es-CL")}/${st.p}</b></div>
       <div class="kpi"><span>Hábitos</span><b>${st.hp}%</b></div>
@@ -1606,7 +1629,9 @@ const DEF_REST = {sleepH:8, prep:120, bed:"23:00", wind:45, trainAt:"10:00", hom
 /* Llegada a casa (o al hotel si pernoctas fuera) después de aterrizar */
 const arrOf = d => addM(d.e, lastDest(d)==="SCL" ? RC().home : RC().hotel);
 const RC = () => Object.assign({}, DEF_REST, (S.cfg && S.cfg.rest) || {});
-const at = (s,t) => new Date(`${s}T${t}:00-03:00`);
+/* Hora de pared en Santiago -> instante real. Respeta el cambio de horario de Chile (UTC-3 en verano, UTC-4 en invierno). */
+const _atC = new Map();
+const at = (s,t) => { const k = s+t; let v = _atC.get(k); if (!v){ v = TL(s, t, "SCL"); if (_atC.size > 20000) _atC.clear(); _atC.set(k, v); } return new Date(v.getTime()); };
 const addM = (d,m) => new Date(d.getTime()+m*6e4);
 const maxD = (a,b) => a>b ? a : b, minD = (a,b) => a<b ? a : b;
 const tt = d => fTime.format(d);
@@ -1753,7 +1778,10 @@ function ringHtml(r){
 }
 function readyCard(s){
   const r = readiness(s), p = planned(s), [l,c] = LV[r.lvl], tw = trainWin(s,p), n1 = night(s), recs = [], bl = info(s).type==="blanco";
-  if (isTrain(p) && p.auto!=="out"){
+  const rs = getDay(s), svl = (rs.sv||[]).filter(x => x.min>=15);
+  if (isTrain(p) && p.auto!=="out" && (rs.st==="hecha" || rs.st==="parcial" || svl.length)){
+    recs.push(["ok", rs.st ? `${p.name}: ${LBL[rs.st].toLowerCase()}${rs.min?`, ${rs.min} min`:""}. Ahora toca recuperar: come proteína y cuida la hora de acostarte.` : `Ya registraste ${svl.map(x => svType(x.type).toLowerCase()).join(" y ")} en Strava hoy. Cuida la hora de acostarte.`]);
+  } else if (isTrain(p) && p.auto!=="out"){
     if (tw.none) recs.push(["warn", `No cabe una sesión de ${tw.D} min sin quitarle horas al sueño o al servicio. Haz una versión de 20-25 min o cambia a recuperación activa.`, true]);
     else if (r.lvl==="low") recs.push(["warn", `Recuperación baja. Si entrenas, hazlo a RPE 5-6 entre ${tt(tw.a)} y ${tt(tw.b)}, o cambia a recuperación activa.`, true]);
     else recs.push(["ok", `Entrena entre ${tt(tw.a)} y ${tt(tw.b)}: no choca con tu sueño ni con el servicio.`]);
@@ -1841,11 +1869,14 @@ function vInicio(){
     </div>
   </header>
   ${pre}
+  ${(() => { const nm = lastKey ? nextM(lastKey.slice(0,7)) : t.slice(0,7), short = !lastKey || lastKey < addD(t,7);
+    return short ? `<div class="card"><div class="rec" style="--c:var(--blue);margin-top:0">${XI.info}<div>${lastKey ? (lastKey < t ? `Tu programación cargada terminó el ${fDM.format(noon(lastKey))}: el plan de sueño y entreno no ve tus vuelos.` : `Tu programación llega hasta el ${fDM.format(noon(lastKey))}.`) : "Aún no cargas tu programación."}<button type="button" class="linkish" data-act="import">Subir PDF de ${monthLabel(nm).toLowerCase()} ›</button></div></div></div>` : ""; })()}
   ${dayPlanCard(t, true)}
   ${readyCard(t)}
   ${mealPlanHtml(t)}
   <div class="card"><div class="chd"><span class="ovl">Próximos 7 días</span><button type="button" class="lnk" data-nav="cal">Agenda${FI.right}</button></div>
     <ul class="gt">${wk}</ul>${LEG}</div>
+  ${bkNag()}
   ${habMini(t)}
   ${dayCloseHtml()}${weekCloseHtml()}`;
 }
@@ -1863,7 +1894,7 @@ function vCal(){
     const we = addD(calWs,6), wn = weekOf(calWs);
     let fl = 0, trn = 0, sl = 0, sn = 0;
     for (let i=0;i<7;i++){ const s = addD(calWs,i), p = planned(s), n = night(s); if (info(s).type==="vuelo") fl++; if (isTrain(p) && p.auto!=="out") trn++; if (n.kind!=="none"){ sl += n.len/60; sn++; } }
-    body = `<div class="wnav"><button type="button" class="iconb" data-act="wk7" data-v="-1" aria-label="Semana anterior">${FI.left}</button><div><b>${range(calWs,we)}</b><small>${wn>=1 && wn<=PLAN_WEEKS ? `Bloque: semana ${wn} de ${PLAN_WEEKS}` : "Fuera del bloque"}</small></div><button type="button" class="iconb" data-act="wk7" data-v="1" aria-label="Semana siguiente">${FI.right}</button></div>
+    body = `<div class="wnav"><button type="button" class="iconb" data-act="wk7" data-v="-1" aria-label="Semana anterior">${FI.left}</button><div><b>${range(calWs,we)}</b><small>${wkLabel(calWs)}</small></div><button type="button" class="iconb" data-act="wk7" data-v="1" aria-label="Semana siguiente">${FI.right}</button></div>
       <div class="card"><div class="kpis3" style="margin-top:0;border-top:0">
         <div style="padding-top:0"><small>Días de vuelo</small><b>${fl}</b></div>
         <div style="padding-top:0"><small>Sesiones</small><b>${trn}</b></div>
@@ -1947,6 +1978,7 @@ function vDes(){
       <li>Tras un servicio nocturno, duerme a oscuras y despierta antes de las 13:00 para no desordenar la noche.</li>
       <li>Fuera de base, si vuelves en menos de 48 h, mantén el horario de Chile.</li>
     </ul></div>
+    ${icsCard()}
     ${restParams()}
   </div>`;
 }
@@ -1987,7 +2019,7 @@ function vDia(s){
     const trn = isTrain(p) && p.auto!=="out", tw = trainWin(s,p);
     const ic = trn ? `<span class="ic ex">${FI.dumb}</span>` : p.key==="P" ? `<span class="ic rest">${FI.walk}</span>` : `<span class="ic rest">${FI.moon}</span>`;
     const bd = trn ? `<span class="bdg ex">Entreno</span>` : `<span class="bdg rest">Descanso</span>`;
-    plan = `<div class="card"><div class="chd"><span class="ovl">Entrenamiento</span><small>Semana ${weekOf(s)} de ${PLAN_WEEKS}, día ${dayOf(s)}</small></div>
+    plan = `<div class="card"><div class="chd"><span class="ovl">Entrenamiento</span><small>${wkLabel(s)}</small></div>
       <div class="pch">${ic}<div><b>${p.name}</b><small>${p.rt ? `${cap(wkTxt(s, ROUT[p.rt]))}.` : esc(p.det)}</small></div>${bd}</div>
       ${trn ? (tw.none ? `<div class="winrow no">${XI.info}<span>Sin ventana segura de ${tw.D} min entre sueño y servicio.</span></div>` : `<div class="winrow">${XI.ok}<span>Ventana sugerida: <b>${tt(tw.a)} a ${tt(tw.b)}</b></span></div>`) : ""}
       <p class="tipline">${esc(adaptFor(s,p))}</p>${an?`<span class="autotag">${an}</span>`:""}
@@ -2014,11 +2046,12 @@ function vEnt(){
   const t = today(), s = entSel || (t<PLAN_START?PLAN_START:t), ws = weekStart(s), wn = weekOf(s), p = planned(s), rec = getDay(s), wk = weekDays(ws);
   const circ = wk.out.map(x => `<button type="button" class="${x.s===s?"sel":""}" data-act="entday" data-v="${x.s}" aria-label="${esc(cap(fDay.format(noon(x.s))))}"><span>${ini(x.s)}</span><i class="cir ${x.st}${x.s===t?" today":""}">${x.ic}</i></button>`).join("");
   const inB = wn>=1 && wn<=PLAN_WEEKS;
-  const head = `<div class="card"><div class="chd"><span class="ovl">${inB?`Semana ${wn} de ${PLAN_WEEKS}`:"Fuera del bloque"}</span><small>${sh(ws)} al ${sh(addD(ws,6))}</small></div>
+  const head = `<div class="card"><div class="chd"><span class="ovl">${wkLabel(s)}</span><small>${sh(ws)} al ${sh(addD(ws,6))}</small></div>
     <div class="pbar" style="margin-top:0"><i style="width:${Math.round(wk.comp/7*100)}%"></i></div><p class="pcap">${wk.comp} de 7 días completados</p>
     <div class="circles">${circ}</div>
     <div class="legend"><span><i style="--c:var(--ex)"></i>Ejercicio</span><span><i style="--c:var(--rest)"></i>Descanso</span><span><i style="--c:var(--fly)"></i>Vuelo</span></div>
-    ${groupsHtml(ws)}</div>`;
+    ${groupsHtml(ws)}
+    ${s>PLAN_END ? `<div class="rec" style="--c:var(--blue)">${XI.info}<div>El bloque de Coke terminó el ${fDM.format(noon(PLAN_END))}: sigues en mantención con el último nivel. ¿Te dio rutinas nuevas o quieres partir de nuevo desde el nivel 1?<button type="button" class="linkish" data-act="newblock">Iniciar nuevo bloque desde hoy ›</button></div></div>` : ""}</div>`;
   const ttl = s===t ? "Plan de hoy" : `Plan del ${wdn(s).toLowerCase()} ${dnum(s)}`;
   let body = "";
   const tr = isTrain(p) && p.auto!=="out", tw = trainWin(s,p);
@@ -2089,7 +2122,7 @@ function ssMin(rt, w){
   }
   return Math.round(t/60/5)*5;
 }
-const wkTxt = (s, r) => `nivel ${rwk(s)} de ${COKE_WEEKS} de Coke, ${r.weeks[rwk(s)-1].toLowerCase()}`;
+const wkTxt = (s, r) => PLAN[s]?.maint ? `mantención en nivel ${COKE_WEEKS} de Coke, ${r.weeks[COKE_WEEKS-1].toLowerCase()}` : `nivel ${rwk(s)} de ${COKE_WEEKS} de Coke, ${r.weeks[rwk(s)-1].toLowerCase()}`;
 
 /* ---------- Detalle de entrenamiento ---------- */
 function vRut(s){
@@ -2118,7 +2151,7 @@ function vRut(s){
       <p class="note" data-laptot>${tot.length ? `Total ${fmtT(sum(tot))}${ptot.length===tot.length ? (sum(tot)<=sum(ptot) ? `, ${fmtT(sum(ptot)-sum(tot))} más rápido que el ${sh(prev[0])}` : `, ${fmtT(sum(tot)-sum(ptot))} más lento que el ${sh(prev[0])}`) : ""}.` : "Usa el cronómetro o escribe cada vuelta. Descanso de 1:30 min entre vueltas."}</p><p class="note"><b>Objetivo de Coke:</b> registrar el mejor tiempo posible manteniendo una buena técnica. El circuito no cambia en las 4 semanas.</p></div>`;
   }
   return `${bar("Detalle de entrenamiento")}<div data-d="${s}"><div class="routine">
-    <div class="rtitle"><h2>${p.name}</h2><p>${cap(fDay.format(noon(s)))}. Semana ${weekOf(s)} de ${PLAN_WEEKS}: ${wkTxt(s,r)}.</p>
+    <div class="rtitle"><h2>${p.name}</h2><p>${cap(fDay.format(noon(s)))}. ${wkLabel(s)}: ${wkTxt(s,r)}.</p>
       <div class="durpill">${FI.timer}<span>Unos <b>${estMin(p.rt,w)} min</b> con calentamiento, activación y ${r.circuit?"1:30 entre vueltas":"90 s entre series"}</span></div></div>
     ${!r.circuit && estMin(p.rt,w)>50 ? `<div class="tipbox">${FI.bulb}<div><p><b>¿Poco tiempo? Hazla en superserie (unos ${ssMin(p.rt,w)} min).</b> Alterna los ejercicios de a dos: una serie de A, una de B y vuelves a A. Cada ejercicio sigue descansando 90 s o más.</p><p>${(()=>{ const out=[]; for (let i=0;i<r.ex.length;i+=2){ const nm = e => Array.isArray(e.n)?e.n[w-1]:e.n; out.push(r.ex[i+1] ? `${nm(r.ex[i])} + ${nm(r.ex[i+1])}` : nm(r.ex[i])); } return out.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>"); })()}</p><p style="color:var(--muted)">Coméntaselo a Coke antes de usarla.</p></div></div>` : ""}
     <div class="card"><h3>Calentamiento</h3><ul class="wlist">${WARM.map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join("")}<li><b>Activación.</b> ${r.act}</li></ul></div>
@@ -2358,6 +2391,7 @@ function vMas(){
     <li><button type="button" data-nav="nut"><span class="ic ex">${FI.apple}</span><span class="tx"><b>Nutrición y hábitos</b><small>Calorías, macros, agua, pasos y sueño</small></span>${chev}</button></li>
   </ul></div>
   ${svCard()}
+  ${icsCard()}
   ${restParams()}
   <div class="card">
     <h3>Comidas frecuentes</h3>
@@ -2371,8 +2405,9 @@ function vMas(){
     </div>
   </div>
   <div class="card">
-    <h3>Bloque actual <small>Semana ${Math.max(1,Math.min(PLAN_WEEKS,weekOf(today()<PLAN_START?PLAN_START:today())))} de ${PLAN_WEEKS}</small></h3>
-    <p class="lead">${cap(fDM.format(noon(PLAN_START)))} al ${fDM.format(noon(PLAN_END))}, con las rutinas de Coke. Hasta 5 sesiones por semana ubicadas según tus vuelos y tu sueño; el bloque termina cuando completas los 4 niveles de cada rutina.</p>
+    <h3>Bloque actual <small>${wkLabel(today())}</small></h3>
+    <p class="lead">${cap(fDM.format(noon(PLAN_START)))} al ${fDM.format(noon(PLAN_END))}, con las rutinas de Coke. Hasta 5 sesiones por semana ubicadas según tus vuelos y tu sueño; el bloque termina cuando completas los 4 niveles de cada rutina. Después el plan sigue en mantención, con el último nivel, hasta que inicies un bloque nuevo.</p>
+    <button type="button" class="btn ghost block" data-act="newblock" style="margin-top:12px">Iniciar nuevo bloque desde hoy</button>
     <ul class="rules">${RULES.map(r=>`<li>${r}</li>`).join("")}</ul>
     <p class="note">Objetivo diario: 2.500 kcal, 200 g de proteína, 75 g de grasas, 2 L de agua (meta inicial de tu nutricionista) y 10.000 pasos. Los 255 g de carbohidratos son lo que queda de las calorías; ajústalo con tu nutricionista.</p>
   </div>
@@ -2610,6 +2645,14 @@ document.addEventListener("click", async e => {
       toast("Comida borrada", () => { S.cfg.meals = {list:prev}; save("cfg","meals"); rerender(true); }); break;
     }
     case "wkclose": { const w = b.closest("[data-w]").dataset.w; S.weeks[w] = Object.assign({}, S.weeks[w], {done:true}); save("weeks", w); toast("Semana cerrada"); break; }
+    case "newblock": {
+      if (!confirm("¿Iniciar un bloque nuevo desde hoy? Hoy pasa a ser el día 1 y las rutinas de Coke vuelven al nivel 1. Lo que ya registraste se mantiene.")) return;
+      S.cfg.block = {start: today()}; save("cfg","block"); rebuild(); calWs = null; entSel = null; toast("Bloque nuevo: hoy es el día 1"); break;
+    }
+    case "icsexp": return icsExport();
+    case "icsopt": { S.cfg.ics = Object.assign({}, ICSC(), {[v]: !ICSC()[v]}); save("cfg","ics"); b.setAttribute("aria-checked", S.cfg.ics[v]); return; }
+    case "svswap": { const car = svDay(s).filter(a => a.min>=20 && SV_CAR[a.type]), min = car.reduce((x,a) => x+a.min, 0);
+      setDayUndo(s, {ov:"C2", st:"hecha", stv:true, min}, "Contada como cardio zona 2"); break; }
     case "svsync": svSync(false); return;
     case "svoff": { if (!confirm("¿Desconectar Strava de este dispositivo? Las actividades ya cargadas se mantienen.")) return; SV = null; svSave(); toast("Strava desconectado"); break; }
     case "wsave": {
@@ -2628,7 +2671,8 @@ document.addEventListener("click", async e => {
     case "mdel": { const prev = S.meds[v]; S.meds[v] = null; save("meds", v); delete S.meds[v]; persistLocal();
       toast("Medición borrada", () => { S.meds[v] = prev; save("meds", v); rerender(true); }); break; }
     case "csv": return saveFile(`flyfit-jorge-${today()}.csv`, buildCsv(), "text/csv");
-    case "bkexp": return saveFile(`flyfit-respaldo-${today()}.json`, JSON.stringify({app:"flyfit", v:1, at:new Date().toISOString(), data:S}), "application/json");
+    case "bkexp": { S.cfg.bk = {last: Date.now()}; save("cfg","bk"); setTimeout(() => rerender(true), 600);
+      return saveFile(`flyfit-respaldo-${today()}.json`, JSON.stringify({app:"flyfit", v:1, at:new Date().toISOString(), data:S}), "application/json"); }
     default: return;
   }
   rerender(true);
@@ -2709,7 +2753,8 @@ const SV_ES = {WeightTraining:"Fuerza", Workout:"Entrenamiento", Crossfit:"Cross
 const svType = t => SV_ES[t] || t;
 const svDay = s => getDay(s).sv || [];
 /* Esfuerzo relativo de Strava en las 48 h previas al día s (días s-2 y s-1) */
-function svLoad(s){ let e = 0; [addD(s,-2), addD(s,-1)].forEach(d => svDay(d).forEach(a => e += a.effort || 0)); return e; }
+/* Sin esfuerzo relativo (Strava gratis o sin pulso) se estima con la duración */
+function svLoad(s){ let e = 0; [addD(s,-2), addD(s,-1)].forEach(d => svDay(d).forEach(a => e += a.effort!=null ? a.effort : (a.min>=15 ? Math.round(a.min*0.5) : 0))); return Math.round(e); }
 async function svToken(){
   if (!SV) return null;
   if (SV.expires_at*1000 > Date.now()+120000) return SV.access_token;
@@ -2734,7 +2779,14 @@ async function svSync(quiet){
     const a = await r.json().catch(() => []);
     if (r.status===401){ SV = null; svSave(); throw new Error("Strava cerró la sesión. Vuelve a conectar."); }
     if (!r.ok) throw new Error(a.error || "No se pudieron leer tus actividades.");
-    const by = {}; a.forEach(x => { const d = ymd(new Date(x.start)); (by[d] = by[d] || []).push(x); });
+    const fam = x => SV_STR[x.type] ? "f" : SV_CAR[x.type] ? "c" : x.type, keep = [];
+    a.slice().sort((x,y) => x.start<y.start?-1:1).forEach(x => {
+      const k = keep.find(y => fam(y)===fam(x) && Math.abs(new Date(y.start)-new Date(x.start)) < 15*6e4);
+      if (!k) return keep.push(x);
+      const score = z => (z.effort!=null?2:0) + (z.hr?1:0) + z.min/1000;
+      if (score(x) > score(k)) keep[keep.indexOf(k)] = x;
+    });
+    const by = {}; keep.forEach(x => { const d = ymd(new Date(x.start)); (by[d] = by[d] || []).push(x); });
     let n = 0, m = 0;
     for (const [d, list] of Object.entries(by)){
       list.sort((x,y) => x.start<y.start?-1:1);
@@ -2749,8 +2801,14 @@ async function svSync(quiet){
   } catch(e){ if (!quiet) toast(e.message || "No se pudo sincronizar con Strava."); }
   finally { svBusy = false; }
 }
+let SVCFG = null;
+function svCfgCheck(){ if (SVCFG!==null || !ON_WEB || location.protocol==="file:") return; SVCFG = "…"; fetch("/api/strava/status").then(r => r.json()).then(j => { SVCFG = !!j.configured; if (R.v==="mas") rerender(); }).catch(() => { SVCFG = false; }); }
 function svCard(){
   if (!ON_WEB) return "";
+  svCfgCheck();
+  if (!SV && SVCFG===false) return `<div class="card"><div class="chd"><span class="ovl">Strava</span><small>Falta configurar</small></div>
+    <p class="lead" style="margin-top:0">Para conectar Strava falta un paso en Vercel:</p>
+    <ol class="steps"><li>Crea una aplicación en <b>strava.com/settings/api</b> con el dominio <b>${esc(location.host)}</b>.</li><li>En Vercel → flyfit → Settings → Environment Variables agrega <b>STRAVA_CLIENT_ID</b> y <b>STRAVA_CLIENT_SECRET</b>.</li><li>Vuelve a publicar el proyecto y abre esta pantalla de nuevo.</li></ol></div>`;
   if (!SV) return `<div class="card"><div class="chd"><span class="ovl">Strava</span></div>
     <p class="lead" style="margin-top:0">Conecta tu cuenta para traer tus actividades: la app marca las sesiones hechas, guarda duración, pulso y esfuerzo, y los suma al índice de recuperación.</p>
     <a class="btn block" href="/api/strava/auth" style="margin-top:12px;text-align:center;text-decoration:none;background:#FC4C02">Conectar con Strava</a></div>`;
@@ -2760,9 +2818,12 @@ function svCard(){
 }
 function svDayCard(s){
   const l = svDay(s); if (!l.length) return "";
-  return `<div class="card"><div class="chd"><span class="ovl">Strava</span><small>${l.length} ${l.length===1?"actividad":"actividades"}</small></div>
+  const p = planned(s), extra = !isTrain(p) || p.auto==="out" || !svMatch(s, l) && !getDay(s).stv;
+  return `<div class="card"><div class="chd"><span class="ovl">Strava</span><small>${l.length} ${l.length===1?"actividad":"actividades"}${extra && l.some(a=>a.min>=15) ? " · fuera del plan" : ""}</small></div>
     <ul class="gaps">${l.map(a => `<li><span class="gd">${tt(new Date(a.start))}</span><span><b style="color:var(--ink);font-weight:600">${esc(a.name)}</b><br><small style="color:var(--muted)">${svType(a.type)} · ${a.min} min${a.km?` · ${kgFmt(a.km)} km`:""}${a.hr?` · ${a.hr} ppm`:""}</small></span><b style="color:#FC4C02">${a.effort!=null?`${a.effort}`:""}</b></li>`).join("")}</ul>
-    ${l.some(a => a.effort!=null) ? `<p class="hint">El número naranjo es el esfuerzo relativo de Strava.</p>` : ""}</div>`;
+    ${l.some(a => a.effort!=null) ? `<p class="hint">El número naranjo es el esfuerzo relativo de Strava.</p>` : ""}
+    ${(() => { const car = l.filter(a => a.min>=20 && SV_CAR[a.type]), r = getDay(s);
+      return isTrain(p) && p.type==="fuerza" && car.length && !r.st ? `<div class="rec" style="--c:#FC4C02">${XI.info}<div>El plan decía ${esc(p.name.toLowerCase())} y registraste ${esc(svType(car[0].type).toLowerCase())}.<button type="button" class="linkish" data-act="svswap">Contarla como cardio zona 2 ›</button></div></div>` : ""; })()}</div>`;
 }
 /* Vuelta desde Strava: los datos llegan en el fragmento de la URL */
 (function(){
@@ -2775,8 +2836,57 @@ function svDayCard(s){
   } else if (SV && ON_WEB) setTimeout(() => svSync(true), 800);
 })();
 
+/* ===================== Calendario (.ics) ===================== */
+/* Exporta levantarte, servicio, entreno y acostarte de los próximos días, con alarmas, para el calendario del teléfono. */
+const ICS_DEF = {days:14, wake:true, duty:true, train:true, bed:true};
+const ICSC = () => Object.assign({}, ICS_DEF, S.cfg.ics || {});
+const icsT = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+const icsE = x => String(x).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const icsFold = l => { const out = []; let x = l; while (x.length > 74){ out.push(x.slice(0,74)); x = " " + x.slice(74); } out.push(x); return out.join("\r\n"); };
+function icsBuild(){
+  const c = ICSC(), t = today(), ev = [], stamp = icsT(new Date());
+  const add = (uid, a, b, sum, desc, alarm) => ev.push(["BEGIN:VEVENT", `UID:${uid}@flyfit`, `DTSTAMP:${stamp}`, `DTSTART:${icsT(a)}`, `DTEND:${icsT(b)}`,
+    `SUMMARY:${icsE(sum)}`, desc ? `DESCRIPTION:${icsE(desc)}` : null, "TRANSP:TRANSPARENT",
+    alarm!=null ? ["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsE(sum)}`,`TRIGGER:${alarm ? `-PT${alarm}M` : "PT0M"}`,"END:VALARM"].join("\r\n") : null, "END:VEVENT"].filter(Boolean).join("\r\n"));
+  const seen = new Set();
+  for (let i=0; i<c.days; i++){
+    const s = addD(t,i), d0 = at(s,"00:00"), d1 = at(addD(s,1),"00:00"), n0 = night(addD(s,-1)), n1 = night(s), p = planned(s);
+    if (c.wake && n0.kind!=="none" && n0.wake>=d0 && n0.wake<d1 && n0.wake>new Date()) add(`wake-${s}`, n0.wake, addM(n0.wake,10), "FlyFit · Levantarte", `${hDur(n0.wake-n0.bed)} de sueño.`, 0);
+    if (c.duty) duties.filter(d => ymd(d.s)===s && d.e > new Date()).forEach(d => { if (seen.has(d.s.getTime())) return; seen.add(d.s.getTime());
+      add(`duty-${icsT(d.s)}`, d.s, d.e, `FlyFit · Servicio ${chain(d)}`, `Presentación ${startTxt(d)}, término ${endTxt(d)}. Jornada ${hDur(d.e-d.s)}.`, null); });
+    const tw = trainWin(s,p), svl = getDay(s).sv || [];
+    if (c.train && tw && !tw.none && tw.b > new Date() && !svl.length && getDay(s).st!=="hecha") add(`train-${s}`, tw.a, tw.b, `FlyFit · ${p.name}`, `${p.det || ""} Ventana sugerida coordinada con tu sueño y tus vuelos.`.trim(), 30);
+    if (c.bed && n1.kind!=="none" && n1.bed > new Date()) add(`bed-${s}`, n1.bed, addM(n1.bed,15), n1.kind==="pre" ? "FlyFit · Sueño previo al servicio" : "FlyFit · Acostarte", `${hDur(n1.wake-n1.bed)} hasta las ${tt(n1.wake)}${n1.why?`, ajustado por ${n1.why}`:""}.`, 30);
+  }
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FlyFit//Plan//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:FlyFit",...ev,"END:VCALENDAR"].join("\r\n").split("\r\n").map(icsFold).join("\r\n") + "\r\n";
+}
+function icsExport(){
+  const ics = icsBuild(), n = (ics.match(/BEGIN:VEVENT/g)||[]).length;
+  if (!n) return toast("No hay eventos para exportar en los próximos días.");
+  if (ON_WEB && location.protocol==="https:"){
+    const f = document.createElement("form"); f.method = "POST"; f.action = "/api/ics"; f.style.display = "none";
+    const i = document.createElement("textarea"); i.name = "ics"; i.value = ics; f.appendChild(i); document.body.appendChild(f); f.submit(); f.remove();
+  } else saveFile(`flyfit-${today()}.ics`, ics, "text/calendar");
+}
+function icsCard(){
+  const c = ICSC(), sw = (k,l) => `<div class="hsec swrow" style="margin-top:10px"><span>${l}</span><button type="button" class="switch" role="switch" data-act="icsopt" data-v="${k}" aria-checked="${!!c[k]}" aria-label="${l}"><i></i></button></div>`;
+  return `<div class="card"><div class="chd"><span class="ovl">Calendario del teléfono</span><small>Próximos ${c.days} días</small></div>
+    <p class="lead" style="margin-top:0">Agrega tu plan al calendario con alarmas: suena al levantarte y 30 min antes de entrenar y de acostarte. Cuando cambie tu programación, vuelve a exportarlo.</p>
+    ${sw("wake","Levantarte")}${sw("duty","Servicios de vuelo")}${sw("train","Entrenamientos")}${sw("bed","Acostarte")}
+    <button type="button" class="btn block" data-act="icsexp" style="margin-top:14px">Agregar al calendario</button></div>`;
+}
+
+/* Respaldo: en la versión web los datos viven solo en este teléfono; se recuerda respaldar cada 7 días */
+function bkNag(){
+  if (!ON_WEB) return "";
+  const n = Object.keys(S.days).length + Object.keys(S.weights).length; if (n < 3) return "";
+  const last = S.cfg.bk?.last || 0, d = Math.floor((Date.now()-last)/864e5); if (last && d < 7) return "";
+  return `<div class="card"><div class="rec" style="--c:var(--mid);margin-top:0">${XI.info}<div>${last ? `Tu último respaldo fue hace ${d} días.` : "Aún no respaldas tus datos."} En esta versión tus registros viven solo en este teléfono: si lo pierdes o borras Safari, se pierden.<button type="button" class="linkish" data-act="bkexp">Descargar respaldo ahora ›</button></div></div></div>`;
+}
 /* Arranque */
 rebuild(); render(true); showSync();
+/* Uso sin conexión: solo en la versión web (Vercel), nunca dentro de Claude */
+if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost") && ON_WEB) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 setInterval(() => { if (R.v==="inicio") render(false); }, 30000);
 
