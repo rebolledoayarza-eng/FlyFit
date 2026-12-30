@@ -805,6 +805,7 @@ input[type=text],input[type=number],input[type=date],input[type=month],select,te
 /* Fila de cifras sin caja */
 .stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 20px 2px}
 .stats4 b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.1;white-space:nowrap}
+.stats4.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stats4 small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;margin-top:2px}
 /* Semana como lista agrupada */
 .roster.grouped{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);gap:0;padding:2px 0;margin:14px 16px 0;overflow:hidden}
@@ -863,6 +864,66 @@ details.goal2 summary small{color:var(--muted);font-size:.84rem}
 details.goal2 > div{margin-top:12px;font-size:.86rem;color:var(--text)}
 details.goal2 > div small{display:block;color:var(--text);font-size:.86rem}
 details.nums summary{font-size:1.08rem;letter-spacing:-.02em}
+
+/* ===== v4: Descanso, Entreno y Perfil ===== */
+/* Noche */
+.card.night{background:radial-gradient(120% 90% at 100% 0%,rgba(110,140,255,.35) 0%,transparent 55%),linear-gradient(165deg,#1d2c66 0%,#111a42 60%,#0b1230 100%);color:#fff}
+.card.night .ovl{color:#fff} .card.night .chd small{color:rgba(255,255,255,.6)}
+.nt{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin-top:4px}
+.nt small{display:block;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.65)}
+.nt b{display:block;font-size:2.3rem;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.nt .r{text-align:right}
+.nt .nd{text-align:center;padding-bottom:6px}
+.nt .nd b{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.nt .nd small{font-size:.7rem}
+.sbar{position:relative;height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:14px}
+.sbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#7C9CFF,#B7A6FF);animation:grow .9s var(--ease) both .15s;transform-origin:left center}
+.sbar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.75)}
+.nnote{margin:12px 0 0;font-size:.84rem;color:rgba(255,255,255,.72)}
+.nwarn{margin:4px 0 0;font-weight:600;color:#FFB4A3}
+.nchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nchips:empty{display:none}
+.nchips span{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.1);color:#fff}
+.nchips svg{width:13px;height:13px;opacity:.8}
+/* Desplegables de ajustes */
+details.set summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:3px;position:relative;padding-right:28px}
+details.set summary::-webkit-details-marker{display:none}
+details.set summary::after{content:"";position:absolute;right:2px;top:6px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s var(--ease)}
+details.set[open] summary::after{transform:rotate(-135deg);top:10px}
+details.set summary small{font-size:.82rem;color:var(--muted)}
+details.set[open] > :not(summary){animation:rise .35s var(--ease) both}
+details.set .two{margin-top:14px!important}
+details.sub{margin-top:12px}
+details.sub summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:.88rem}
+details.ss > div{margin-top:12px;font-size:.88rem;color:var(--text)}
+details.ss > div p{margin:0 0 8px}
+/* Entreno */
+.gsum{margin:12px 0 0;font-size:.84rem;color:var(--muted)}
+.gsum b{color:var(--ink)}
+.btn.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.btn.go svg{width:14px;height:14px}
+.circles span{font-weight:600}
+.cir{border-radius:12px;border:0;background:var(--card2)}
+.cir.today{box-shadow:0 0 0 2px var(--blue)}
+.cir.rest{background:var(--rest-soft)}
+.chk li{border-top:1px solid var(--hair)}
+.chk .bx{border-radius:7px}
+.exr{border-top:1px solid var(--hair)}
+.gly{border:0}
+.durpill{border-radius:10px}
+/* Perfil */
+.profh{display:flex;align-items:center;gap:14px;margin:10px 20px 0}
+.profh .av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:700;color:#fff;background:linear-gradient(150deg,#2f62c9,#0E2D69)}
+.profh b{display:block;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.profh small{font-size:.86rem;color:var(--muted)}
+.menuc{padding:2px 16px}
+.menu button{border-top:1px solid var(--hair);padding:13px 0}
+.menu li:first-child button{border-top:0}
+.menu .ic{width:34px;height:34px;border-radius:9px}
+.menu .ic svg{width:17px;height:17px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px}
+.mchips span{font-size:.76rem;color:var(--muted);background:var(--card2);padding:4px 9px;border-radius:8px}
+.mchips b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body data-v="inicio">
@@ -2263,8 +2324,7 @@ let desSel = null;
 function restParams(){
   const c = RC(), opt = (arr, v, f=x=>x) => arr.map(x => `<option value="${x}"${String(x)===String(v)?" selected":""}>${f(x)}</option>`).join("");
   const times = (a,b,st) => { const o = []; for (let m=a; m<=b; m+=st){ const h = Math.floor(m/60)%24; o.push(`${String(h).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`); } return o; };
-  return `<div class="card">
-    <div class="chd"><span class="ovl">Parámetros de descanso</span>${XI.gear.replace("<svg ","<svg width=\"16\" height=\"16\" style=\"color:var(--muted)\" ")}</div>
+  return `<details class="card set"><summary><span class="ovl">Parámetros de descanso</span><small>Sueño ${fmtH(c.sleepH)} · levantarte ${fmtH(c.prep/60)} antes · traslado ${fmtH(c.home/60)}</small></summary>
     <p class="lead">Con estos valores se calculan tu hora de acostarte, las siestas y la ventana de entrenamiento. Después de aterrizar se cuenta el traslado a casa (o al hotel) y luego el descanso post vuelo antes de entrenar.</p>
     <div class="two" style="margin-top:12px">
       <div class="fld"><label for="rc-sl">Sueño objetivo</label><select id="rc-sl" data-act="rc" data-v="sleepH">${opt([6.5,7,7.5,8,8.5,9], c.sleepH, fmtH)}</select></div>
@@ -2274,7 +2334,7 @@ function restParams(){
       <div class="fld"><label for="rc-hm">Aterrizaje a casa</label><select id="rc-hm" data-act="rc" data-v="home">${opt([60,90,120,150,180], c.home, x=>fmtH(x/60))}</select></div>
       <div class="fld"><label for="rc-ht">Aterrizaje al hotel</label><select id="rc-ht" data-act="rc" data-v="hotel">${opt([30,45,60,90,120], c.hotel, x=>fmtH(x/60))}</select></div>
       <div class="fld"><label for="rc-po">Descanso post vuelo</label><select id="rc-po" data-act="rc" data-v="post">${opt([0,30,60,90,120,180], c.post, x=>x?fmtH(x/60):"Sin descanso")}</select></div>
-    </div></div>`;
+    </div></details>`;
 }
 function vDes(){
   const t = today(), s = desSel || t, n0 = night(addD(s,-1)), n1 = night(s), rec = getDay(s), n = rec.n || {}, c = RC(), np = napOf(s);
@@ -2285,13 +2345,13 @@ function vDes(){
     return `<li><span class="gd">${wdn(ds)} ${dnum(ds)}</span><span>${ymd(pv.e)===ds ? tt(pv.e) : `${wdn(ymd(pv.e))} ${dnum(ymd(pv.e))}, ${tt(pv.e)}`} → ${tt(d.s)}</span><b class="${gc(h)}">${fmtGap(h)}</b></li>`; }).join("");
   return `${bar("Descanso", moreBtn, true)}<div data-d="${s}">
     <div class="dnav"><button type="button" class="iconb" data-act="desd" data-v="-1" aria-label="Día anterior">${FI.left}</button><b>${s===t?"Hoy":cap(fDay.format(noon(s)))}</b><button type="button" class="iconb" data-act="desd" data-v="1" aria-label="Día siguiente">${FI.right}</button></div>
-    <div class="card">
+    <div class="card night">
       <div class="chd"><span class="ovl">${s===t?"Esta noche":`Noche del ${wdn(s).toLowerCase()} ${dnum(s)}`}</span><small>Objetivo ${fmtH(c.sleepH)}</small></div>
-      ${n1.kind==="none" ? `<p class="warn" style="margin:0">Entre jornadas no queda ventana para dormir. Siesta de 20-30 min donde puedas.</p>` : `
-      <div class="sp"><div><small>${n1.kind==="pre"?"Sueño previo":"Acostarte"}</small><b>${tt(n1.bed)}</b></div><span class="spl">${FI.moon}<i></i>${hDur(n1.wake-n1.bed)}<i></i>${FI.sun}</span><div><small>Levantarte</small><b>${tt(n1.wake)}</b></div></div>
-      <p class="note">${n1.why ? `Ajustado por ${esc(n1.why)}${n1.short?`; quedan ${fmtH(c.sleepH - n1.len/60)} bajo tu objetivo`:""}.` : "Sin vuelos que condicionen esta noche: horario habitual."}</p>`}
-      ${n1.recup ? `<p class="note">Al aterrizar, sueño de recuperación de ${tt(n1.recup.a)} a ${tt(n1.recup.b)}.</p>` : ""}
-      ${np ? `<p class="note">Siesta sugerida de ${tt(np.a)} a ${tt(np.b)}, antes de la jornada de las ${tt(np.d.s)}.</p>` : ""}
+      ${n1.kind==="none" ? `<p class="nwarn">Entre jornadas no queda ventana para dormir. Siesta de 20-30 min donde puedas.</p>` : `
+      <div class="nt"><div><small>${n1.kind==="pre"?"Sueño previo":"Acostarte"}</small><b>${tt(n1.bed)}</b></div><div class="nd"><b>${hDur(n1.wake-n1.bed)}</b><small>de sueño</small></div><div class="r"><small>Levantarte</small><b>${tt(n1.wake)}</b></div></div>
+      <div class="sbar" aria-hidden="true"><i style="width:${Math.min(100, n1.len/600*100).toFixed(1)}%"></i><u style="left:${Math.min(100, c.sleepH*60/600*100).toFixed(1)}%"></u></div>
+      <p class="nnote">${n1.why ? `Ajustado por ${esc(n1.why)}${n1.short?`; quedan ${fmtH(c.sleepH - n1.len/60)} bajo tu objetivo`:""}.` : "Sin vuelos que condicionen esta noche: horario habitual."}</p>`}
+      <div class="nchips">${caf ? `<span>${FI.sun}Cafeína hasta las ${tt(caf)}</span>` : ""}${np ? `<span>${FI.moon}Siesta ${tt(np.a)}–${tt(np.b)}</span>` : ""}${n1.recup ? `<span>${FI.bed}Recuperación ${tt(n1.recup.a)}–${tt(n1.recup.b)}</span>` : ""}</div>
     </div>
     ${readyCard(s)}
     <div class="card">
@@ -2304,10 +2364,9 @@ function vDes(){
     </div>
     <div class="card"><div class="chd"><span class="ovl">Plan de sueño, 7 noches</span><small>Toca un día</small></div>
       <ul class="gt">${Array.from({length:7},(_,i)=>gRow(addD(s,i),"sueno")).join("")}</ul></div>
-    ${gaps ? `<div class="card"><div class="chd"><span class="ovl">Descanso entre jornadas</span><small>Término → presentación</small></div><ul class="gaps">${gaps}</ul>
+    ${gaps ? `<div class="card"><div class="chd"><span class="ovl">Entre jornadas</span><small>Del término a la próxima presentación</small></div><ul class="gaps">${gaps}</ul>
       <p class="note">En rojo, menos de 12 h; en ámbar, menos de 16 h. Esos días la app prioriza el sueño sobre el entrenamiento.</p></div>` : ""}
     <div class="card"><div class="chd"><span class="ovl">Pautas para hoy</span></div><ul class="tips">
-      ${caf ? `<li>Última cafeína antes de las <b>${tt(caf)}</b>, 6 h antes de acostarte.</li>` : ""}
       <li>Termina el entrenamiento al menos 2 h antes de dormir.</li>
       <li>Antes de una presentación temprana, cena liviana y pantalla fuera 30 min antes de acostarte.</li>
       <li>Tras un servicio nocturno, duerme a oscuras y despierta antes de las 13:00 para no desordenar la noche.</li>
@@ -2401,13 +2460,12 @@ function vEnt(){
         return `<li><button type="button" class="${pop(`${s}:ex:${e.id}`)}" data-act="exdone" data-v="${e.id}" aria-pressed="${!!ex[e.id]?.done}"><span class="bx">${CHECK}</span><span><b>${esc(nm)} (${vol})</b><small>${load ? (load==="PC"?"Peso corporal":load) : ""}${r.circuit?" · 5 vueltas":""}</small></span></button></li>`; })
     ].join("");
     body = `<h3 class="sec">${ttl}</h3>
-      <div class="card"><div class="pch"><span class="ic ex" style="width:52px;height:52px">${FI.dumb}</span><div><b>${p.name}</b><small>Semana ${weekOf(s)}: ${wkTxt(s,r)}. Unos ${estMin(p.rt,w)} min.</small></div><span class="bdg ex">Entreno</span></div>
+      <div class="card"><div class="pch"><span class="ic ex" style="width:52px;height:52px">${FI.dumb}</span><div><b>${p.name}</b><small>${cap(wkTxt(s,r))} · unos ${estMin(p.rt,w)} min</small></div><span class="bdg ex">Entreno</span></div>
         ${win}${an(p)}
         <ul class="chk">${items}</ul>
         <p class="tipline">${esc(adaptFor(s,p))}</p>
-      </div>
-      <h3 class="sec">Detalle del entrenamiento</h3>
-      <div class="card" style="padding:4px 16px 14px"><button type="button" class="rowlink" data-nav="rut" data-s="${s}"><span class="play">${FI.play}</span><span class="tx"><b>${r.circuit?"Cronómetro y tiempos por vuelta":"Kilos, esfuerzo y estado"}</b><small>${r.ex.length} ejercicios${r.circuit?", 5 vueltas con 1:30 de descanso":""}</small></span>${chev}</button></div>`;
+        <button type="button" class="btn block big go" data-nav="rut" data-s="${s}">${FI.play}${r.circuit ? "Empezar circuito" : "Empezar rutina"}</button>
+      </div>`;
   } else if (tr){
     body = `<h3 class="sec">${ttl}</h3>
       <div class="card" data-d="${s}"><div class="pch"><span class="ic ex">${p.type==="fuerza"?FI.dumb:FI.walk}</span><div><b>${p.name}</b><small>${esc(p.det)}</small></div><span class="bdg ex">Entreno</span></div>${win}${an(p)}
@@ -2429,7 +2487,7 @@ function groupsHtml(ws){
   for (let i=0;i<7;i++){ const p = planned(addD(ws,i)); if (!isTrain(p) || p.auto==="out") continue; n++;
     if (p.key==="INF") lo++; else if (p.key==="SUP") up++; else if (p.key==="FB"){ lo++; up++; } else ca++; }
   const c = (l,x) => `<span class="gch${x>=2?" ok":""}">${l} ${x}×</span>`;
-  return `<div class="gchips"><span class="gch tot">${n} ${n===1?"sesión":"sesiones"}</span>${c("Piernas",lo)}${c("Torso",up)}${c("Cardio",ca)}</div>`;
+  return `<p class="gsum"><b>${n} ${n===1?"sesión":"sesiones"}</b> · piernas ${lo}× · torso ${up}× · cardio ${ca}×</p>`;
 }
 /* Series y duración estimada con 90 s de descanso */
 const REST_S = 90;
@@ -2486,9 +2544,9 @@ function vRut(s){
       <p class="note" data-laptot>${tot.length ? `Total ${fmtT(sum(tot))}${ptot.length===tot.length ? (sum(tot)<=sum(ptot) ? `, ${fmtT(sum(ptot)-sum(tot))} más rápido que el ${sh(prev[0])}` : `, ${fmtT(sum(tot)-sum(ptot))} más lento que el ${sh(prev[0])}`) : ""}.` : "Usa el cronómetro o escribe cada vuelta. Descanso de 1:30 min entre vueltas."}</p><p class="note"><b>Objetivo de Coke:</b> registrar el mejor tiempo posible manteniendo una buena técnica. El circuito no cambia en las 4 semanas.</p></div>`;
   }
   return `${bar("Detalle de entrenamiento")}<div data-d="${s}"><div class="routine">
-    <div class="rtitle"><h2>${p.name}</h2><p>${cap(fDay.format(noon(s)))}. ${wkLabel(s)}: ${wkTxt(s,r)}.</p>
+    <div class="rtitle"><h2>${p.name}</h2><p>${cap(fDay.format(noon(s)))} · ${cap(wkTxt(s,r))}</p>
       <div class="durpill">${FI.timer}<span>Unos <b>${estMin(p.rt,w)} min</b> con calentamiento, activación y ${r.circuit?"1:30 entre vueltas":"90 s entre series"}</span></div></div>
-    ${!r.circuit && estMin(p.rt,w)>50 ? `<div class="tipbox">${FI.bulb}<div><p><b>¿Poco tiempo? Hazla en superserie (unos ${ssMin(p.rt,w)} min).</b> Alterna los ejercicios de a dos: una serie de A, una de B y vuelves a A. Cada ejercicio sigue descansando 90 s o más.</p><p>${(()=>{ const out=[]; for (let i=0;i<r.ex.length;i+=2){ const nm = e => Array.isArray(e.n)?e.n[w-1]:e.n; out.push(r.ex[i+1] ? `${nm(r.ex[i])} + ${nm(r.ex[i+1])}` : nm(r.ex[i])); } return out.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>"); })()}</p><p style="color:var(--muted)">Coméntaselo a Coke antes de usarla.</p></div></div>` : ""}
+    ${!r.circuit && estMin(p.rt,w)>50 ? `<details class="card set ss"><summary><span class="ovl">¿Poco tiempo? Superserie</span><small>Unos ${ssMin(p.rt,w)} min en vez de ${estMin(p.rt,w)}</small></summary><div><p> Alterna los ejercicios de a dos: una serie de A, una de B y vuelves a A. Cada ejercicio sigue descansando 90 s o más.</p><p>${(()=>{ const out=[]; for (let i=0;i<r.ex.length;i+=2){ const nm = e => Array.isArray(e.n)?e.n[w-1]:e.n; out.push(r.ex[i+1] ? `${nm(r.ex[i])} + ${nm(r.ex[i+1])}` : nm(r.ex[i])); } return out.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>"); })()}</p><p style="color:var(--muted)">Coméntaselo a Coke antes de usarla.</p></div></details>` : ""}
     <div class="card"><h3>Calentamiento</h3><ul class="wlist">${WARM.map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join("")}<li><b>Activación.</b> ${r.act}</li></ul></div>
     <h3 class="sec">Ejercicios <small style="font-size:.78rem;color:var(--muted);font-weight:600">${nDone} de ${r.ex.length}</small></h3>
     <div class="card"><ul class="exl">${rows}</ul></div>
@@ -2727,20 +2785,35 @@ function vMas(){
     [FI.bars,"Seguimiento de tu progreso: peso, entrenamientos, hábitos y medidas."],
     [FI.heart,"Índice de recuperación con la carga de 72 h y tu registro de sueño."]
   ];
+  const ini = "J", mc = Object.entries(months).sort();
+  const row = (ic, cls, b, sm, attr) => `<li><button type="button" ${attr}><span class="ic ${cls}">${ic}</span><span class="tx"><b>${b}</b><small>${sm}</small></span>${chev}</button></li>`;
   return `${bar("Perfil y ajustes")}
-  <div class="card prof"><span class="ic">${FI.user}</span><div><b>Jorge</b><small>Tripulante de cabina, base Santiago</small></div></div>
-  <div class="card" style="padding:4px 16px"><ul class="menu">
-    <li><button type="button" data-nav="prog"><span class="ic blue">${FI.chart}</span><span class="tx"><b>Tu progreso</b><small>Semanas, peso, medidas y adherencia</small></span>${chev}</button></li>
-    <li><button type="button" data-nav="des"><span class="ic sl">${FI.moon}</span><span class="tx"><b>Descanso y sueño</b><small>Plan de sueño, registro y parámetros</small></span>${chev}</button></li>
-    <li><button type="button" data-act="import"><span class="ic fly">${FI.upload}</span><span class="tx"><b>Cargar programación</b><small>${lastKey ? `Cargada hasta el ${fDM.format(noon(lastKey))}` : "Sube el PDF de tu programación"}</small></span>${chev}</button></li>
-    <li><button type="button" data-nav="nut"><span class="ic ex">${FI.apple}</span><span class="tx"><b>Nutrición y hábitos</b><small>Calorías, macros, agua, pasos y sueño</small></span>${chev}</button></li>
+  <div class="profh"><span class="av">${ini}</span><div><b>Jorge</b><small>Tripulante de cabina · base Santiago</small></div></div>
+  ${(() => { const t = today(), wl = wkLabel(t), wn = (wl.match(/\d+/)||["–"])[0], done = Object.values(S.days).filter(r => r.st==="hecha"||r.st==="parcial").length;
+    return `<div class="stats4 c3">${[[wn, /Mantención/.test(wl) ? "semana de mantención" : "semana del bloque"], [lastKey ? `${dnum(lastKey)} ${fMon.format(noon(lastKey)).slice(0,3)}` : "–", "programación hasta"], [done, "sesiones registradas"]].map(([v,l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>`; })()}
+  <h3 class="sec">Tu actividad</h3>
+  <div class="card menuc"><ul class="menu">
+    ${row(FI.chart,"blue","Progreso","Semanas, peso, medidas y adherencia",'data-nav="prog"')}
+    ${row(FI.moon,"sl","Descanso y sueño","Plan de sueño, registro y recuperación",'data-nav="des"')}
+    ${row(FI.apple,"ex","Nutrición y hábitos","Comidas, agua, pasos y calorías",'data-nav="nut"')}
   </ul></div>
-  ${svCard()}
+  <h3 class="sec">Programación</h3>
+  <div class="card menuc"><ul class="menu">
+    ${row(FI.upload,"fly","Cargar programación", lastKey ? `Cargada hasta el ${fDM.format(noon(lastKey))} · calendario o Roster Report en PDF` : "Sube el PDF de tu programación",'data-act="import"')}
+  </ul>${mc.length ? `<div class="mchips">${mc.map(([m,c]) => `<span>${monthLabel(m)} <b>${c}</b></span>`).join("")}</div>` : ""}</div>
+  ${ON_WEB ? `<h3 class="sec">Conexiones</h3>${svCard()}` : ""}
   ${icsCard()}
-  ${restParams()}
+  <h3 class="sec">Entrenamiento</h3>
   <div class="card">
-    <h3>Comidas frecuentes</h3>
-    <p class="lead">Aparecen en Nutrición y suman calorías y proteína con un toque.</p>
+    <div class="chd"><span class="ovl">Bloque actual</span><small>${wkLabel(today())}</small></div>
+    <p class="lead" style="margin-top:0">${cap(fDM.format(noon(PLAN_START)))} al ${fDM.format(noon(PLAN_END))}, con las rutinas de Coke. Después del bloque el plan sigue en mantención hasta que inicies uno nuevo.</p>
+    <button type="button" class="btn ghost block" data-act="newblock" style="margin-top:12px">Iniciar nuevo bloque desde hoy</button>
+    <details class="sub"><summary>Reglas del plan</summary><ul class="rules">${RULES.map(r=>`<li>${r}</li>`).join("")}</ul>
+    <p class="note">Objetivo diario: 2.500 kcal, 200 g de proteína, 75 g de grasas, 2 L de agua (meta inicial de tu nutricionista) y 10.000 pasos. Los 255 g de carbohidratos son lo que queda de las calorías; ajústalo con tu nutricionista.</p></details>
+  </div>
+  <h3 class="sec">Ajustes</h3>
+  ${restParams()}
+  <details class="card set"><summary><span class="ovl">Comidas frecuentes</span><small>Aparecen en Nutrición y suman calorías y proteína con un toque.</small></summary>
     ${ml.length ? `<ul class="list">${ml.map((m,i)=>`<li><span>${esc(m.name)}</span><b>${nf(m.kcal)} kcal</b><span class="delta" style="color:var(--muted)">${nf(m.prot)} g</span><button type="button" class="x" data-act="mealdel" data-v="${i}">Borrar</button></li>`).join("")}</ul>` : `<p class="empty">Todavía no tienes comidas guardadas.</p>`}
     <div class="mform">
       <div class="fld"><label for="mlN">Nombre</label><input id="mlN" type="text" placeholder="Shake de proteína" maxlength="40"></div>
@@ -2748,34 +2821,18 @@ function vMas(){
       <div class="fld"><label for="mlP">Prot. (g)</label><input id="mlP" type="number" inputmode="numeric" min="0"></div>
       <button type="button" class="btn" data-act="mealadd">Agregar comida</button>
     </div>
-  </div>
+  </details>
+  <h3 class="sec">Tus datos</h3>
   <div class="card">
-    <h3>Bloque actual <small>${wkLabel(today())}</small></h3>
-    <p class="lead">${cap(fDM.format(noon(PLAN_START)))} al ${fDM.format(noon(PLAN_END))}, con las rutinas de Coke. Hasta 5 sesiones por semana ubicadas según tus vuelos y tu sueño; el bloque termina cuando completas los 4 niveles de cada rutina. Después el plan sigue en mantención, con el último nivel, hasta que inicies un bloque nuevo.</p>
-    <button type="button" class="btn ghost block" data-act="newblock" style="margin-top:12px">Iniciar nuevo bloque desde hoy</button>
-    <ul class="rules">${RULES.map(r=>`<li>${r}</li>`).join("")}</ul>
-    <p class="note">Objetivo diario: 2.500 kcal, 200 g de proteína, 75 g de grasas, 2 L de agua (meta inicial de tu nutricionista) y 10.000 pasos. Los 255 g de carbohidratos son lo que queda de las calorías; ajústalo con tu nutricionista.</p>
+    <p class="lead" style="margin-top:0">El respaldo guarda todo lo que registras y sirve para pasar tus datos a otro teléfono o a otra versión de la app. El CSV abre en Excel.${S.cfg.bk?.last ? ` Último respaldo: ${fDM.format(new Date(S.cfg.bk.last))}.` : ""}</p>
+    <button type="button" class="btn block" data-act="bkexp" style="margin-top:12px">Exportar respaldo</button>
+    <div class="row2"><label class="btn ghost sm" style="text-align:center;cursor:pointer;display:grid;place-items:center">Importar respaldo<input type="file" accept=".json,application/json" data-act="bkimp" hidden></label><button type="button" class="btn ghost sm" data-act="csv">Descargar CSV</button></div>
   </div>
-  <div class="card">
-    <h3>Programación cargada</h3>
-    <ul class="months">${Object.entries(months).sort().map(([m,c])=>`<li>${monthLabel(m)}<span>${c} días</span></li>`).join("")}</ul>
-    <button type="button" class="btn ghost block" data-act="import">Cargar programación</button>
-  </div>
-  <div class="card">
-    <h3>Respaldo</h3>
-    <p class="lead">El respaldo guarda todo lo que registras y sirve para pasar tus datos a otro teléfono o a otra versión de la app. El CSV abre en Excel.</p>
-    <button type="button" class="btn block" data-act="bkexp" style="margin-top:10px">Exportar respaldo</button>
-    <label class="btn ghost block" style="margin-top:8px;text-align:center;cursor:pointer">Importar respaldo<input type="file" accept=".json,application/json" data-act="bkimp" hidden></label>
-    <button type="button" class="btn ghost block" data-act="csv" style="margin-top:8px">Descargar CSV</button>
-  </div>
-  <div class="card">
-    <h3>En tu pantalla de inicio</h3>
-    <ol class="steps"><li>Abre el link de la app en Safari.</li><li>Toca Compartir y luego Agregar a pantalla de inicio.</li><li>Ponle de nombre FlyFit.</li></ol>
-  </div>
-  <div class="card">
-    <h3>Cómo coordina FlyFit</h3>
-    <ul class="feat">${feat.map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join("")}</ul>
-  </div>`;
+  <h3 class="sec">Ayuda</h3>
+  <details class="card set"><summary><span class="ovl">En tu pantalla de inicio</span><small>Para abrir FlyFit como una app</small></summary>
+    <ol class="steps"><li>Abre el link de la app en Safari.</li><li>Toca Compartir y luego Agregar a pantalla de inicio.</li><li>Ponle de nombre FlyFit.</li></ol></details>
+  <details class="card set"><summary><span class="ovl">Cómo coordina FlyFit</span><small>Qué calcula la app y con qué datos</small></summary>
+    <ul class="feat">${feat.map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join("")}</ul></details>`;
 }
 
 /* ---------- Navegación ---------- */
