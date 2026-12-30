@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0E2D69">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FlyFit</title>
+<meta name="claude:search" content="App personal para tripulantes de cabina que coordina la programación de vuelos con el sueño, el descanso y el entrenamiento. Muestra el día en una línea de 24 horas, la hora de levantarse y acostarse, la ventana para entrenar, un índice de recuperación, la rutina de gimnasio y la nutrición. Parecido a un planificador de turnos con seguimiento de entrenamiento.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="icon" href="icon.png?v=2">
@@ -662,6 +663,267 @@ details.nums summary small{color:var(--muted);font-weight:500;font-size:.76rem}
 .sdot{border-radius:8px} .pmt,.ech,.gch,.durpill,.fpick{border-radius:7px}
 .restbar{border-radius:14px} .wb,.mbtn,.mctl input{border-radius:9px} .face{border-radius:10px}
 
+
+/* ===================== v2: sistema visual profesional =====================
+   Tipografía del sistema (San Francisco en iPhone), jerarquía por tamaño y peso en vez de cajas,
+   superficies sin bordes, avisos como filas y movimiento sobrio al cambiar de pantalla. */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",system-ui,sans-serif;--r:20px;
+  --sh:0 1px 1px rgba(15,31,61,.03),0 6px 20px -6px rgba(15,31,61,.10);--ease:cubic-bezier(.2,.8,.2,1);--hair:color-mix(in srgb,var(--ink) 8%,transparent)}
+body{font-family:var(--font);font-size:16px;letter-spacing:-.011em}
+h1,h2,h3{letter-spacing:-.02em}
+
+/* Superficies */
+.card{border:0;border-radius:var(--r);box-shadow:var(--sh);margin:14px 16px 0;padding:18px 18px 16px}
+.kcard{border:0;border-radius:var(--r);box-shadow:var(--sh);margin:14px 16px 0;padding:16px 18px}
+.kcard b{display:flex;align-items:center;gap:8px;font-size:1rem}
+.kcard b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t);flex:none}
+.tipbox{border:0;border-radius:var(--r);box-shadow:var(--sh);margin:14px 16px 0}
+.drow{border:0;border-radius:18px;box-shadow:var(--sh);padding:14px}
+.drow.now{box-shadow:0 0 0 2px var(--blue),var(--sh)}
+.roster{margin:12px 16px 0;gap:10px}
+.dnav{border:0;box-shadow:var(--sh);border-radius:16px;margin:0 16px}
+.tabsx{border:0;box-shadow:none;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:3px;margin:4px 16px 0}
+.tabsx [aria-pressed="true"]{background:var(--card);box-shadow:0 1px 3px rgba(15,31,61,.12)}
+
+/* Títulos: oración, no mayúsculas espaciadas */
+.card h3{font-size:1.08rem;font-weight:700;letter-spacing:-.02em}
+.ovl{font-size:1.08rem;font-weight:700;letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+.chd{margin-bottom:12px;align-items:baseline}
+.chd small{font-size:.8rem;color:var(--muted)}
+.sec{font-size:1.2rem;font-weight:700;letter-spacing:-.025em;text-transform:none;color:var(--ink);margin:28px 20px 0}
+.sec small{font-size:.8rem;font-weight:500;color:var(--muted)}
+.bar{padding:16px 16px 6px;align-items:flex-end}
+.bar h1{font-size:2rem;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.bar .backb+h1{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;align-self:center}
+.backb,.iconb{border:0;background:var(--card);box-shadow:var(--sh);border-radius:12px}
+.dtitle{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;margin:4px 20px 0}
+.rtitle h2{font-size:1.6rem;font-weight:800;letter-spacing:-.03em}
+.lead,.note{color:var(--muted)}
+.opsg small,.opsr small,.sp small,.hk small,.kpis3 small,.kpi span,.gl small,.dc small{text-transform:none;letter-spacing:0;font-size:.72rem;font-weight:600}
+
+/* Etiquetas y avisos sin cajas de color */
+.pill,.bdg{text-transform:none;letter-spacing:0;font-size:.72rem;font-weight:650;border-radius:7px;padding:2px 8px}
+.rec{background:transparent;border:0;border-top:1px solid var(--hair);border-radius:0;padding:12px 0 0;margin-top:12px;font-size:.88rem;line-height:1.45}
+.rec > svg{width:18px;height:18px}
+.tipline{border-left:0;background:var(--card2);border-radius:12px;color:var(--text)}
+.winrow{border-radius:12px}
+.autotag{border-radius:7px}
+.chip{border:0;background:var(--card2);border-radius:8px}
+.legs li{border-radius:8px}
+
+/* Controles */
+.btn{border-radius:14px;min-height:48px;font-weight:600;font-size:.95rem;transition:transform .15s var(--ease),filter .15s}
+.btn.sm{min-height:40px;border-radius:12px}
+button{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active,label.btn:active{transform:scale(.97)}
+.btn:active{filter:brightness(.95)}
+.seg,.seg5 button,.dchip,.rpe button{border-radius:12px}
+.switch{transition:background .2s var(--ease)}
+.switch i{transition:transform .25s var(--ease)}
+input[type=text],input[type=number],input[type=date],input[type=month],select,textarea{border-radius:12px;border-color:var(--hair);background:var(--card2)}
+.linkish{font-weight:600;padding-top:8px}
+
+/* Cabecera de Hoy */
+.hdr{background:radial-gradient(120% 80% at 90% -20%,rgba(76,132,240,.55) 0%,transparent 60%),linear-gradient(180deg,#0A2257 0%,#0E2D69 55%,#14397f 100%);
+  padding:10px 18px 20px;border-radius:0 0 30px 30px}
+.hrow{justify-content:space-between}
+.hdate2{font-size:.85rem;font-weight:600;opacity:.75}
+.hbtn{border:0;background:rgba(255,255,255,.12)}
+.hello{color:#fff;font-size:2.15rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:10px 0 0}
+.live{background:transparent;border:0;padding:6px 0 0;margin-top:2px;font-size:.84rem;opacity:.85}
+.live i{margin-top:6px}
+.live.on i{animation:pulse 2s ease-in-out infinite}
+.nowc{margin-top:16px;padding:16px 16px 14px;border-radius:22px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nowc .nb{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.nowc .nb > div{min-width:0}
+.nowc small{display:block;font-size:.75rem;font-weight:600;opacity:.7}
+.nowc .t{display:block;font-size:1.08rem;font-weight:700;letter-spacing:-.015em;margin-top:2px;line-height:1.25}
+.nowc .h{display:block;font-size:.82rem;opacity:.75;margin-top:2px}
+.nowc .cd{font-size:1.65rem;font-weight:800;letter-spacing:-.035em;white-space:nowrap;line-height:1}
+.nowc .tl{margin-top:14px;height:10px;background-color:rgba(255,255,255,.10);border:0;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(255,255,255,.16) calc(25% - 1px),rgba(255,255,255,.16) 25%)}
+.nowc .tl .sg{top:2px;bottom:2px}
+.nowc .tl .sg.sleep{background:#8FB0FF} .nowc .tl .sg.duty{background:#B9A8FF} .nowc .tl .sg.train{background:#5EE0A0}
+.nowc .tl .sg.go,.nowc .tl .sg.post,.nowc .tl .sg.nap{background:rgba(255,255,255,.35)} .nowc .tl .sg.act{background:#FFC46B}
+.nowc .tl .nowm{background:#fff;width:3px;border-radius:2px}
+.hk{border-top:0;margin-top:14px;padding-top:0}
+.hk div{border-left:1px solid rgba(255,255,255,.12)}
+.hk b{font-size:1.1rem;letter-spacing:-.02em}
+
+/* Tira de días */
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;scroll-snap-align:start;width:54px;padding:9px 0 8px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);transition:background .25s var(--ease),color .25s,transform .15s}
+.days small{font-size:.68rem;font-weight:600;color:var(--muted)}
+.days b{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.days i{display:flex;gap:3px;height:6px;margin-top:2px}
+.days u{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.days [aria-pressed="true"]{background:var(--navy);color:#fff}
+.days [aria-pressed="true"] small{color:rgba(255,255,255,.7)}
+
+/* Línea de tiempo y agenda */
+.tl{border:0;background-color:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:10px;height:24px}
+.tl.mini{border-radius:6px;height:10px}
+.tlx{margin-top:6px}
+.tleg{margin-top:12px;gap:6px 14px}
+.ag li::before{background:var(--hair)}
+.ag li.past{opacity:.42}
+.ag li.now .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.ag .dot{border-radius:10px}
+.live-tag{font-style:normal;font-size:.66rem;font-weight:700;color:#fff;background:var(--warn);padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+
+/* Recuperación */
+.ring b{font-size:1.6rem;letter-spacing:-.04em}
+.ring small{text-transform:none;letter-spacing:0;font-size:.66rem}
+.rlv{font-size:1.15rem;letter-spacing:-.02em}
+
+/* Barra de pestañas */
+.tabbar{border-top:0;box-shadow:0 -1px 0 var(--hair);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.tabbar button{position:relative;transition:color .2s}
+.tabbar [aria-current="page"] svg{background:none;padding:0;width:22px;height:22px}
+.tabbar [aria-current="page"]::after{content:"";position:absolute;top:-6px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:0 0 3px 3px;background:var(--blue);animation:pop .3s var(--ease)}
+
+/* Movimiento: entradas escalonadas al cambiar de pantalla */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--c0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+#view.enter > *{animation:rise .5s var(--ease) both}
+#view.enter > *:nth-child(2){animation-delay:.04s} #view.enter > *:nth-child(3){animation-delay:.08s} #view.enter > *:nth-child(4){animation-delay:.12s}
+#view.enter > *:nth-child(5){animation-delay:.16s} #view.enter > *:nth-child(6){animation-delay:.2s} #view.enter > *:nth-child(n+7){animation-delay:.24s}
+#view.enter .tl .sg{transform-origin:left center;animation:grow .7s var(--ease) both .15s}
+.ring .va,.kring .va{animation:draw 1.1s var(--ease) both .1s}
+.tl .nowm{animation:pulse 2.4s ease-in-out infinite}
+.toast{border-radius:14px;box-shadow:0 12px 30px -8px rgba(10,20,40,.4)}
+.sheet{border-radius:26px 26px 0 0}
+.sheet-bg:not([hidden]) .sheet{animation:rise .35s var(--ease) both}
+
+/* Modo oscuro */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 0 0 1px rgba(255,255,255,.04)}}
+:root[data-theme="dark"]{--sh:0 0 0 1px rgba(255,255,255,.04)}
+
+/* ===== v3: Agenda y Nutrición ===== */
+/* Fila de cifras sin caja */
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 20px 2px}
+.stats4 b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.1;white-space:nowrap}
+.stats4.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats4 small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;margin-top:2px}
+/* Semana como lista agrupada */
+.roster.grouped{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);gap:0;padding:2px 0;margin:14px 16px 0;overflow:hidden}
+.roster.grouped .drow{box-shadow:none;border-radius:0;background:transparent;padding:14px 16px;border-top:1px solid var(--hair)}
+.roster.grouped li:first-child .drow{border-top:0}
+.roster.grouped .drow.now{box-shadow:none;background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.roster.grouped .drow:active{background:color-mix(in srgb,var(--ink) 4%,transparent);transform:none}
+.legwrap{margin:12px 20px 0}
+/* Mes limpio */
+.mcard{padding:12px 10px 14px}
+.mcard .mgrid{margin:0;gap:2px 0}
+.mgrid .h{font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.mday{border:0;border-radius:14px;background:transparent;min-height:60px;padding:4px 0 6px;gap:1px;box-shadow:none;transition:background .2s var(--ease)}
+.mday .n{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:.95rem;font-weight:600;color:var(--ink)}
+.mday.today .n{background:var(--blue);color:#fff}
+.mday.today{box-shadow:none}
+.mday.sel{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.mday .c{font-size:.58rem;font-weight:700;color:var(--t);letter-spacing:0;min-height:.8em;line-height:1}
+.mday .tb{width:22px;height:3px;border-radius:2px;background:var(--t);margin-top:2px;opacity:.85}
+.mday[style*="--none"] .tb{opacity:0}
+.mday .mk{position:static;width:5px;height:5px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ex) 45%,transparent);margin-top:3px}
+.mday .mk.ok{background:var(--ex)}
+.mday.out{opacity:.32}
+.mcard .mlegend{margin:12px 6px 0;gap:6px 14px}
+.mlegend i{border-radius:2px;height:3px;width:14px}
+.mlegend .dotx{width:6px;height:6px;border-radius:50%;background:var(--ex)}
+/* Anillos de Nutrición */
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.mring{display:flex;flex-direction:column;align-items:center;gap:1px}
+.mring svg{width:56px;height:56px;transform:rotate(-90deg);margin-bottom:6px}
+.mring .tr{stroke:color-mix(in srgb,var(--c) 16%,transparent)} .mring .va{stroke:var(--c);transition:stroke-dashoffset .5s var(--ease);animation:draw 1.1s var(--ease) both .1s}
+.mring b{font-size:.98rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.mring small{font-size:.72rem;color:var(--text);font-weight:600}
+.mring small.u{font-weight:500;color:var(--muted);font-size:.66rem}
+/* Comidas y hábitos */
+.food{padding:4px 16px}
+.fhead .em{width:40px;height:40px;font-size:.85rem;font-weight:700;color:var(--blue);background:var(--blue-soft);border:0}
+.fhead .plus{border-radius:10px}
+.pmt{margin:-2px 0 10px 52px;border:0;background:var(--card2);color:var(--muted);border-radius:8px;padding:5px 10px;font-weight:600}
+.pmt.on{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.pmt svg{vertical-align:-1px}
+.addfood{border:0;background:var(--card2);border-radius:12px}
+.wb{border:0;background:var(--card2);border-radius:12px;padding:10px 4px}
+.wb:active{background:var(--blue-soft)}
+.hsec.beb{border-top:1px solid var(--hair);padding-top:14px}
+.hsec.beb .mbtn.p{white-space:nowrap}
+.hlist .hsec{margin-top:0;padding:14px 0;border-top:1px solid var(--hair)}
+.hlist .hsec:first-child{border-top:0;padding-top:2px}
+.hlist .rowlink{border:0;background:transparent;border-top:1px solid var(--hair);border-radius:0;margin:0;padding:14px 0 2px}
+.mbtn{border:0;background:var(--card2)}
+details.goal2 summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}
+details.goal2 summary::-webkit-details-marker{display:none}
+details.goal2 summary::after{content:"Ver pauta y acuerdos";color:var(--blue);font-weight:600;font-size:.84rem;margin-top:6px}
+details.goal2[open] summary::after{content:"Ocultar"}
+details.goal2 summary small{color:var(--muted);font-size:.84rem}
+details.goal2 > div{margin-top:12px;font-size:.86rem;color:var(--text)}
+details.goal2 > div small{display:block;color:var(--text);font-size:.86rem}
+details.nums summary{font-size:1.08rem;letter-spacing:-.02em}
+
+/* ===== v4: Descanso, Entreno y Perfil ===== */
+/* Noche */
+.card.night{background:radial-gradient(120% 90% at 100% 0%,rgba(110,140,255,.35) 0%,transparent 55%),linear-gradient(165deg,#1d2c66 0%,#111a42 60%,#0b1230 100%);color:#fff}
+.card.night .ovl{color:#fff} .card.night .chd small{color:rgba(255,255,255,.6)}
+.nt{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin-top:4px}
+.nt small{display:block;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.65)}
+.nt b{display:block;font-size:2.3rem;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.nt .r{text-align:right}
+.nt .nd{text-align:center;padding-bottom:6px}
+.nt .nd b{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.nt .nd small{font-size:.7rem}
+.sbar{position:relative;height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:14px}
+.sbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#7C9CFF,#B7A6FF);animation:grow .9s var(--ease) both .15s;transform-origin:left center}
+.sbar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.75)}
+.nnote{margin:12px 0 0;font-size:.84rem;color:rgba(255,255,255,.72)}
+.nwarn{margin:4px 0 0;font-weight:600;color:#FFB4A3}
+.nchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nchips:empty{display:none}
+.nchips span{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.1);color:#fff}
+.nchips svg{width:13px;height:13px;opacity:.8}
+/* Desplegables de ajustes */
+details.set summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:3px;position:relative;padding-right:28px}
+details.set summary::-webkit-details-marker{display:none}
+details.set summary::after{content:"";position:absolute;right:2px;top:6px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s var(--ease)}
+details.set[open] summary::after{transform:rotate(-135deg);top:10px}
+details.set summary small{font-size:.82rem;color:var(--muted)}
+details.set[open] > :not(summary){animation:rise .35s var(--ease) both}
+details.set .two{margin-top:14px!important}
+details.sub{margin-top:12px}
+details.sub summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:.88rem}
+details.ss > div{margin-top:12px;font-size:.88rem;color:var(--text)}
+details.ss > div p{margin:0 0 8px}
+/* Entreno */
+.gsum{margin:12px 0 0;font-size:.84rem;color:var(--muted)}
+.gsum b{color:var(--ink)}
+.btn.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.btn.go svg{width:14px;height:14px}
+.circles span{font-weight:600}
+.cir{border-radius:12px;border:0;background:var(--card2)}
+.cir.today{box-shadow:0 0 0 2px var(--blue)}
+.cir.rest{background:var(--rest-soft)}
+.chk li{border-top:1px solid var(--hair)}
+.chk .bx{border-radius:7px}
+.exr{border-top:1px solid var(--hair)}
+.gly{border:0}
+.durpill{border-radius:10px}
+/* Perfil */
+.profh{display:flex;align-items:center;gap:14px;margin:10px 20px 0}
+.profh .av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:700;color:#fff;background:linear-gradient(150deg,#2f62c9,#0E2D69)}
+.profh b{display:block;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.profh small{font-size:.86rem;color:var(--muted)}
+.menuc{padding:2px 16px}
+.menu button{border-top:1px solid var(--hair);padding:13px 0}
+.menu li:first-child button{border-top:0}
+.menu .ic{width:34px;height:34px;border-radius:9px}
+.menu .ic svg{width:17px;height:17px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px}
+.mchips span{font-size:.76rem;color:var(--muted);background:var(--card2);padding:4px 9px;border-radius:8px}
+.mchips b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body data-v="inicio">
@@ -681,15 +943,15 @@ details.nums summary small{color:var(--muted);font-weight:500;font-size:.76rem}
 <script>
 const $ = q => document.querySelector(q);
 const TZ = "America/Santiago";
-const AP = {SCL:"Santiago",MVD:"Montevideo",CPO:"Copiapó",MHC:"Castro",ANF:"Antofagasta",PMC:"Puerto Montt",IQQ:"Iquique",ZCO:"Temuco",LSC:"La Serena",GIG:"Río de Janeiro",BBA:"Balmaceda",CCP:"Concepción",BOG:"Bogotá",CJC:"Calama",MDZ:"Mendoza",ARI:"Arica",PUQ:"Punta Arenas",ZAL:"Valdivia",ZOS:"Osorno",PNT:"Puerto Natales",IPC:"Isla de Pascua",LIM:"Lima",GRU:"São Paulo",EZE:"Buenos Aires",AEP:"Buenos Aires",COR:"Córdoba",ASU:"Asunción",FLN:"Florianópolis",UIO:"Quito",GYE:"Guayaquil",MIA:"Miami",JFK:"Nueva York",MCO:"Orlando",LAX:"Los Ángeles",CUN:"Cancún",PUJ:"Punta Cana",MAD:"Madrid",BCN:"Barcelona",LIS:"Lisboa",POA:"Porto Alegre",FRA:"Fráncfort",LHR:"Londres",SYD:"Sídney",MEL:"Melbourne",AKL:"Auckland"};
-const OFF = {BOG:"-05:00",LIM:"-05:00",UIO:"-05:00",GYE:"-05:00",MIA:"-05:00",JFK:"-05:00",MCO:"-05:00",CUN:"-05:00",LAX:"-08:00",PUJ:"-04:00",IPC:"-05:00",MAD:"+01:00",BCN:"+01:00",FRA:"+01:00",LIS:"+00:00",LHR:"+00:00",SYD:"+11:00",MEL:"+11:00",AKL:"+13:00"};
+const AP = {SCL:"Santiago",MVD:"Montevideo",CPO:"Copiapó",MHC:"Castro",ANF:"Antofagasta",PMC:"Puerto Montt",IQQ:"Iquique",ZCO:"Temuco",LSC:"La Serena",GIG:"Río de Janeiro",BBA:"Balmaceda",CCP:"Concepción",BOG:"Bogotá",CJC:"Calama",MDZ:"Mendoza",ARI:"Arica",PUQ:"Punta Arenas",ZAL:"Valdivia",ZOS:"Osorno",PNT:"Puerto Natales",IPC:"Isla de Pascua",LIM:"Lima",GRU:"São Paulo",EZE:"Buenos Aires",AEP:"Buenos Aires",COR:"Córdoba",ASU:"Asunción",FLN:"Florianópolis",UIO:"Quito",GYE:"Guayaquil",MIA:"Miami",JFK:"Nueva York",MCO:"Orlando",LAX:"Los Ángeles",CUN:"Cancún",PUJ:"Punta Cana",MAD:"Madrid",BCN:"Barcelona",LIS:"Lisboa",CCS:"Caracas",POA:"Porto Alegre",FRA:"Fráncfort",LHR:"Londres",SYD:"Sídney",MEL:"Melbourne",AKL:"Auckland"};
+const OFF = {CCS:"-04:00",BOG:"-05:00",LIM:"-05:00",UIO:"-05:00",GYE:"-05:00",MIA:"-05:00",JFK:"-05:00",MCO:"-05:00",CUN:"-05:00",LAX:"-08:00",PUJ:"-04:00",IPC:"-05:00",MAD:"+01:00",BCN:"+01:00",FRA:"+01:00",LIS:"+00:00",LHR:"+00:00",SYD:"+11:00",MEL:"+11:00",AKL:"+13:00"};
 const off = c => OFF[c] || "-03:00";
 /* Zona horaria de cada aeropuerto. Las horas de la programación vienen en hora local (LT) de cada estación. */
 const APTZ = {SCL:"America/Santiago",CPO:"America/Santiago",MHC:"America/Santiago",ANF:"America/Santiago",PMC:"America/Santiago",IQQ:"America/Santiago",ZCO:"America/Santiago",LSC:"America/Santiago",BBA:"America/Santiago",CCP:"America/Santiago",CJC:"America/Santiago",ARI:"America/Santiago",ZAL:"America/Santiago",ZOS:"America/Santiago",PUQ:"America/Punta_Arenas",PNT:"America/Punta_Arenas",IPC:"Pacific/Easter",
-  MVD:"America/Montevideo",GIG:"America/Sao_Paulo",GRU:"America/Sao_Paulo",FLN:"America/Sao_Paulo",POA:"America/Sao_Paulo",BOG:"America/Bogota",MDZ:"America/Argentina/Mendoza",EZE:"America/Argentina/Buenos_Aires",AEP:"America/Argentina/Buenos_Aires",COR:"America/Argentina/Cordoba",
+  MVD:"America/Montevideo",GIG:"America/Sao_Paulo",GRU:"America/Sao_Paulo",FLN:"America/Sao_Paulo",POA:"America/Sao_Paulo",BOG:"America/Bogota",CCS:"America/Caracas",MDZ:"America/Argentina/Mendoza",EZE:"America/Argentina/Buenos_Aires",AEP:"America/Argentina/Buenos_Aires",COR:"America/Argentina/Cordoba",
   LIM:"America/Lima",ASU:"America/Asuncion",UIO:"America/Guayaquil",GYE:"America/Guayaquil",MIA:"America/New_York",JFK:"America/New_York",MCO:"America/New_York",LAX:"America/Los_Angeles",CUN:"America/Cancun",PUJ:"America/Santo_Domingo",
   MAD:"Europe/Madrid",BCN:"Europe/Madrid",LIS:"Europe/Lisbon",FRA:"Europe/Berlin",LHR:"Europe/London",SYD:"Australia/Sydney",MEL:"Australia/Melbourne",AKL:"Pacific/Auckland"};
-const COUNTRY = {"America/Montevideo":"Uruguay","America/Sao_Paulo":"Brasil","America/Bogota":"Colombia","America/Argentina/Mendoza":"Argentina","America/Argentina/Buenos_Aires":"Argentina","America/Argentina/Cordoba":"Argentina","America/Lima":"Perú","America/Asuncion":"Paraguay","America/Guayaquil":"Ecuador","America/New_York":"EE. UU.","America/Los_Angeles":"EE. UU.","America/Cancun":"México","America/Santo_Domingo":"Rep. Dominicana","Europe/Madrid":"España","Europe/Lisbon":"Portugal","Europe/Berlin":"Alemania","Europe/London":"Reino Unido","Australia/Sydney":"Australia","Australia/Melbourne":"Australia","Pacific/Auckland":"Nueva Zelanda","Pacific/Easter":"Isla de Pascua","America/Punta_Arenas":"Magallanes"};
+const COUNTRY = {"America/Montevideo":"Uruguay","America/Sao_Paulo":"Brasil","America/Bogota":"Colombia","America/Caracas":"Venezuela","America/Argentina/Mendoza":"Argentina","America/Argentina/Buenos_Aires":"Argentina","America/Argentina/Cordoba":"Argentina","America/Lima":"Perú","America/Asuncion":"Paraguay","America/Guayaquil":"Ecuador","America/New_York":"EE. UU.","America/Los_Angeles":"EE. UU.","America/Cancun":"México","America/Santo_Domingo":"Rep. Dominicana","Europe/Madrid":"España","Europe/Lisbon":"Portugal","Europe/Berlin":"Alemania","Europe/London":"Reino Unido","Australia/Sydney":"Australia","Australia/Melbourne":"Australia","Pacific/Auckland":"Nueva Zelanda","Pacific/Easter":"Isla de Pascua","America/Punta_Arenas":"Magallanes"};
 const tzOf = c => APTZ[c] || "America/Santiago";
 const _fmts = {};
 const fmtIn = tz => _fmts[tz] || (_fmts[tz] = new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}));
@@ -761,15 +1023,38 @@ const BUILTIN = [
   {date:"2026-11-28",type:"vuelo",r:"14:08",d:"22:26",legs:["PMC-SCL","SCL-CPO","CPO-SCL"],note:"Puerto Montt a Santiago como pasajero."},
   {date:"2026-11-29",type:"blanco",note:"De 03:00 a 21:00."},
   {date:"2026-11-30",type:"vuelo",r:"04:25",d:"10:48",legs:["SCL-CJC","CJC-SCL"]},
+  /* Enero 2027: Roster Report del 2 de enero al 1 de febrero, horas locales (LT) */
+  {date:"2027-01-02",type:"blanco",note:"Te pueden asignar actividad hasta las 21:00 del día anterior."},
+  {date:"2027-01-03",type:"vuelo",r:"07:40",d:"18:30",legs:["SCL-LIM","LIM-SCL"]},
+  ...["04","05","14","15","16","17","25","26","27","28"].map(d => ({date:`2027-01-${d}`,type:"libre"})),
+  {date:"2027-01-06",type:"vuelo",r:"07:40",d:"18:12",legs:["SCL-MVD","MVD-SCL","SCL-PMC"]},
+  {date:"2027-01-07",type:"vuelo",r:"13:10",d:"22:29",legs:["PMC-PUQ","PUQ-PMC","PMC-SCL"]},
+  ...["08","13"].map(d => ({date:`2027-01-${d}`,type:"blanco",note:"Te pueden asignar actividad hasta las 21:00 del día anterior."})),
+  {date:"2027-01-09",type:"guardia",code:"HSB1",hs:"03:30",he:"15:29"},
+  {date:"2027-01-10",type:"vuelo",r:"05:56",d:"17:13",legs:["SCL-BBA","BBA-SCL","SCL-BBA"]},
+  {date:"2027-01-11",type:"vuelo",r:"16:10",d:"02:08",legs:["BBA-SCL","SCL-ANF","ANF-SCL"]},
+  {date:"2027-01-12",type:"vuelo",r:"18:10",d:"22:24",legs:["SCL-LSC","LSC-SCL"]},
+  {date:"2027-01-18",type:"vuelo",r:"07:40",d:"18:30",legs:["SCL-LIM","LIM-SCL"]},
+  {date:"2027-01-19",type:"guardia",code:"HSB2",hs:"12:00",he:"23:59"},
+  {date:"2027-01-20",type:"vuelo",r:"13:30",d:"20:40",legs:["SCL-CCS"]},
+  {date:"2027-01-21",type:"fuera",place:"CCS",back:"2027-01-22"},
+  {date:"2027-01-22",type:"vuelo",r:"21:30",d:"06:30",legs:["CCS-SCL"]},
+  {date:"2027-01-23",type:"libre",note:"Llegas de un servicio nocturno; sin otra asignación."},
+  {date:"2027-01-24",type:"tierra"},
+  {date:"2027-01-29",type:"vuelo",r:"05:11",d:"10:06",legs:["SCL-PUQ"]},
+  {date:"2027-01-30",type:"fuera",place:"PUQ",back:"2027-01-31"},
+  {date:"2027-01-31",type:"vuelo",r:"17:36",d:"22:29",legs:["PUQ-SCL"]},
   ...["04","05","06","07","17","18","19","20","26","27"].map(d => ({date:`2026-10-${d}`,type:"libre"}))
 ];
 const TONE = {vuelo:"var(--fly)",fuera:"var(--away)",blanco:"var(--res)",guardia:"var(--res)",reunion:"var(--ground)",libre:"var(--off)",tierra:"var(--ground)",sininfo:"var(--none)"};
-const KIND = {vuelo:"Día de vuelo",fuera:"Fuera de casa",blanco:"Día B (blanco)",guardia:"Turno en casa (HSB1)",reunion:"Reunión con tu jefa (MTC)",libre:"Día libre",tierra:"DH, feriado devuelto",sininfo:"Sin programación cargada"};
+const KIND = {vuelo:"Día de vuelo",fuera:"Fuera de casa",blanco:"Día B (blanco)",guardia:"Turno en casa (HSB)",reunion:"Reunión con tu jefa (MTC)",libre:"Día libre",tierra:"DH, feriado devuelto",sininfo:"Sin programación cargada"};
 
 /* Plan: rutinas de Coke (Focus Training). Día 1 = lunes 9 de noviembre de 2026 (se reinició ese día); cada semana son
    7 días corridos desde el día 1 (lunes a domingo). Cada rutina avanza un nivel (1 a 4 de Coke) cada vez que se hace, no por fecha:
    si los vuelos impiden una sesión, el bloque se alarga hasta completar las 4 de cada rutina. */
-const PLAN_START = "2026-11-09", COKE_WEEKS = 4;
+const PLAN_START0 = "2026-11-09", COKE_WEEKS = 4;
+/* El inicio del bloque se puede cambiar desde la app ("Iniciar nuevo bloque"); se guarda en S.cfg.block */
+let PLAN_START = PLAN_START0;
 let PLAN_END = "2026-12-06", PLAN_WEEKS = 4;
 const W_START = 95.3, W_GOAL = 86;
 const BASE_W = {"2026-08-10":95.3,"2026-09-15":96.6};
@@ -948,6 +1233,7 @@ function rebuild(){
   duties.sort((a,b) => a.s-b.s);
   lastKey = Object.keys(m).sort().at(-1) || "";
   PLAN = {};
+  PLAN_START = (S.cfg.block && /^\d{4}-\d{2}-\d{2}$/.test(S.cfg.block.start||"")) ? S.cfg.block.start : PLAN_START0;
   const cnt = {INF:0, SUP:0, FB:0, CIR:0};
   let tail = [], ws = PLAN_START, guard = 0;
   while (Object.values(cnt).some(c => c<COKE_WEEKS) && guard++ < 12){
@@ -965,6 +1251,26 @@ function rebuild(){
     ws = addD(ws,7);
   }
   PLAN_END = addD(ws,-1); PLAN_WEEKS = weekOf(PLAN_END);
+  /* Mantención: después del bloque el plan sigue, con las 4 rutinas en su último nivel, hasta 4 semanas
+     más allá de hoy o de la programación cargada. Las semanas muy antiguas se saltan para no recalcular de más. */
+  const t0 = today(), horizon = [addD(t0,28), addD(lastKey||t0,7)].sort().at(-1);
+  let skip = Math.max(0, Math.floor(diffD(ws, addD(t0,-42))/7)); ws = addD(ws, 7*skip); tail = [];
+  for (let g=0; ws<=horizon && g<80; g++, ws = addD(ws,7)){
+    const wk = Array.from({length:7}, (_,i) => addD(ws,i));
+    const cls = {}; wk.forEach(s => cls[s] = dayCls(s));
+    const asg = bestWeek(wk, ["INF","SUP","FB","CIR","C2"], cls, {}, tail);
+    wk.forEach(s => {
+      const k = asg[s] || (cls[s].c==="X" && info(s).type==="vuelo" ? "P" : "R");
+      PLAN[s] = Object.assign({s, key:k, orig:k, cls:cls[s].c, sleep:cls[s].sleep, maint:true}, ROUT[k] ? {cw:COKE_WEEKS} : {});
+    });
+    tail = wk.slice(-3).map(s => [s, PLAN[s].key]);
+  }
+}
+/* Etiqueta de la semana: dentro del bloque o en mantención */
+function wkLabel(s){
+  if (s<PLAN_START) return "Antes del bloque";
+  if (s<=PLAN_END) return `Semana ${weekOf(s)} de ${PLAN_WEEKS}`;
+  return `Mantención · semana ${Math.floor(diffD(addD(PLAN_END,1),s)/7)+1}`;
 }
 
 /* Presentación en la hora local del aeropuerto de salida; término en la del último aeropuerto */
@@ -983,7 +1289,7 @@ const hr = d => +fHour.format(d);
 function sleepOpp(s){
   const i = info(s), pv = info(addD(s,-1));
   if (i.type==="vuelo" && ymd(i.duty.s)!==s) return 0;
-  let bed = T(addD(s,-1), "19:00");
+  let bed = TL(addD(s,-1), "19:00", "SCL");
   if (pv.type==="vuelo" && arrOf(pv.duty).getTime()+RC().wind*6e4 > bed.getTime()) bed = new Date(arrOf(pv.duty).getTime()+RC().wind*6e4);
   const td = i.type==="vuelo" ? i.duty : null;
   if (td){
@@ -992,14 +1298,16 @@ function sleepOpp(s){
     if (ideal > bed) bed = ideal;
     return Math.max(0, Math.min(8, (wake-bed)/36e5));
   }
-  const cap = {blanco:"08:00", guardia:"08:00", reunion: i.hs ? `${String(Math.max(0,+i.hs.slice(0,2)-1)).padStart(2,"0")}:30` : "10:00"}[i.type];
+  const cap = {blanco:"08:00", guardia: (i.hs||"00:00") >= "10:00" ? null : "08:00", reunion: i.hs ? `${String(Math.max(0,+i.hs.slice(0,2)-1)).padStart(2,"0")}:30` : "10:00"}[i.type];
   if (!cap) return 8;
-  return Math.max(0, Math.min(8, (T(s, cap) - bed)/36e5));
+  return Math.max(0, Math.min(8, (TL(s, cap, "SCL") - bed)/36e5));
 }
 function dayCls(s){
   const i = info(s), pv = info(addD(s,-1)), sl = sleepOpp(s);
   const late = pv.type==="vuelo" && (ymd(pv.duty.e)===s || hr(pv.duty.e)>=22 || ymd(pv.duty.s)!==addD(s,-1));
   const r = c => ({c: c!=="X" && sl<6 ? "S" : c, late, sleep: sl});
+  /* Llegada de un servicio nocturno (término antes del mediodía de hoy, presentación ayer en la noche): solo cardio suave */
+  if (pv.type==="vuelo" && ymd(pv.duty.e)===s && hr(pv.duty.e) < 12 && ymd(pv.duty.s)!==s && i.type!=="vuelo") return {c:"S", late:true, sleep: sl};
   if (i.type==="vuelo"){
     const d = i.duty, h = (d.e-d.s)/36e5, startsHere = ymd(d.s)===s, oAway = d.legs[0].slice(0,3)!=="SCL", dAway = lastDest(d)!=="SCL";
     const sH = hr(d.s), eH = ymd(d.e)===s ? hr(d.e) : 24;
@@ -1089,13 +1397,13 @@ function adaptFor(s, sess){
     if (sess.auto==="out" || h>=10) return `Jornada de ${Math.round(h)} h. Hoy solo pasos o caminata suave; prioriza dormir.`;
     if (rest) return "Descanso planificado. Hoy basta con la jornada y los pasos.";
     if (ld!=="SCL") return `Duermes en ${city(ld)}. Si el gimnasio del hotel tiene el equipo, haz la rutina; si no, fuerza en hotel o sal a trotar 30-40 min.`;
-    if (!d.est && +d.d.slice(0,2) < 15) return `Terminas a las ${d.d}. Haz la sesión en la tarde, 2-3 h después de comer.`;
-    if (+d.r.slice(0,2) >= 12) return `Te presentas a las ${d.r}. Haz la sesión en la mañana, comiendo 2-3 h antes.`;
+    if (hr(d.s) >= 12) return `Te presentas a las ${tt(d.s)}. Haz la sesión en la mañana y come 2-3 h antes de presentarte.`;
+    if (!d.est && ymd(d.e)===s && hr(d.e) < 15) return `Terminas a las ${tt(d.e)}. Haz la sesión en la tarde, después de llegar a casa y comer.`;
     return "Día de vuelo. Si llegas con energía, haz una versión corta de 25-30 min.";
   }
   if (i.type==="fuera") return rest ? "Descanso planificado. Aprovecha de caminar." : `Día completo${i.place?` en ${city(i.place)}`:" fuera de casa"}: haz la rutina si el gimnasio del hotel tiene el equipo; si no, fuerza en hotel o sal a trotar.`;
   if (i.type==="blanco") return (rest ? "Descanso planificado." : "Día blanco: si a las 21:00 de la víspera no te asignaron nada, haz la sesión completa. Si te activan, cámbiala a recuperación activa.") + night;
-  if (i.type==="guardia") return (rest ? `Descanso planificado. Turno en casa hasta las ${i.he}.` : `Turno en casa de ${i.hs} a ${i.he}: entrena después de las ${String(+i.he.slice(0,2)+1).padStart(2,"0")}:00, cerca de casa.`) + night;
+  if (i.type==="guardia") return (rest ? `Descanso planificado. Turno en casa hasta las ${i.he}.` : (i.hs >= "10:00" ? `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}: entrena en la mañana, antes de que parta, y ten el bolso listo.` : `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}: entrena después, cerca de casa.`)) + night;
   if (i.type==="reunion") return (rest ? "Descanso planificado." : `Reunión de ${i.hs} a ${i.he}: entrena después, desde las ${String(+i.he.slice(0,2)+1).padStart(2,"0")}:00.`) + night;
   if (i.type==="libre" || i.type==="tierra") return (rest ? "Descanso planificado. Una caminata suave suma pasos." : "Día libre en Santiago: buen día para la sesión completa.") + night;
   return (rest ? "Descanso planificado." : "Aún no hay programación de vuelos para este día; se ajusta sola cuando la cargues.") + night;
@@ -1122,7 +1430,7 @@ function status(now){
   }
   const td = info(t);
   if (td.type==="blanco") return {k:"blanco", label:"Día B", where:"En Santiago. Revisa si te asignaron actividad."};
-  if (td.type==="guardia") return {k:"guardia", label:"Turno en casa", where:`HSB1 de ${td.hs} a ${td.he}. Ten el bolso listo.`};
+  if (td.type==="guardia") return {k:"guardia", label:"Turno en casa", where:`${td.code||"HSB"} de ${td.hs} a ${td.he}. Ten el bolso listo.`};
   if (td.type==="reunion") return {k:"reunion", label:"Reunión con tu jefa", where:`De ${td.hs} a ${td.he}.`};
   if (td.type==="libre") return {k:"libre", label:td.code==="DR"?"Día requerido (DR)":"Día libre", where:"En Santiago, sin vuelos hoy."};
   if (td.type==="tierra") return {k:"tierra", label:"DH", where:"Feriado devuelto, sin vuelos hoy."};
@@ -1305,7 +1613,7 @@ function rosterFromItems(items){
       else if (code==="DR") e = {date, type:"libre", code:"DR"};
       else if (code==="B") e = {date, type:"blanco"};
       else if (code==="DH") e = {date, type:"tierra"};
-      else if (/^HSB/.test(code) && st && en) e = {date, type:"guardia", hs:st[1], he:en[1]};
+      else if (/^HSB/.test(code) && st && en) e = {date, type:"guardia", code, hs:st[1], he:en[1]};
       else if (code && st && en) e = {date, type:"reunion", hs:st[1], he:en[1], note:`Código ${code}.`};
       else if (code) e = {date, type:"libre", note:`Código ${code}: revísalo en tu programación.`};
       else if (away) e = {date, type:"fuera", place:away};
@@ -1315,10 +1623,75 @@ function rosterFromItems(items){
   });
   return {month, arr:out};
 }
+/* Formato "Roster Report" (lista por día, con tramos y jornadas de varios días). Las horas vienen en hora local (LT)
+   de cada aeropuerto. El PDF puede venir girado: se detecta qué eje separa las filas. */
+const MON3 = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,ene:1,abr:4,ago:8,dic:12,set:9};
+function rosterListFromPages(pages){
+  const DRE = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, TRE = /^(\d{2}:\d{2})(?:\(\+(\d)\))?$/, DEP = /^([A-Z]{3})\s+(\d{2}:\d{2})(?:\(\+(\d)\))?$/, FLT = /^[A-Z0-9]{2}\d{2,4}[A-Z]?$/;
+  const dOf = t => { const m = t.match(DRE); if (!m || !MON3[m[2].toLowerCase()]) return null; return `${m[3]}-${String(MON3[m[2].toLowerCase()]).padStart(2,"0")}-${m[1].padStart(2,"0")}`; };
+  const rows = [];
+  for (const items of pages){
+    const X = items.map(it => ({t:it.str.trim(), a:it.transform[4], b:it.transform[5]})).filter(i => i.t);
+    const ds = X.filter(i => dOf(i.t)); if (ds.length < 1) continue;
+    const vr = k => { const v = ds.map(i => i[k]), m = v.reduce((x,y)=>x+y,0)/v.length; return v.reduce((x,y)=>x+(y-m)**2,0); };
+    const R = vr("a") >= vr("b") ? "a" : "b", C = R==="a" ? "b" : "a";
+    /* Las fechas van en orden: así se sabe hacia dónde avanzan las filas */
+    const sorted = ds.slice().sort((x,y) => x[R]-y[R]), up = sorted.length<2 || dOf(sorted[0].t) <= dOf(sorted.at(-1).t);
+    const its = X.slice().sort((x,y) => up ? x[R]-y[R] : y[R]-x[R]);
+    let cur = null;
+    its.forEach(i => { if (!cur || Math.abs(i[R]-cur.p) > 8){ cur = {p:i[R], it:[]}; rows.push(cur); } cur.it.push(i); });
+    rows.forEach(r => { if (!r.c){ r.c = C; r.it.sort((x,y) => x[C]-y[C]); } });
+  }
+  const out = []; let date = null, duty = null;
+  for (const r of rows){
+    const T = r.it.map(i => i.t), di = T.findIndex(t => dOf(t)); if (di>=0) date = dOf(T[di]);
+    if (!date) continue;
+    const dep = T.findIndex(t => DEP.test(t)), fl = T.findIndex(t => FLT.test(t) && !DEP.test(t));
+    if (dep>=0 && fl>=0 && fl<dep){
+      const rep = T.slice(0, fl).map(t => t.match(TRE)).filter(Boolean).at(-1);
+      const [, o] = T[dep].match(DEP), de = T[dep+1], tail = T.slice(dep+3).map(t => t.match(TRE)).filter(Boolean);
+      if (!/^[A-Z]{3}$/.test(de||"")) continue;
+      if (rep){ if (duty) out.push(duty); duty = {date: addD(date, +(rep[2]||0)), type:"vuelo", r: rep[1], legs: []}; }
+      if (!duty) continue;
+      duty.legs.push(`${o}-${de}`);
+      const rel = rep ? (tail.length===3 ? tail[0] : null) : (tail.length>=2 ? tail[0] : null);
+      if (rel){ const rd = addD(date, +(rel[2]||0)); duty.d = rel[1]; duty.dNext = rd > duty.date; out.push(duty); duty = null; }
+      continue;
+    }
+    if (dep>=0){
+      const code = T.slice(di>=0 ? di+1 : 0, dep).filter(t => !/^[A-Za-z]{3}$/.test(t) || /^(DO|DH|DR|DL|VAC|MTC)$/.test(t)).find(t => /^[A-Z][A-Z0-9]{0,5}$/.test(t)) || "";
+      const st = T[dep].match(DEP)[2], en = (T.slice(dep+1).map(t => t.match(TRE)).filter(Boolean)[0]||[])[1];
+      if (code==="B") out.push({date, type:"blanco"});
+      else if (["DO","DL","VAC","LIB"].includes(code)) out.push({date, type:"libre"});
+      else if (code==="DR") out.push({date, type:"libre", code:"DR"});
+      else if (code==="DH") out.push({date, type:"tierra"});
+      else if (/^HSB/.test(code) && en) out.push({date, type:"guardia", code, hs:st, he:en});
+      else if (code && en && !(st==="00:00" && en==="23:59")) out.push({date, type:"reunion", code, hs:st, he:en, note:`Código ${code}.`});
+      else if (code) out.push({date, type:"libre", code: code.slice(0,4), note:`Código ${code}: revísalo en tu programación.`});
+    }
+  }
+  if (duty) out.push(duty);
+  if (!out.length) return null;
+  /* Días sin fila entre dos asignaciones: pernocta si el último servicio terminó fuera de Santiago; si no, sin asignación */
+  const by = {}; out.forEach(e => by[e.date] = by[e.date] || e);
+  const dates = Object.keys(by).sort(), res = [];
+  let away = null;
+  for (let s = dates[0]; s <= dates.at(-1); s = addD(s,1)){
+    const e = by[s];
+    if (e){ res.push(e); if (e.type==="vuelo"){ const dst = e.legs.at(-1).slice(4); away = dst!=="SCL" ? dst : null; } else away = null; continue; }
+    const prev = out.filter(x => x.type==="vuelo" && x.date < s).at(-1), ended = prev && (prev.dNext ? addD(prev.date,1) : prev.date) >= s;
+    if (away) res.push({date:s, type:"fuera", place:away});
+    else res.push({date:s, type:"libre", note: ended ? "Llegas de un servicio nocturno; sin otra asignación." : "Sin asignación en la programación."});
+  }
+  return {month: dates[0].slice(0,7), arr: res};
+}
+
 async function readPdf(file){
   const lib = await loadPdfJs(), doc = await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, res = [];
-  for (let k=1; k<=doc.numPages; k++){ const r = rosterFromItems((await (await doc.getPage(k)).getTextContent()).items); if (r) res.push(r); }
-  if (!res.length) throw {message:"No reconocí un calendario mensual en ese PDF. Sube el PDF de la vista calendario de tu programación."};
+  const pages = [];
+  for (let k=1; k<=doc.numPages; k++){ const items = (await (await doc.getPage(k)).getTextContent()).items; pages.push(items); const r = rosterFromItems(items); if (r) res.push(r); }
+  if (!res.length){ const l = rosterListFromPages(pages); if (l){ const arr = normalize(l.arr, null); if (arr.length) return {month:l.month, arr}; } }
+  if (!res.length) throw {message:"No reconocí tu programación en ese PDF. Sube el calendario mensual o el Roster Report de tu programación."};
   const arr = res.flatMap(r => normalize(r.arr, r.month));
   if (!arr.length) throw {message:"El PDF no tiene días válidos para cargar."};
   return {month:res[0].month, arr};
@@ -1346,7 +1719,7 @@ function normalize(arr, month){
       Object.assign(e, {r, legs, s:s.toISOString(), e:en.toISOString()});
     }
     if (x.type==="fuera" && /^[A-Z]{3}$/.test(x.place||"")) e.place = x.place;
-    if (x.type==="guardia" || x.type==="reunion"){ if (!/^\d{2}:\d{2}$/.test(x.hs||"") || !/^\d{2}:\d{2}$/.test(x.he||"")) continue; e.hs = x.hs; e.he = x.he; }
+    if (x.type==="guardia" || x.type==="reunion"){ if (!/^\d{2}:\d{2}$/.test(x.hs||"") || !/^\d{2}:\d{2}$/.test(x.he||"")) continue; e.hs = x.hs; e.he = x.he; if (x.code) e.code = String(x.code).slice(0,6); }
     if (x.type==="libre" && x.code){ e.code = String(x.code).slice(0,4); if (e.code==="DR" && !x.note) e.note = "Día requerido (DR): libre que solicitaste."; }
     if (x.type==="blanco" && !x.note) e.note = "Te pueden asignar actividad hasta las 21:00 del día anterior.";
     if (x.note) e.note = String(x.note).slice(0,200);
@@ -1545,10 +1918,10 @@ function weekStats(ws){
 function weekCloseHtml(){
   const t = today(), w0 = weekStart(t), k = diffD(w0,t); let ws = null;
   if (k===6) ws = w0; else if (k===0) ws = addD(w0,-7);
-  if (!ws || ws<PLAN_START || ws>PLAN_END || (k===0 && S.weeks[ws]?.done)) return "";
+  if (!ws || ws<PLAN_START || (k===0 && S.weeks[ws]?.done)) return "";
   const st = weekStats(ws), wk = S.weeks[ws] || {};
   return `<div class="card" data-w="${ws}">
-    <h3>Cierre de la semana ${weekOf(ws)} <small>${sh(ws)} al ${sh(addD(ws,6))}</small></h3>
+    <h3>Cierre: ${wkLabel(ws).toLowerCase()} <small>${sh(ws)} al ${sh(addD(ws,6))}</small></h3>
     <div class="close-stats">
       <div class="kpi"><span>Sesiones</span><b>${st.c.toLocaleString("es-CL")}/${st.p}</b></div>
       <div class="kpi"><span>Hábitos</span><b>${st.hp}%</b></div>
@@ -1565,7 +1938,8 @@ function mealPlan(s){
   const i = info(s); if (i.type!=="vuelo") return null;
   const d = i.duty; if (ymd(d.s)!==s && d.date===s) return null;
   const away = d.legs[0].slice(0,3)!=="SCL", night = hr(d.s)>=19;
-  const wake = night ? new Date(d.s.getTime()-150*60000) : new Date(d.s.getTime()-RC().prep*60000);
+  const nw = nightOf(addD(s,-1)).wake, w0 = new Date(d.s.getTime()-RC().prep*60000);
+  const wake = night ? new Date(d.s.getTime()-150*60000) : (ymd(nw)===s && nw < w0 ? nw : w0);
   const o = homeOf(d), de = lastDest(d);
   const legAt = t => { const k = Math.min(d.legs.length-1, Math.floor((t-d.s)/(d.e-d.s)*d.legs.length)); return d.legs[Math.max(0,k)].slice(0,3); };
   const out = [[wake, night ? "Cena completa antes de salir: proteína, verduras y carbohidrato" : "Al despertar: comida con proteína, carbohidrato y fruta", o]];
@@ -1596,7 +1970,7 @@ function sleepTip(s){
     return `Mañana te presentas a las ${timeIn(td.s, tzOf(homeOf(td)))}${away?` en ${city(td.legs[0].slice(0,3))}`:""}. Acuéstate a las <b>${timeIn(bed, tzOf(homeOf(td)))}</b> para dormir 8 h${tzOf(homeOf(td))!=="America/Santiago" && tzOffMin(tzOf(homeOf(td)),td.s)!==tzOffMin("America/Santiago",td.s) ? ` (hora de ${city(homeOf(td))})` : ""} y despertar a las ${timeIn(wake, tzOf(homeOf(td)))}.`;
   }
   if (lateHome) return "Terminas tarde: duerme apenas llegues y mañana despierta sin alarma si puedes.";
-  if (info(t1).type==="guardia") return "Mañana estás de guardia desde las 03:00: acuéstate a las <b>23:00</b> con el teléfono a mano.";
+  if (info(t1).type==="guardia") return `Mañana tienes turno en casa desde las ${info(t1).hs||"03:00"}: acuéstate a las <b>23:00</b> con el teléfono a mano.`;
   if (info(t1).type==="blanco") return "Mañana es día B: acuéstate a las <b>23:00</b> por si te asignan temprano.";
   return "Mañana no vuelas: acuéstate a las <b>23:00</b> para dormir 8 h.";
 }
@@ -1606,7 +1980,9 @@ const DEF_REST = {sleepH:8, prep:120, bed:"23:00", wind:45, trainAt:"10:00", hom
 /* Llegada a casa (o al hotel si pernoctas fuera) después de aterrizar */
 const arrOf = d => addM(d.e, lastDest(d)==="SCL" ? RC().home : RC().hotel);
 const RC = () => Object.assign({}, DEF_REST, (S.cfg && S.cfg.rest) || {});
-const at = (s,t) => new Date(`${s}T${t}:00-03:00`);
+/* Hora de pared en Santiago -> instante real. Respeta el cambio de horario de Chile (UTC-3 en verano, UTC-4 en invierno). */
+const _atC = new Map();
+const at = (s,t) => { const k = s+t; let v = _atC.get(k); if (!v){ v = TL(s, t, "SCL"); if (_atC.size > 20000) _atC.clear(); _atC.set(k, v); } return new Date(v.getTime()); };
 const addM = (d,m) => new Date(d.getTime()+m*6e4);
 const maxD = (a,b) => a>b ? a : b, minD = (a,b) => a<b ? a : b;
 const tt = d => fTime.format(d);
@@ -1622,15 +1998,17 @@ let ACTS = null;
 function acts(){
   if (ACTS) return ACTS;
   ACTS = Object.entries(days).filter(([,i]) => (i.type==="guardia" || i.type==="reunion") && i.hs && i.he)
-    .map(([d,i]) => ({date:d, code: i.type==="guardia" ? "HSB1" : "MTC", label: i.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa", home: i.type==="guardia", s:at(d,i.hs), e:at(d,i.he)}))
+    .map(([d,i]) => ({date:d, code: i.code || (i.type==="guardia" ? "HSB" : "MTC"), label: i.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa", home: i.type==="guardia", s:at(d,i.hs), e:at(d,i.he)}))
     .sort((a,b) => a.s-b.s);
   return ACTS;
 }
+/* Alias para usarlo donde una variable local se llama night */
+const nightOf = k => night(k);
 /* Sueño principal de la noche que parte el día k (de k a k+1). */
 function night(k){
   const c = RC(), L = c.sleepH*60, k1 = addD(k,1);
   let bed = +c.bed.slice(0,2) < 12 ? at(k1,c.bed) : at(k,c.bed), wake = addM(bed,L), kind = "main", why = "", recup = null;
-  const nx = [...duties, ...acts().filter(a => !a.home)].sort((a,b) => a.s-b.s).find(d => d.s > at(k,"16:00") && d.s <= at(k1,"16:00"));
+  const nx = [...duties, ...acts().filter(a => !a.home)].sort((a,b) => a.s-b.s).find(d => d.s > at(k,"19:00") && d.s <= at(k1,"16:00"));
   const pv = duties.filter(d => d!==nx && d.e > at(k,"12:00") && d.e <= at(k1,"10:00")).at(-1);
   const wm = nx ? addM(nx.s,-c.prep) : null;
   if (wm && wake > wm){ wake = wm; bed = addM(wake,-L); why = nx.code ? `reunión a las ${tt(nx.s)}` : `presentación a las ${tt(nx.s)}`; }
@@ -1646,7 +2024,7 @@ function night(k){
 /* Siesta previa a una jornada larga de tarde. */
 function napOf(s){
   const c = RC();
-  const d = duties.find(x => ymd(x.s)===s && hr(x.s)>=14 && hr(x.s)<20 && ((x.e-x.s)/36e5>=8 || ymd(x.e)!==s));
+  const d = duties.find(x => ymd(x.s)===s && hr(x.s)>=14 && hr(x.s)<19 && ((x.e-x.s)/36e5>=8 || ymd(x.e)!==s));
   if (!d) return null;
   const b = addM(d.s, -c.prep-30), a = addM(b,-90), n = night(addD(s,-1));
   if (a < addM(n.wake,240)) return null;
@@ -1685,13 +2063,15 @@ function readiness(s){
   const n0 = night(addD(s,-1)), r = getDay(s).n || {}, logged = r.horas!=null;
   const slept = logged ? r.horas : n0.kind==="none" ? 0 : n0.len/60, def = Math.max(0, c.sleepH - slept), q = r.sueno;
   const gap = restGap(s);
-  const pen = dh*1.6 + early*7 + late*6 + def*9 + (q ? [0,16,10,4,0,0][q] : 0) + (gap && gap.h<12 ? 10 : 0);
+  const sve = typeof svLoad==='function' ? svLoad(s) : 0;
+  const pen = dh*1.6 + early*7 + late*6 + def*9 + (q ? [0,16,10,4,0,0][q] : 0) + (gap && gap.h<12 ? 10 : 0) + Math.min(20, sve*0.12);
   if (dh>=0.5) f.push(`${fmtH(dh)} de servicio en las últimas 72 h`);
   if (early) f.push(`${early} ${early===1?"presentación":"presentaciones"} antes de las 06:00`);
   if (late) f.push(`${late} ${late===1?"término nocturno":"términos nocturnos"}`);
   if (def>=0.5) f.push(`Sueño ${logged?"registrado":"posible"}: ${fmtH(slept)}, ${fmtH(def)} bajo tu objetivo`);
   if (q && q<=3) f.push(`Calidad de sueño: ${SLQ[q-1].toLowerCase()}`);
   if (gap && gap.h<12) f.push(`Descanso entre jornadas de solo ${fmtH(gap.h)}`);
+  if (sve>=40) f.push(`Esfuerzo relativo en Strava de ${sve} en las últimas 48 h`);
   const sc = Math.max(5, Math.min(100, Math.round(100-pen)));
   return {sc, lvl: sc>=70 ? "ok" : sc>=45 ? "mid" : "low", f, logged};
 }
@@ -1703,7 +2083,9 @@ function blocks(s){
   duties.forEach(d => { const ar = arrOf(d); push("duty", d.s, d.e, "Servicio"); push("go", d.e, ar, lastDest(d)==="SCL" ? "Traslado a casa" : "Traslado al hotel"); if (RC().post) push("post", ar, addM(ar,RC().post), "Descanso post vuelo"); });
   acts().forEach(a => push("act", a.s, a.e, a.label));
   const np = napOf(s); if (np) push("nap", np.a, np.b, "Siesta");
-  const p = planned(s), tw = trainWin(s,p); if (tw && !tw.none) push("train", tw.a, tw.b, p.name);
+  const sva = (getDay(s).sv||[]).map(a => { const st = new Date(a.start); return [st, addM(st, a.min||0), a]; });
+  sva.forEach(([a,b,x]) => push("train", a, b, `Strava: ${x.name}`));
+  const p = planned(s), tw = trainWin(s,p); if (tw && !tw.none && !sva.length) push("train", tw.a, tw.b, p.name);
   return out;
 }
 function tl(s, mini){
@@ -1712,24 +2094,37 @@ function tl(s, mini){
   const now = new Date(), nm = ymd(now)===s ? `<i class="nowm" style="left:${P(now).toFixed(2)}%"></i>` : "";
   return `<span class="tl${mini?" mini":""}" role="img" aria-label="Línea de tiempo del día">${segs}${nm}</span>${mini?"":`<div class="tlx"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`}`;
 }
-const LEG = `<div class="tleg"><span style="--c:var(--sleep)"><i></i>Sueño</span><span style="--c:var(--nap)"><i></i>Siesta o recuperación</span><span style="--c:var(--fly)"><i></i>Servicio</span><span style="--c:color-mix(in srgb,var(--fly) 40%,var(--card))"><i></i>Traslado</span><span style="--c:color-mix(in srgb,var(--rest) 35%,var(--card))"><i></i>Descanso post vuelo</span><span style="--c:var(--ground)"><i></i>Turno o reunión</span><span style="--c:var(--ex)"><i></i>Entreno</span></div>`;
+const LEG = `<div class="tleg"><span style="--c:var(--sleep)"><i></i>Sueño</span><span style="--c:var(--fly)"><i></i>Servicio</span><span style="--c:color-mix(in srgb,var(--rest) 45%,var(--card))"><i></i>Traslado y descanso</span><span style="--c:var(--ex)"><i></i>Entreno</span></div>`;
 /* Agenda cronológica del día. */
-function agenda(s){
+function agendaItems(s){
   const items = [], p = planned(s), n0 = night(addD(s,-1)), n1 = night(s), d0 = at(s,"00:00"), d1 = at(addD(s,1),"00:00"), inD = x => x>=d0 && x<d1;
-  if (n0.kind!=="none" && inD(n0.wake)) items.push({t:n0.wake, c:"var(--sleep)", ic:FI.sun, b:"Levantarte", m:`${hDur(n0.wake-n0.bed)} de sueño${n0.short?`, recortado por ${n0.why}`:""}`});
-  if (n0.recup && inD(n0.recup.a)) items.push({t:n0.recup.a, c:"var(--nap)", ic:FI.bed, b:`Sueño de recuperación hasta las ${tt(n0.recup.b)}`, m:"Oscuridad total y sin pantallas. No pases de las 13:00 para cuidar la noche."});
-  duties.filter(d => d.e>d0 && d.s<d1).forEach(d => items.push({t: inD(d.s) ? d.s : d0, c:"var(--fly)", ic:FI.plane, b: inD(d.s) ? `Presentación · ${chain(d)}` : `Servicio en curso · ${chain(d)}`, m:`Jornada ${hDur(d.e-d.s)}${d.est?" aprox.":""}, término ${tDay(d.e,s)}${lastDest(d)!=="SCL"?`. Pernoctas en ${city(lastDest(d))}`:""}`}));
-  acts().filter(a => a.e>d0 && a.s<d1).forEach(a => items.push({t:a.s, c:"var(--ground)", ic: a.home ? FI.home : FI.user, b:`${a.label} hasta las ${tt(a.e)}`, m: a.home ? "Turno en casa: bolso listo; el gimnasio queda para después del turno." : "Presencial: te levantas con margen y el entreno queda fuera de este horario."}));
+  if (n0.kind!=="none" && inD(n0.wake)) items.push({t:n0.wake, k:"wake", c:"var(--sleep)", ic:FI.sun, b:"Levantarte", m:`${hDur(n0.wake-n0.bed)} de sueño${n0.short?`, recortado por ${n0.why}`:""}`});
+  if (n0.recup && inD(n0.recup.a)) items.push({t:n0.recup.a, e:n0.recup.b, c:"var(--nap)", ic:FI.bed, b:`Sueño de recuperación hasta las ${tt(n0.recup.b)}`, m:"Oscuridad total y sin pantallas. No pases de las 13:00 para cuidar la noche."});
+  duties.filter(d => d.e>d0 && d.s<d1).forEach(d => items.push({t: inD(d.s) ? d.s : d0, e:d.e, k:"duty", c:"var(--fly)", ic:FI.plane, b: inD(d.s) ? `Presentación · ${chain(d)}` : `Servicio en curso · ${chain(d)}`, m:`Jornada ${hDur(d.e-d.s)}${d.est?" aprox.":""}, término ${tDay(d.e,s)}${lastDest(d)!=="SCL"?`. Pernoctas en ${city(lastDest(d))}`:""}`}));
+  acts().filter(a => a.e>d0 && a.s<d1).forEach(a => items.push({t:a.s, e:a.e, c:"var(--ground)", ic: a.home ? FI.home : FI.user, b:`${a.label} hasta las ${tt(a.e)}`, m: a.home ? "Turno en casa: bolso listo; el gimnasio queda para después del turno." : "Presencial: te levantas con margen y el entreno queda fuera de este horario."}));
   duties.filter(d => { const ar = arrOf(d); return ar>=d0 && ar<d1; }).forEach(d => { const ar = arrOf(d), c = RC(), home = lastDest(d)==="SCL";
-    items.push({t:ar, c:"var(--rest)", ic: home ? FI.home : FI.bed, b: home ? "Llegada a casa" : `Llegada al hotel en ${city(lastDest(d))}`, m: `${hDur(ar-d.e)} desde el término a las ${tt(d.e)}.${c.post ? ` Descanso post vuelo hasta las ${tt(addM(ar,c.post))}: come, dúchate y desconecta antes de entrenar.` : ""}`}); });
-  const np = napOf(s); if (np) items.push({t:np.a, c:"var(--nap)", ic:FI.moon, b:`Siesta hasta las ${tt(np.b)}`, m:"90 min, un ciclo completo antes de una jornada larga."});
-  const tw = trainWin(s,p);
-  if (tw && !tw.none) items.push({t:tw.a, c:"var(--ex)", ic:FI.dumb, b:`${p.name} hasta las ${tt(tw.b)}`, m:`Unos ${tw.D} min, con margen para comer, ducharte y dormir.`});
+    items.push({t:ar, e:addM(ar, c.post||0), c:"var(--rest)", ic: home ? FI.home : FI.bed, b: home ? "Llegada a casa" : `Llegada al hotel en ${city(lastDest(d))}`, m: `${hDur(ar-d.e)} desde el término a las ${tt(d.e)}.${c.post ? ` Descanso post vuelo hasta las ${tt(addM(ar,c.post))}: come, dúchate y desconecta antes de entrenar.` : ""}`}); });
+  const np = napOf(s); if (np) items.push({t:np.a, e:np.b, c:"var(--nap)", ic:FI.moon, b:`Siesta hasta las ${tt(np.b)}`, m:"90 min, un ciclo completo antes de una jornada larga."});
+  const tw0 = trainWin(s,p), svl = getDay(s).sv || [], tw = svl.length ? null : tw0;
+  svl.forEach(a => { const st = new Date(a.start); items.push({t:st, e:addM(st,a.min||0), c:"#FC4C02", ic:FI.dumb, b:`${a.name} hasta las ${tt(addM(st,a.min||0))}`, m:`Registrado en Strava: ${svType(a.type).toLowerCase()}, ${a.min} min${a.hr?`, ${a.hr} ppm`:""}${a.effort!=null?`, esfuerzo ${a.effort}`:""}.`}); });
+  if (tw && !tw.none) items.push({t:tw.a, e:tw.b, k:"train", c:"var(--ex)", ic:FI.dumb, b:`${p.name} hasta las ${tt(tw.b)}`, m:`Unos ${tw.D} min, con margen para comer, ducharte y dormir.`});
   if (tw && tw.none) items.push({t:at(s,"12:00"), c:"var(--warn)", ic:FI.dumb, b:`${p.name}: sin ventana segura`, m:"Haz una versión de 20-25 min o cambia a recuperación activa."});
-  if (n1.kind!=="none") items.push({t:n1.bed, c:"var(--sleep)", ic:FI.moon, b: n1.kind==="pre" ? "Sueño previo al servicio" : "Acostarte", m:`${hDur(n1.wake-n1.bed)} hasta las ${tDay(n1.wake,s)}${n1.why?`, ajustado por ${n1.why}`:""}`});
+  if (n1.kind!=="none") items.push({t:n1.bed, k:"bed", c:"var(--sleep)", ic:FI.moon, b: n1.kind==="pre" ? "Sueño previo al servicio" : "Acostarte", m:`${hDur(n1.wake-n1.bed)} hasta las ${tDay(n1.wake,s)}${n1.why?`, ajustado por ${n1.why}`:""}`});
   items.sort((a,b) => a.t-b.t);
-  return `<ul class="ag">${items.map(x => { const lbl = tDay(x.t,s), [h,ex] = lbl.split(" "); return `<li><time>${h}${ex?`<small>${ex}</small>`:""}</time><span class="dot" style="--c:${x.c}">${x.ic}</span><div><b>${esc(x.b)}</b><p>${esc(x.m)}</p></div></li>`; }).join("")}</ul>`;
+  return items;
 }
+function agenda(s){
+  const items = agendaItems(s), now = new Date();
+  return `<ul class="ag">${items.map(x => { const lbl = tDay(x.t,s), [h,ex] = lbl.split(" "), end = x.e || x.t, st = end < now ? "past" : x.t <= now ? "now" : "";
+    return `<li class="${st}"><time>${h}${ex?`<small>${ex}</small>`:""}</time><span class="dot" style="--c:${x.c}">${x.ic}</span><div><b>${esc(x.b)}${st==="now"?` <em class="live-tag">Ahora</em>`:""}</b><p>${esc(x.m)}</p></div></li>`; }).join("")}</ul>`;
+}
+/* Lo que viene: el próximo evento (o el que está ocurriendo) entre hoy y mañana */
+function nextUp(){
+  const now = new Date(), t = today();
+  const all = [...agendaItems(t), ...agendaItems(addD(t,1))];
+  return all.find(x => (x.e||x.t) > now && x.t <= now) || all.find(x => x.t > now) || null;
+}
+const cdTxt = ms => { const m = Math.max(0, Math.round(ms/6e4)); if (m < 1) return "ahora"; if (m < 60) return `en ${m} min`; const h = Math.floor(m/60), r = m%60; return h < 24 ? `en ${h} h${r?` ${r} min`:""}` : `en ${Math.floor(h/24)} d`; };
 
 /* ===================== Componentes compartidos ===================== */
 const XI = {
@@ -1744,11 +2139,14 @@ const moreBtn = `<button type="button" class="iconb" data-nav="mas" aria-label="
 const RR = 2*Math.PI*34;
 function ringHtml(r){
   const [,c] = LV[r.lvl];
-  return `<div class="ring" style="--c:${c}"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke-width="8" class="tr"/><circle cx="42" cy="42" r="34" fill="none" stroke-width="8" stroke-linecap="round" class="va" stroke-dasharray="${RR.toFixed(2)}" stroke-dashoffset="${(RR*(1-r.sc/100)).toFixed(2)}"/></svg><div><b>${r.sc}</b><small>de 100</small></div></div>`;
+  return `<div class="ring" style="--c:${c}"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke-width="8" class="tr"/><circle cx="42" cy="42" r="34" fill="none" stroke-width="8" stroke-linecap="round" class="va" style="--c0:${RR.toFixed(2)}" stroke-dasharray="${RR.toFixed(2)}" stroke-dashoffset="${(RR*(1-r.sc/100)).toFixed(2)}"/></svg><div><b>${r.sc}</b><small>de 100</small></div></div>`;
 }
 function readyCard(s){
   const r = readiness(s), p = planned(s), [l,c] = LV[r.lvl], tw = trainWin(s,p), n1 = night(s), recs = [], bl = info(s).type==="blanco";
-  if (isTrain(p) && p.auto!=="out"){
+  const rs = getDay(s), svl = (rs.sv||[]).filter(x => x.min>=15);
+  if (isTrain(p) && p.auto!=="out" && (rs.st==="hecha" || rs.st==="parcial" || svl.length)){
+    recs.push(["ok", rs.st ? `${p.name}: ${LBL[rs.st].toLowerCase()}${rs.min?`, ${rs.min} min`:""}. Ahora toca recuperar: come proteína y cuida la hora de acostarte.` : `Ya registraste ${svl.map(x => svType(x.type).toLowerCase()).join(" y ")} en Strava hoy. Cuida la hora de acostarte.`]);
+  } else if (isTrain(p) && p.auto!=="out"){
     if (tw.none) recs.push(["warn", `No cabe una sesión de ${tw.D} min sin quitarle horas al sueño o al servicio. Haz una versión de 20-25 min o cambia a recuperación activa.`, true]);
     else if (r.lvl==="low") recs.push(["warn", `Recuperación baja. Si entrenas, hazlo a RPE 5-6 entre ${tt(tw.a)} y ${tt(tw.b)}, o cambia a recuperación activa.`, true]);
     else recs.push(["ok", `Entrena entre ${tt(tw.a)} y ${tt(tw.b)}: no choca con tu sueño ni con el servicio.`]);
@@ -1765,9 +2163,9 @@ function readyCard(s){
     ${recs.map(([k,txt,btn]) => `<div class="rec" style="--c:${C[k]}">${k==="ok"?XI.ok:XI.info}<div>${esc(txt)}${btn?`<button type="button" class="linkish" data-act="light">${bl ? "Me activaron: pasar a recuperación activa ›" : "Cambiar a recuperación activa ›"}</button>`:""}</div></div>`).join("")}
   </div>`;
 }
-function dayPlanCard(s, link){
+function dayPlanCard(s, link, title){
   return `<div class="card">
-    <div class="chd"><span class="ovl">Plan del día</span>${link?`<button type="button" class="lnk" data-nav="dia" data-s="${s}">Detalle${FI.right}</button>`:`<small>Hora de Chile</small>`}</div>
+    <div class="chd"><span class="ovl">${title || "Plan del día"}</span>${link?`<button type="button" class="lnk" data-nav="dia" data-s="${s}">Detalle${FI.right}</button>`:`<small>Hora de Chile</small>`}</div>
     ${tl(s)}${LEG}${agenda(s)}
   </div>`;
 }
@@ -1793,14 +2191,14 @@ function dayRow(s){
   const i = info(s), p = planned(s), rec = getDay(s), t = today(), n1 = night(s), tw = trainWin(s,p);
   let main, sub = "";
   if (i.type==="vuelo"){ const d = i.duty; main = chain(d); sub = `${timeTxt(d)} · jornada ${hDur(d.e-d.s)}${lastDest(d)!=="SCL"?` · pernocta en ${city(lastDest(d))}`:""}`; }
-  else main = {fuera: i.place?`En ${city(i.place)}`:"Fuera de base", blanco:"Día blanco: asignación hasta las 21:00 de la víspera", guardia:`Turno en casa · ${i.hs}–${i.he}`, reunion:`Reunión con tu jefa · ${i.hs}–${i.he}`, libre: i.code==="DR" ? "Día requerido (DR)" : "Sin vuelos", tierra:"Feriado devuelto", sininfo:"Sin programación cargada"}[i.type];
+  else main = {fuera: i.place?`En ${city(i.place)}`:"Fuera de base", blanco:"Día blanco", guardia:`Turno en casa · ${i.hs}–${i.he}`, reunion:`Reunión con tu jefa · ${i.hs}–${i.he}`, libre: i.code==="DR" ? "Día requerido (DR)" : "Sin vuelos", tierra:"Feriado devuelto", sininfo:"Sin programación cargada"}[i.type];
   let ses = "";
   if (isTrain(p) && p.auto!=="out"){
     const done = rec.st==="hecha" || rec.st==="parcial";
     ses = rec.st==="saltada" ? `<span class="chip miss">${FI.dumb}${esc(p.name)} · no hecha</span>` : `<span class="chip ex${done?" on":""}">${FI.dumb}${esc(p.name)}${done?" ✓":tw && !tw.none?` · ${tt(tw.a)}`:" · sin ventana"}</span>`;
   } else if (p && p.key==="P") ses = `<span class="chip rest">${FI.walk}Recuperación activa</span>`;
   else if (p) ses = `<span class="chip rest">${FI.moon}Descanso</span>`;
-  const slp = n1.kind!=="none" ? `<span class="chip sl">${FI.bed}${tt(n1.bed)}–${tt(n1.wake)}</span>` : "";
+  const slp = (n1.kind!=="none" ? `<span class="chip sl">${FI.bed}${tt(n1.bed)}–${tt(n1.wake)}</span>` : "") + ((rec.sv||[]).length ? `<span class="chip" style="color:#FC4C02">Strava · ${(rec.sv).map(a => svType(a.type)).join(", ")}</span>` : "");
   return `<li><button type="button" class="drow${s===t?" now":""}" data-nav="dia" data-s="${s}"><span class="dc"><small>${s===t?"Hoy":wdn(s)}</small><b>${dnum(s)}</b></span><span class="dm"><span class="dh"><span class="pill" style="--t:${TONE[i.type]}">${kindS(i)}</span><b>${esc(main)}</b></span>${sub?`<small>${esc(sub)}</small>`:""}${tl(s,true)}<span class="chips">${ses}${slp}</span></span></button></li>`;
 }
 function habMini(s){
@@ -1812,88 +2210,121 @@ function habMini(s){
 }
 
 /* ---------- Hoy ---------- */
+let homeSel = null;
+/* Tira de días deslizable: cada día muestra si hay vuelo y si hay entreno */
+function dayStrip(t, sel){
+  return `<div class="days" role="tablist" aria-label="Elegir día">${Array.from({length:14},(_,i) => { const d = addD(t,i), it = info(d), p = planned(d), tr = isTrain(p) && p.auto!=="out";
+    return `<button type="button" role="tab" data-act="hsel" data-v="${d}" aria-pressed="${d===sel}" aria-label="${esc(cap(fDay.format(noon(d))))}"><small>${i===0?"Hoy":wdn(d)}</small><b>${dnum(d)}</b><i>${it.type==="vuelo"?`<u style="--c:var(--fly)"></u>`:""}${tr?`<u style="--c:var(--ex)"></u>`:""}${it.type==="guardia"||it.type==="blanco"?`<u style="--c:var(--res)"></u>`:""}</i></button>`; }).join("")}</div>`;
+}
 function vInicio(){
-  const now = new Date(), t = ymd(now), st = status(now), p = planned(t), n1 = night(t), tw = trainWin(t,p), it = info(t);
-  const nx = duties.find(d => d.s>now && !(st.live && d===st.duty));
+  const now = new Date(), t = ymd(now), st = status(now), sel = homeSel && homeSel >= t && homeSel <= addD(t,13) ? homeSel : t;
+  const p = planned(t), n1 = night(t), tw = trainWin(t,p), it = info(t), nu = nextUp();
   const dt = duties.filter(d => d.e>at(t,"00:00") && d.s<at(addD(t,1),"00:00"));
   const kS = dt.length ? [`${tt(dt[0].s)}–${tt(dt.at(-1).e)}`, dt.length>1 ? `${dt.length} jornadas` : `Jornada ${hShort(dt[0].e-dt[0].s)} h`]
     : actTxt(it) ? [actTxt(it), it.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa"]
     : [it.type==="fuera" ? "Pernocta" : kindS(it), it.type==="fuera" && it.place ? city(it.place) : "Sin servicio hoy"];
   const kT = isTrain(p) && p.auto!=="out" ? (tw.none ? ["Sin ventana", p.name] : [tt(tw.a), p.name]) : p && p.key==="P" ? ["Suave","Recuperación activa"] : p ? ["Descanso","Plan del bloque"] : ["–","Fuera del bloque"];
   const kD = n1.kind==="none" ? ["–","Sin ventana"] : [tt(n1.bed), `Levantarte ${tt(n1.wake)}`];
+  const isNow = nu && nu.t <= now, hora = nu ? `${tDay(nu.t,t)}${nu.e?` – ${tDay(nu.e,t)}`:""}` : "";
   let pre = "";
   if (t<PLAN_START){ const p1 = planned(PLAN_START);
     pre = `<div class="card"><div class="chd"><span class="ovl">Bloque de entrenamiento</span><small>Parte el ${sh(PLAN_START)}</small></div><p class="lead">${cap(fDay.format(noon(PLAN_START)))} es el día 1: ${p1?p1.name.toLowerCase():"entrenamiento"}.</p></div>`; }
   const wk = Array.from({length:7},(_,i)=>gRow(addD(t,i),"plan")).join("");
   return `<header class="hdr">
-    <div class="hrow"><span class="mark">${FI.plane}</span><div class="hb"><b>FlyFit</b><small>Vuelos · Entrenamiento · Descanso</small></div><button type="button" class="hbtn" data-nav="mas" aria-label="Perfil, ajustes y más">${FI.user}</button></div>
-    <div class="hdate"><span>${cap(fDay.format(now))}</span><h1>Hola, Jorge</h1></div>
-    <div class="live${st.live?" on":""}"><i></i><span><b>${st.label}.</b> ${st.where}${nx && !st.live ? ` Próximo vuelo ${until(nx.s-now)}.` : ""}</span></div>
+    <div class="hrow"><span class="hdate2">${cap(fDay.format(now))}</span><button type="button" class="hbtn" data-nav="mas" aria-label="Perfil, ajustes y más">${FI.user}</button></div>
+    <h1 class="hello">Hola, Jorge</h1>
+    <div class="live${st.live?" on":""}"><i></i><span><b>${st.label}.</b> ${st.where}</span></div>
+    <div class="nowc">
+      <div class="nb"><div><small>${nu ? (isNow ? "Ahora" : "Siguiente") : "Por hoy"}</small><b class="t">${nu ? esc(nu.b) : "Sin más actividades"}</b><span class="h">${esc(hora)}</span></div>
+        ${nu ? `<b class="cd" data-cd="${(isNow && nu.e ? nu.e : nu.t).getTime()}" data-pre="${isNow && nu.e ? "termina " : ""}">${isNow && nu.e ? "termina " + cdTxt(nu.e-now) : cdTxt(nu.t-now)}</b>` : ""}</div>
+      ${tl(t, true)}
+    </div>
     <div class="hk">
       <div><small>Servicio</small><b>${kS[0]}</b><span>${esc(kS[1])}</span></div>
       <div><small>Entreno</small><b>${kT[0]}</b><span>${esc(kT[1])}</span></div>
       <div><small>Dormir</small><b>${kD[0]}</b><span>${kD[1]}</span></div>
     </div>
   </header>
+  ${dayStrip(t, sel)}
   ${pre}
-  ${dayPlanCard(t, true)}
-  ${readyCard(t)}
-  ${mealPlanHtml(t)}
+  ${(() => { const nm = lastKey ? nextM(lastKey.slice(0,7)) : t.slice(0,7), short = !lastKey || lastKey < addD(t,7);
+    return short ? `<div class="card"><div class="rec" style="--c:var(--blue);margin-top:0;border-top:0;padding-top:0">${XI.info}<div>${lastKey ? (lastKey < t ? `Tu programación cargada terminó el ${fDM.format(noon(lastKey))}: el plan de sueño y entreno no ve tus vuelos.` : `Tu programación llega hasta el ${fDM.format(noon(lastKey))}.`) : "Aún no cargas tu programación."}<button type="button" class="linkish" data-act="import">Subir PDF de ${monthLabel(nm).toLowerCase()} ›</button></div></div></div>` : ""; })()}
+  ${dayPlanCard(sel, true, sel===t ? "Plan de hoy" : `Plan del ${wdn(sel).toLowerCase()} ${dnum(sel)}`)}
+  ${readyCard(sel)}
+  ${mealPlanHtml(sel)}
   <div class="card"><div class="chd"><span class="ovl">Próximos 7 días</span><button type="button" class="lnk" data-nav="cal">Agenda${FI.right}</button></div>
-    <ul class="gt">${wk}</ul>${LEG}</div>
+    <ul class="gt">${wk}</ul></div>
+  ${bkNag()}
   ${habMini(t)}
   ${dayCloseHtml()}${weekCloseHtml()}`;
 }
 
 /* ---------- Agenda ---------- */
-let calMode = "sem", calWs = null, curM = null;
+let calMode = "sem", calWs = null, curM = null, calSel = null;
 const minM = "2026-09";
-const maxM = () => { const a = PLAN_END.slice(0,7), b = (lastKey||"").slice(0,7); return a>b?a:b; };
+const maxM = () => { const a = PLAN_END.slice(0,7), b = (lastKey||"").slice(0,7), c = addD(today(),62).slice(0,7); return [a,b,c].sort().at(-1); };
+/* Cifras de un rango de días: vuelos, horas de servicio, pernoctas, días libres, sesiones y sueño medio */
+function rangeStats(a, b){
+  let fl = 0, dh = 0, away = 0, free = 0, trn = 0, done = 0, sl = 0, sn = 0;
+  for (let s=a; s<=b; s=addD(s,1)){
+    const i = info(s), p = planned(s), r = getDay(s), n = night(s);
+    if (i.type==="vuelo") fl++;
+    if (i.type==="fuera" || (i.type==="vuelo" && lastDest(i.duty)!=="SCL")) away++;
+    if (i.type==="libre" || i.type==="tierra") free++;
+    if (isTrain(p) && p.auto!=="out"){ trn++; if (r.st==="hecha" || r.st==="parcial") done++; }
+    if (n.kind!=="none"){ sl += n.len/60; sn++; }
+  }
+  duties.forEach(d => { const x = ymd(d.s); if (x>=a && x<=b) dh += (d.e-d.s)/36e5; });
+  return {fl, dh, away, free, trn, done, sl: sn ? sl/sn : null};
+}
+const statRow = items => `<div class="stats4">${items.map(([v,l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>`;
 function vCal(){
   const t = today();
   if (!calWs) calWs = weekStart(t<PLAN_START?PLAN_START:t);
   if (!curM) curM = t.slice(0,7);
   let body = "";
   if (calMode==="sem"){
-    const we = addD(calWs,6), wn = weekOf(calWs);
-    let fl = 0, trn = 0, sl = 0, sn = 0;
-    for (let i=0;i<7;i++){ const s = addD(calWs,i), p = planned(s), n = night(s); if (info(s).type==="vuelo") fl++; if (isTrain(p) && p.auto!=="out") trn++; if (n.kind!=="none"){ sl += n.len/60; sn++; } }
-    body = `<div class="wnav"><button type="button" class="iconb" data-act="wk7" data-v="-1" aria-label="Semana anterior">${FI.left}</button><div><b>${range(calWs,we)}</b><small>${wn>=1 && wn<=PLAN_WEEKS ? `Bloque: semana ${wn} de ${PLAN_WEEKS}` : "Fuera del bloque"}</small></div><button type="button" class="iconb" data-act="wk7" data-v="1" aria-label="Semana siguiente">${FI.right}</button></div>
-      <div class="card"><div class="kpis3" style="margin-top:0;border-top:0">
-        <div style="padding-top:0"><small>Días de vuelo</small><b>${fl}</b></div>
-        <div style="padding-top:0"><small>Sesiones</small><b>${trn}</b></div>
-        <div style="padding-top:0"><small>Sueño medio</small><b>${sn?kg(sl/sn):"–"}<span> h</span></b></div>
-      </div>${groupsHtml(calWs)}</div>
-      <ul class="roster">${Array.from({length:7},(_,i)=>dayRow(addD(calWs,i))).join("")}</ul>
-      <div style="margin:0 14px">${LEG}</div>`;
+    const we = addD(calWs,6), st = rangeStats(calWs, we);
+    body = `<div class="wnav"><button type="button" class="iconb" data-act="wk7" data-v="-1" aria-label="Semana anterior">${FI.left}</button><div><b>${range(calWs,we)}</b><small>${wkLabel(calWs)}</small></div><button type="button" class="iconb" data-act="wk7" data-v="1" aria-label="Semana siguiente">${FI.right}</button></div>
+      ${statRow([[st.fl,"días de vuelo"],[`${Math.round(st.dh)} h`,"de servicio"],[`${st.done}/${st.trn}`,"sesiones"],[st.sl!=null?`${kg(st.sl)} h`:"–","sueño medio"]])}
+      <ul class="roster grouped">${Array.from({length:7},(_,i)=>dayRow(addD(calWs,i))).join("")}</ul>
+      <div class="legwrap">${LEG}</div>`;
   } else {
     const first = `${curM}-01`, nm = `${nextM(curM)}-01`, start = monday(first), lastD = addD(nm,-1), end = addD(lastD, 6-wd(lastD));
+    const sel = calSel && calSel.slice(0,7)===curM ? calSel : (t.slice(0,7)===curM ? t : first), st = rangeStats(first, lastD);
     let g = ["L","M","M","J","V","S","D"].map(x=>`<span class="h">${x}</span>`).join("");
     for (let k=start; k<=end; k=addD(k,1)){
-      const i = info(k), p = planned(k), r = getDay(k);
+      const i = info(k), p = planned(k), r = getDay(k), out = k.slice(0,7)!==curM;
       const trn = isTrain(p) && p.auto!=="out", ok = r.st==="hecha"||r.st==="parcial";
-      const ics = flightIcons(i) + (trn ? `<i class="tr${ok?" ok":""}">${FI.dumb}</i>` : "");
       const lbl = `${fDay.format(noon(k))}: ${KIND[i.type]}${i.type==="vuelo"?`, ${flightKind(i)}`:""}${p?`, ${p.name}`:""}${ok?", hecha":""}`;
-      g += `<button type="button" class="mday${k.slice(0,7)!==curM?" out":""}${k===t?" today":""}" style="--t:${TONE[i.type]}" data-nav="dia" data-s="${k}" aria-label="${esc(lbl)}"><span class="n">${dnum(k)}</span><span class="ics">${ics}</span><span class="c">${codeOf(i)||""}</span></button>`;
+      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
     }
-    body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
-      <div class="mgrid">${g}</div>
-      <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Fuera</span><span style="--t:var(--res)"><i></i>Día B o HSB</span><span style="--t:var(--off)"><i></i>Libre o DR</span><span style="--t:var(--ground)"><i></i>DH o reunión</span></div>
-      <div class="mlegend ic2"><span><b class="fl">${FI.to}</b>Sale a pernocte</span><span><b class="fl">${FI.ld}</b>Vuelve de pernocte</span><span><b class="fl">${FI.to}${FI.ld}</b>Va y vuelve el mismo día</span><span><b class="tr">${FI.dumb}</b>Entrenamiento</span></div>`;
+    body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b><small>${st.fl ? `${st.fl} días de vuelo` : "Sin vuelos cargados"}</small></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
+      ${statRow([[`${Math.round(st.dh)} h`,"de servicio"],[st.away,"noches fuera"],[st.free,"días libres"],[`${st.done}/${st.trn}`,"sesiones"]])}
+      <div class="card mcard"><div class="mgrid">${g}</div>
+        <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Pernocta</span><span style="--t:var(--res)"><i></i>B o HSB</span><span style="--t:var(--off)"><i></i>Libre</span><span><i class="dotx"></i>Entreno</span></div></div>
+      ${dayPlanCard(sel, true, cap(fDay.format(noon(sel))))}`;
   }
   return `${bar("Agenda", moreBtn, true)}
     <div class="tabsx"><button type="button" data-act="calmode" data-v="sem" aria-pressed="${calMode==="sem"}">Semana</button><button type="button" data-act="calmode" data-v="mes" aria-pressed="${calMode==="mes"}">Mes</button></div>
     ${body}
     <div class="calfoot"><span>${lastKey ? `Programación hasta el ${fDM.format(noon(lastKey))}` : ""}</span><button type="button" class="btn ghost sm" data-act="import">Cargar programación</button></div>`;
 }
+/* Deslizar a los lados en Agenda: semana o mes anterior / siguiente */
+(() => { let x0 = null, y0 = 0;
+  document.addEventListener("touchstart", e => { if (R.v!=="cal" || e.touches.length!==1 || e.target.closest(".days,input,textarea,select")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener("touchend", e => { if (x0==null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 45) return; const d = dx < 0 ? 1 : -1;
+    if (calMode==="sem") calWs = addD(calWs, 7*d); else { const m = d>0 ? nextM(curM) : prevM(curM); if (m < minM || m > maxM()) return; curM = m; calSel = null; }
+    lastViewKey = ""; render(true); }, {passive:true});
+})();
 
 /* ---------- Descanso ---------- */
 let desSel = null;
 function restParams(){
   const c = RC(), opt = (arr, v, f=x=>x) => arr.map(x => `<option value="${x}"${String(x)===String(v)?" selected":""}>${f(x)}</option>`).join("");
   const times = (a,b,st) => { const o = []; for (let m=a; m<=b; m+=st){ const h = Math.floor(m/60)%24; o.push(`${String(h).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`); } return o; };
-  return `<div class="card">
-    <div class="chd"><span class="ovl">Parámetros de descanso</span>${XI.gear.replace("<svg ","<svg width=\"16\" height=\"16\" style=\"color:var(--muted)\" ")}</div>
+  return `<details class="card set"><summary><span class="ovl">Parámetros de descanso</span><small>Sueño ${fmtH(c.sleepH)} · levantarte ${fmtH(c.prep/60)} antes · traslado ${fmtH(c.home/60)}</small></summary>
     <p class="lead">Con estos valores se calculan tu hora de acostarte, las siestas y la ventana de entrenamiento. Después de aterrizar se cuenta el traslado a casa (o al hotel) y luego el descanso post vuelo antes de entrenar.</p>
     <div class="two" style="margin-top:12px">
       <div class="fld"><label for="rc-sl">Sueño objetivo</label><select id="rc-sl" data-act="rc" data-v="sleepH">${opt([6.5,7,7.5,8,8.5,9], c.sleepH, fmtH)}</select></div>
@@ -1903,7 +2334,7 @@ function restParams(){
       <div class="fld"><label for="rc-hm">Aterrizaje a casa</label><select id="rc-hm" data-act="rc" data-v="home">${opt([60,90,120,150,180], c.home, x=>fmtH(x/60))}</select></div>
       <div class="fld"><label for="rc-ht">Aterrizaje al hotel</label><select id="rc-ht" data-act="rc" data-v="hotel">${opt([30,45,60,90,120], c.hotel, x=>fmtH(x/60))}</select></div>
       <div class="fld"><label for="rc-po">Descanso post vuelo</label><select id="rc-po" data-act="rc" data-v="post">${opt([0,30,60,90,120,180], c.post, x=>x?fmtH(x/60):"Sin descanso")}</select></div>
-    </div></div>`;
+    </div></details>`;
 }
 function vDes(){
   const t = today(), s = desSel || t, n0 = night(addD(s,-1)), n1 = night(s), rec = getDay(s), n = rec.n || {}, c = RC(), np = napOf(s);
@@ -1914,13 +2345,13 @@ function vDes(){
     return `<li><span class="gd">${wdn(ds)} ${dnum(ds)}</span><span>${ymd(pv.e)===ds ? tt(pv.e) : `${wdn(ymd(pv.e))} ${dnum(ymd(pv.e))}, ${tt(pv.e)}`} → ${tt(d.s)}</span><b class="${gc(h)}">${fmtGap(h)}</b></li>`; }).join("");
   return `${bar("Descanso", moreBtn, true)}<div data-d="${s}">
     <div class="dnav"><button type="button" class="iconb" data-act="desd" data-v="-1" aria-label="Día anterior">${FI.left}</button><b>${s===t?"Hoy":cap(fDay.format(noon(s)))}</b><button type="button" class="iconb" data-act="desd" data-v="1" aria-label="Día siguiente">${FI.right}</button></div>
-    <div class="card">
+    <div class="card night">
       <div class="chd"><span class="ovl">${s===t?"Esta noche":`Noche del ${wdn(s).toLowerCase()} ${dnum(s)}`}</span><small>Objetivo ${fmtH(c.sleepH)}</small></div>
-      ${n1.kind==="none" ? `<p class="warn" style="margin:0">Entre jornadas no queda ventana para dormir. Siesta de 20-30 min donde puedas.</p>` : `
-      <div class="sp"><div><small>${n1.kind==="pre"?"Sueño previo":"Acostarte"}</small><b>${tt(n1.bed)}</b></div><span class="spl">${FI.moon}<i></i>${hDur(n1.wake-n1.bed)}<i></i>${FI.sun}</span><div><small>Levantarte</small><b>${tt(n1.wake)}</b></div></div>
-      <p class="note">${n1.why ? `Ajustado por ${esc(n1.why)}${n1.short?`; quedan ${fmtH(c.sleepH - n1.len/60)} bajo tu objetivo`:""}.` : "Sin vuelos que condicionen esta noche: horario habitual."}</p>`}
-      ${n1.recup ? `<p class="note">Al aterrizar, sueño de recuperación de ${tt(n1.recup.a)} a ${tt(n1.recup.b)}.</p>` : ""}
-      ${np ? `<p class="note">Siesta sugerida de ${tt(np.a)} a ${tt(np.b)}, antes de la jornada de las ${tt(np.d.s)}.</p>` : ""}
+      ${n1.kind==="none" ? `<p class="nwarn">Entre jornadas no queda ventana para dormir. Siesta de 20-30 min donde puedas.</p>` : `
+      <div class="nt"><div><small>${n1.kind==="pre"?"Sueño previo":"Acostarte"}</small><b>${tt(n1.bed)}</b></div><div class="nd"><b>${hDur(n1.wake-n1.bed)}</b><small>de sueño</small></div><div class="r"><small>Levantarte</small><b>${tt(n1.wake)}</b></div></div>
+      <div class="sbar" aria-hidden="true"><i style="width:${Math.min(100, n1.len/600*100).toFixed(1)}%"></i><u style="left:${Math.min(100, c.sleepH*60/600*100).toFixed(1)}%"></u></div>
+      <p class="nnote">${n1.why ? `Ajustado por ${esc(n1.why)}${n1.short?`; quedan ${fmtH(c.sleepH - n1.len/60)} bajo tu objetivo`:""}.` : "Sin vuelos que condicionen esta noche: horario habitual."}</p>`}
+      <div class="nchips">${caf ? `<span>${FI.sun}Cafeína hasta las ${tt(caf)}</span>` : ""}${np ? `<span>${FI.moon}Siesta ${tt(np.a)}–${tt(np.b)}</span>` : ""}${n1.recup ? `<span>${FI.bed}Recuperación ${tt(n1.recup.a)}–${tt(n1.recup.b)}</span>` : ""}</div>
     </div>
     ${readyCard(s)}
     <div class="card">
@@ -1932,16 +2363,16 @@ function vDes(){
       <div class="seg5" role="group" aria-label="Calidad del sueño">${SLQ.map((l,i)=>`<button type="button" class="${pop(`${s}:sl:${i+1}`)}" data-act="sueno" data-v="${i+1}" aria-pressed="${n.sueno===i+1}"><b>${i+1}</b><small>${l}</small></button>`).join("")}</div>
     </div>
     <div class="card"><div class="chd"><span class="ovl">Plan de sueño, 7 noches</span><small>Toca un día</small></div>
-      <ul class="gt">${Array.from({length:7},(_,i)=>gRow(addD(s,i),"sueno")).join("")}</ul>${LEG}</div>
-    ${gaps ? `<div class="card"><div class="chd"><span class="ovl">Descanso entre jornadas</span><small>Término → presentación</small></div><ul class="gaps">${gaps}</ul>
+      <ul class="gt">${Array.from({length:7},(_,i)=>gRow(addD(s,i),"sueno")).join("")}</ul></div>
+    ${gaps ? `<div class="card"><div class="chd"><span class="ovl">Entre jornadas</span><small>Del término a la próxima presentación</small></div><ul class="gaps">${gaps}</ul>
       <p class="note">En rojo, menos de 12 h; en ámbar, menos de 16 h. Esos días la app prioriza el sueño sobre el entrenamiento.</p></div>` : ""}
     <div class="card"><div class="chd"><span class="ovl">Pautas para hoy</span></div><ul class="tips">
-      ${caf ? `<li>Última cafeína antes de las <b>${tt(caf)}</b>, 6 h antes de acostarte.</li>` : ""}
       <li>Termina el entrenamiento al menos 2 h antes de dormir.</li>
       <li>Antes de una presentación temprana, cena liviana y pantalla fuera 30 min antes de acostarte.</li>
       <li>Tras un servicio nocturno, duerme a oscuras y despierta antes de las 13:00 para no desordenar la noche.</li>
       <li>Fuera de base, si vuelves en menos de 48 h, mantén el horario de Chile.</li>
     </ul></div>
+    ${icsCard()}
     ${restParams()}
   </div>`;
 }
@@ -1970,7 +2401,7 @@ function vDia(s){
   } else {
     const txt = i.type==="fuera" ? `${i.place?`Todo el día en ${city(i.place)}.`:"Pernoctas fuera de Santiago."}${i.back?` Vuelves el ${fDay.format(noon(i.back))}.`:""}`
       : i.type==="blanco" ? `Hasta las 21:00 del día anterior te pueden asignar actividad. Si no te activan, entrenas normal.`
-      : i.type==="guardia" ? `Turno en casa (HSB1) de ${i.hs} a ${i.he}. Pueden llamarte a volar en ese horario; el gimnasio queda para después.`
+      : i.type==="guardia" ? `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}. Pueden llamarte a volar en ese horario; el gimnasio queda ${i.hs >= "10:00" ? "para la mañana, antes del turno" : "para después del turno"}.`
       : i.type==="reunion" ? `Reunión con tu jefa de ${i.hs} a ${i.he}.`
       : i.type==="libre" ? (i.code==="DR" ? "DR: día requerido, libre que solicitaste." : `Sin vuelos. Día libre en Santiago.${i.note?` ${esc(i.note)}`:""}`)
       : i.type==="tierra" ? "Feriado devuelto, sin vuelos." : "Este día no está en la programación cargada.";
@@ -1982,7 +2413,7 @@ function vDia(s){
     const trn = isTrain(p) && p.auto!=="out", tw = trainWin(s,p);
     const ic = trn ? `<span class="ic ex">${FI.dumb}</span>` : p.key==="P" ? `<span class="ic rest">${FI.walk}</span>` : `<span class="ic rest">${FI.moon}</span>`;
     const bd = trn ? `<span class="bdg ex">Entreno</span>` : `<span class="bdg rest">Descanso</span>`;
-    plan = `<div class="card"><div class="chd"><span class="ovl">Entrenamiento</span><small>Semana ${weekOf(s)} de ${PLAN_WEEKS}, día ${dayOf(s)}</small></div>
+    plan = `<div class="card"><div class="chd"><span class="ovl">Entrenamiento</span><small>${wkLabel(s)}</small></div>
       <div class="pch">${ic}<div><b>${p.name}</b><small>${p.rt ? `${cap(wkTxt(s, ROUT[p.rt]))}.` : esc(p.det)}</small></div>${bd}</div>
       ${trn ? (tw.none ? `<div class="winrow no">${XI.info}<span>Sin ventana segura de ${tw.D} min entre sueño y servicio.</span></div>` : `<div class="winrow">${XI.ok}<span>Ventana sugerida: <b>${tt(tw.a)} a ${tt(tw.b)}</b></span></div>`) : ""}
       <p class="tipline">${esc(adaptFor(s,p))}</p>${an?`<span class="autotag">${an}</span>`:""}
@@ -1996,6 +2427,7 @@ function vDia(s){
     ${top}
     ${dayPlanCard(s, false)}
     ${plan}
+    ${svDayCard(s)}
     ${readyCard(s)}
     ${mealPlanHtml(s)}
     <div class="card" style="padding:4px 16px"><button type="button" class="rowlink" style="border:0;background:transparent;padding:10px 0;margin:0" data-nav="nut" data-s="${s}"><span class="ic ex" style="width:34px;height:34px">${FI.apple}</span><span class="tx"><b>Nutrición y hábitos</b><small>${hb} de ${HKEYS.length} hábitos cumplidos</small></span>${chev}</button></div>
@@ -2008,11 +2440,12 @@ function vEnt(){
   const t = today(), s = entSel || (t<PLAN_START?PLAN_START:t), ws = weekStart(s), wn = weekOf(s), p = planned(s), rec = getDay(s), wk = weekDays(ws);
   const circ = wk.out.map(x => `<button type="button" class="${x.s===s?"sel":""}" data-act="entday" data-v="${x.s}" aria-label="${esc(cap(fDay.format(noon(x.s))))}"><span>${ini(x.s)}</span><i class="cir ${x.st}${x.s===t?" today":""}">${x.ic}</i></button>`).join("");
   const inB = wn>=1 && wn<=PLAN_WEEKS;
-  const head = `<div class="card"><div class="chd"><span class="ovl">${inB?`Semana ${wn} de ${PLAN_WEEKS}`:"Fuera del bloque"}</span><small>${sh(ws)} al ${sh(addD(ws,6))}</small></div>
+  const head = `<div class="card"><div class="chd"><span class="ovl">${wkLabel(s)}</span><small>${sh(ws)} al ${sh(addD(ws,6))}</small></div>
     <div class="pbar" style="margin-top:0"><i style="width:${Math.round(wk.comp/7*100)}%"></i></div><p class="pcap">${wk.comp} de 7 días completados</p>
     <div class="circles">${circ}</div>
     <div class="legend"><span><i style="--c:var(--ex)"></i>Ejercicio</span><span><i style="--c:var(--rest)"></i>Descanso</span><span><i style="--c:var(--fly)"></i>Vuelo</span></div>
-    ${groupsHtml(ws)}</div>`;
+    ${groupsHtml(ws)}
+    ${s>PLAN_END ? `<div class="rec" style="--c:var(--blue)">${XI.info}<div>El bloque de Coke terminó el ${fDM.format(noon(PLAN_END))}: sigues en mantención con el último nivel. ¿Te dio rutinas nuevas o quieres partir de nuevo desde el nivel 1?<button type="button" class="linkish" data-act="newblock">Iniciar nuevo bloque desde hoy ›</button></div></div>` : ""}</div>`;
   const ttl = s===t ? "Plan de hoy" : `Plan del ${wdn(s).toLowerCase()} ${dnum(s)}`;
   let body = "";
   const tr = isTrain(p) && p.auto!=="out", tw = trainWin(s,p);
@@ -2027,13 +2460,12 @@ function vEnt(){
         return `<li><button type="button" class="${pop(`${s}:ex:${e.id}`)}" data-act="exdone" data-v="${e.id}" aria-pressed="${!!ex[e.id]?.done}"><span class="bx">${CHECK}</span><span><b>${esc(nm)} (${vol})</b><small>${load ? (load==="PC"?"Peso corporal":load) : ""}${r.circuit?" · 5 vueltas":""}</small></span></button></li>`; })
     ].join("");
     body = `<h3 class="sec">${ttl}</h3>
-      <div class="card"><div class="pch"><span class="ic ex" style="width:52px;height:52px">${FI.dumb}</span><div><b>${p.name}</b><small>Semana ${weekOf(s)}: ${wkTxt(s,r)}. Unos ${estMin(p.rt,w)} min.</small></div><span class="bdg ex">Entreno</span></div>
+      <div class="card"><div class="pch"><span class="ic ex" style="width:52px;height:52px">${FI.dumb}</span><div><b>${p.name}</b><small>${cap(wkTxt(s,r))} · unos ${estMin(p.rt,w)} min</small></div><span class="bdg ex">Entreno</span></div>
         ${win}${an(p)}
         <ul class="chk">${items}</ul>
         <p class="tipline">${esc(adaptFor(s,p))}</p>
-      </div>
-      <h3 class="sec">Detalle del entrenamiento</h3>
-      <div class="card" style="padding:4px 16px 14px"><button type="button" class="rowlink" data-nav="rut" data-s="${s}"><span class="play">${FI.play}</span><span class="tx"><b>${r.circuit?"Cronómetro y tiempos por vuelta":"Kilos, esfuerzo y estado"}</b><small>${r.ex.length} ejercicios${r.circuit?", 5 vueltas con 1:30 de descanso":""}</small></span>${chev}</button></div>`;
+        <button type="button" class="btn block big go" data-nav="rut" data-s="${s}">${FI.play}${r.circuit ? "Empezar circuito" : "Empezar rutina"}</button>
+      </div>`;
   } else if (tr){
     body = `<h3 class="sec">${ttl}</h3>
       <div class="card" data-d="${s}"><div class="pch"><span class="ic ex">${p.type==="fuerza"?FI.dumb:FI.walk}</span><div><b>${p.name}</b><small>${esc(p.det)}</small></div><span class="bdg ex">Entreno</span></div>${win}${an(p)}
@@ -2055,7 +2487,7 @@ function groupsHtml(ws){
   for (let i=0;i<7;i++){ const p = planned(addD(ws,i)); if (!isTrain(p) || p.auto==="out") continue; n++;
     if (p.key==="INF") lo++; else if (p.key==="SUP") up++; else if (p.key==="FB"){ lo++; up++; } else ca++; }
   const c = (l,x) => `<span class="gch${x>=2?" ok":""}">${l} ${x}×</span>`;
-  return `<div class="gchips"><span class="gch tot">${n} ${n===1?"sesión":"sesiones"}</span>${c("Piernas",lo)}${c("Torso",up)}${c("Cardio",ca)}</div>`;
+  return `<p class="gsum"><b>${n} ${n===1?"sesión":"sesiones"}</b> · piernas ${lo}× · torso ${up}× · cardio ${ca}×</p>`;
 }
 /* Series y duración estimada con 90 s de descanso */
 const REST_S = 90;
@@ -2083,7 +2515,7 @@ function ssMin(rt, w){
   }
   return Math.round(t/60/5)*5;
 }
-const wkTxt = (s, r) => `nivel ${rwk(s)} de ${COKE_WEEKS} de Coke, ${r.weeks[rwk(s)-1].toLowerCase()}`;
+const wkTxt = (s, r) => PLAN[s]?.maint ? `mantención en nivel ${COKE_WEEKS} de Coke, ${r.weeks[COKE_WEEKS-1].toLowerCase()}` : `nivel ${rwk(s)} de ${COKE_WEEKS} de Coke, ${r.weeks[rwk(s)-1].toLowerCase()}`;
 
 /* ---------- Detalle de entrenamiento ---------- */
 function vRut(s){
@@ -2112,9 +2544,9 @@ function vRut(s){
       <p class="note" data-laptot>${tot.length ? `Total ${fmtT(sum(tot))}${ptot.length===tot.length ? (sum(tot)<=sum(ptot) ? `, ${fmtT(sum(ptot)-sum(tot))} más rápido que el ${sh(prev[0])}` : `, ${fmtT(sum(tot)-sum(ptot))} más lento que el ${sh(prev[0])}`) : ""}.` : "Usa el cronómetro o escribe cada vuelta. Descanso de 1:30 min entre vueltas."}</p><p class="note"><b>Objetivo de Coke:</b> registrar el mejor tiempo posible manteniendo una buena técnica. El circuito no cambia en las 4 semanas.</p></div>`;
   }
   return `${bar("Detalle de entrenamiento")}<div data-d="${s}"><div class="routine">
-    <div class="rtitle"><h2>${p.name}</h2><p>${cap(fDay.format(noon(s)))}. Semana ${weekOf(s)} de ${PLAN_WEEKS}: ${wkTxt(s,r)}.</p>
+    <div class="rtitle"><h2>${p.name}</h2><p>${cap(fDay.format(noon(s)))} · ${cap(wkTxt(s,r))}</p>
       <div class="durpill">${FI.timer}<span>Unos <b>${estMin(p.rt,w)} min</b> con calentamiento, activación y ${r.circuit?"1:30 entre vueltas":"90 s entre series"}</span></div></div>
-    ${!r.circuit && estMin(p.rt,w)>50 ? `<div class="tipbox">${FI.bulb}<div><p><b>¿Poco tiempo? Hazla en superserie (unos ${ssMin(p.rt,w)} min).</b> Alterna los ejercicios de a dos: una serie de A, una de B y vuelves a A. Cada ejercicio sigue descansando 90 s o más.</p><p>${(()=>{ const out=[]; for (let i=0;i<r.ex.length;i+=2){ const nm = e => Array.isArray(e.n)?e.n[w-1]:e.n; out.push(r.ex[i+1] ? `${nm(r.ex[i])} + ${nm(r.ex[i+1])}` : nm(r.ex[i])); } return out.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>"); })()}</p><p style="color:var(--muted)">Coméntaselo a Coke antes de usarla.</p></div></div>` : ""}
+    ${!r.circuit && estMin(p.rt,w)>50 ? `<details class="card set ss"><summary><span class="ovl">¿Poco tiempo? Superserie</span><small>Unos ${ssMin(p.rt,w)} min en vez de ${estMin(p.rt,w)}</small></summary><div><p> Alterna los ejercicios de a dos: una serie de A, una de B y vuelves a A. Cada ejercicio sigue descansando 90 s o más.</p><p>${(()=>{ const out=[]; for (let i=0;i<r.ex.length;i+=2){ const nm = e => Array.isArray(e.n)?e.n[w-1]:e.n; out.push(r.ex[i+1] ? `${nm(r.ex[i])} + ${nm(r.ex[i+1])}` : nm(r.ex[i])); } return out.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>"); })()}</p><p style="color:var(--muted)">Coméntaselo a Coke antes de usarla.</p></div></details>` : ""}
     <div class="card"><h3>Calentamiento</h3><ul class="wlist">${WARM.map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join("")}<li><b>Activación.</b> ${r.act}</li></ul></div>
     <h3 class="sec">Ejercicios <small style="font-size:.78rem;color:var(--muted);font-weight:600">${nDone} de ${r.ex.length}</small></h3>
     <div class="card"><ul class="exl">${rows}</ul></div>
@@ -2154,9 +2586,51 @@ function vNut(){
   const ml = meals(), log = rec.log || [], agua = n.agua||0, glasses = Math.floor(agua/500);
   const sleep = n.sueno ?? (h.sueno ? 4 : null), kc = n.kcal||0, kp = Math.min(1, kc/GOAL.kcal);
   const mb = (k,l,c) => `<div class="mb"><div class="mbl"><span>${l}</span><span data-o="${k}">${nf(n[k])} g / ${GOAL[k]} g</span></div><div class="mbt"><i class="${c}" data-b="${k}" style="width:${Math.min(100,(n[k]||0)/GOAL[k]*100)}%"></i></div></div>`;
+  const pc = ["d","a","c"].filter(k => rec.pm?.[k]).length, hs = n.horas ?? null;
+  const rings = [["agua","Agua",`${lt(agua)} L`,"de 2 L",agua/GOAL.agua,"#2F7DE6"],["prot","Proteína",`${pc} de 3`,"comidas",pc/3,"var(--teal)"],
+    ["pasos","Pasos",nf(n.pasos||0),"de 10 mil",(n.pasos||0)/10000,"var(--ex)"],["sueno","Sueño",hs!=null?`${kgFmt(hs)} h`:"–","de 7 h",hs!=null?hs/GOAL.sueno:0,"var(--sleep)"]];
   return `${bar("Nutrición", moreBtn, true)}<div data-d="${s}" class="habcard">
     <div class="dnav"><button type="button" class="iconb" data-act="nutd" data-v="-1" aria-label="Día anterior">${FI.left}</button><b>${s===t?"Hoy":cap(fDay.format(noon(s)))}</b><button type="button" class="iconb" data-act="nutd" data-v="1" aria-label="Día siguiente"${s>=t?" disabled":""}>${FI.right}</button></div>
-    <div class="card goal"><span class="ic">${FI.target}</span><div><small>Pauta de tu nutricionista</small><b>Detener el aumento de peso con hábitos sostenibles</b><small>Comer cada 4 a 5 h, proteína en cada comida, agua como bebida principal y llegar a elegir, no comer con urgencia.</small>
+    <div class="card"><div class="chd"><span class="ovl">${s===t?"Tu día":"Ese día"}</span><small data-count>${habCount(rec)} de ${HKEYS.length} hábitos</small></div>
+      <div class="rings">${rings.map(([k,l,v,u,pct,c]) => miniRing(k,l,v,u,pct,c)).join("")}</div></div>
+    ${mealPlanHtml(s)}
+    <h3 class="sec">Comidas</h3>
+    <div class="card food">
+      ${MSLOT.map(([k,l,e]) => { const txt = rec.food?.[k] || "", open = FOPEN.has(k), rc = open ? recentFoods(k, s) : [];
+        const pmb = k!=="o" ? `<button type="button" class="pmt${rec.pm?.[k]?" on":""}" data-act="pm" data-v="${k}" aria-pressed="${!!rec.pm?.[k]}">${rec.pm?.[k]?CHECK.replace("<svg ","<svg width=\"12\" height=\"12\" ")+" Con proteína":"+ Proteína"}</button>` : "";
+        return `<div class="fslot${open?" open":""}${txt?" has":""}"><button type="button" class="fhead" data-act="fopen" data-v="${k}" aria-expanded="${open}"><span class="em" aria-hidden="true">${e}</span><span class="tx"><b>${l}</b><small>${txt ? esc(txt.length>60 ? txt.slice(0,60)+"…" : txt) : "Toca para anotar"}</small></span>${txt?`<span class="okd">${CHECK}</span>`:`<span class="plus">+</span>`}</button>${pmb}
+          ${open ? `<div class="fbody2"><textarea data-act="food" data-v="${k}" rows="2" placeholder="${{d:"Ej: 2 huevos, pan integral, café",a:"Ej: pollo, arroz, ensalada",o:"Ej: yogur con fruta",c:"Ej: salmón con verduras"}[k]}">${esc(txt)}</textarea>
+            ${rc.length ? `<div class="fpicks"><small>Repetir:</small>${rc.map(x=>`<button type="button" class="fpick" data-act="fpick" data-v="${k}" data-t="${esc(x)}">${esc(x.length>34?x.slice(0,34)+"…":x)}</button>`).join("")}</div>` : ""}</div>` : ""}</div>`; }).join("")}
+      ${(rec.extra||[]).map((x,i) => `<div class="fx"><span class="em sm" aria-hidden="true">·</span><input type="time" data-act="fxh" data-v="${i}" value="${esc(x.h||"")}" aria-label="Hora"><input type="text" data-act="fxt" data-v="${i}" value="${esc(x.t||"")}" placeholder="¿Qué comiste?" aria-label="Otra comida ${i+1}"><button type="button" class="fxdel" data-act="fxdel" data-v="${i}" aria-label="Quitar">×</button></div>`).join("")}
+      <button type="button" class="addfood" data-act="fextra">+ Agregar otra comida</button>
+      ${ml.length ? `<p class="lead" style="margin-top:14px">Suma calorías con una comida frecuente:</p><div class="meals">${ml.map((m,i) => `<button type="button" class="mchip" data-act="meal" data-v="${i}">+ ${esc(m.name)}<small>${nf(m.kcal)} kcal, ${nf(m.prot)} g prot.</small></button>`).join("")}</div>` : ""}
+      ${log.length ? `<ul class="logl">${log.map((m,i) => `<li>${esc(m.name)}<button type="button" data-act="unmeal" data-v="${i}" aria-label="Quitar ${esc(m.name)}">×</button></li>`).join("")}</ul>` : ""}
+    </div>
+    <h3 class="sec">Agua</h3>
+    <div class="card">
+      <div class="water">${bottleSvg(agua)}<div class="wtx"><b data-out="agua">${lt(agua)} L</b><small data-out2="agua">${agua>=GOAL.agua ? "¡Meta cumplida!" : `Te faltan ${lt(GOAL.agua-agua)} L de 2 L`}</small>
+        <div class="wbtns"><button type="button" class="wb" data-act="add" data-v="agua" data-n="250">+250 ml<small>Vaso</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="500">+500 ml<small>Botella</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="750">+750 ml<small>Grande</small></button></div>
+        <button type="button" class="linkish" data-act="add" data-v="agua" data-n="-250">Quitar 250 ml</button></div></div>
+      <div class="hsec beb"><div><b>Bebida sin azúcar</b><small data-out="beb">${n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida"}</small></div>
+        <div class="mctl"><button type="button" class="mbtn" data-act="beb" data-v="-1" aria-label="Quitar un vaso de bebida">−</button><b class="bn" data-out="bebn">${n.beb||0}</b><button type="button" class="mbtn p" data-act="beb" data-v="1">+ vaso</button></div></div>
+    </div>
+    <h3 class="sec">Hábitos</h3>
+    <div class="card hlist">
+      <div class="hsec"><div class="flab"><span>Pasos</span><b data-out="pasos">${nf(n.pasos)}</b></div>
+        <input type="range" class="slider" min="0" max="20000" step="250" data-act="slide" data-v="pasos" value="${n.pasos||0}" style="--p:${Math.min(100,(n.pasos||0)/200)}%" aria-label="Pasos del día">
+        <div class="sticks"><span>0</span><span>5 mil</span><span class="goal">10 mil</span><span>15 mil</span><span>20 mil</span></div></div>
+      <div class="hsec swrow"><span>Comí lento una comida (15 a 20 min, sentado)</span><button type="button" class="switch" role="switch" data-act="lenta" aria-checked="${!!h.lenta}" aria-label="Comí lento una comida"><i></i></button></div>
+      <button type="button" class="rowlink" data-nav="des" data-s="${s}"><span class="ic sl" style="width:34px;height:34px">${FI.moon}</span><span class="tx"><b>Sueño</b><small>${hs!=null?`${fmtH(hs)}`:"Sin registrar"}${n.sueno?` · ${SLQ[n.sueno-1].toLowerCase()}`:""} · se registra en Descanso</small></span>${chev}</button>
+    </div>
+    <details class="card nums"><summary>Calorías y macros <small>opcional, si sabes las cifras</small></summary>
+      <div class="kc"><div class="kring${kc>GOAL.kcal?" over":""}" data-kring><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44" fill="none" stroke-width="11" class="tr"/><circle cx="55" cy="55" r="44" fill="none" stroke-width="11" stroke-linecap="round" class="va" style="--c0:${KR.toFixed(2)}" stroke-dasharray="${KR.toFixed(2)}" stroke-dashoffset="${(KR*(1-kp)).toFixed(2)}"/></svg><div><b data-o="kcal">${nf(kc)}</b><small>kcal</small></div></div>
+        <div><div class="kgoal">de ${nf(GOAL.kcal)} kcal</div>${mb("prot","Proteínas","p")}${mb("cb","Carbohidratos","c")}${mb("gr","Grasas","g")}</div></div>
+      <div class="msteps">${Object.entries(MSTEP).map(([k,m]) => `<div class="mstep"><div class="ml"><b>${m.l}</b><small>meta ${nf(GOAL[k])} ${m.u}</small></div>
+        <div class="mctl"><button type="button" class="mbtn" data-act="add" data-v="${k}" data-n="${m.st[0]}" aria-label="Restar ${Math.abs(m.st[0])} ${m.u}">−</button><input type="number" inputmode="numeric" min="0" data-act="n" data-v="${k}" value="${n[k]??""}" placeholder="0" aria-label="${m.l} en ${m.u}"><button type="button" class="mbtn p" data-act="add" data-v="${k}" data-n="${m.st[1]}">+${m.st[1]}</button><button type="button" class="mbtn p" data-act="add" data-v="${k}" data-n="${m.st[2]}">+${m.st[2]}</button></div></div>`).join("")}</div>
+      <p class="hint">Tu nutricionista no te pidió contar calorías: lo importante es anotar qué comiste y que haya proteína.</p>
+    </details>
+    ${emoHtml(s)}
+    <details class="card goal2"><summary><span class="ovl">Pauta de tu nutricionista</span><small>Detener el aumento de peso con hábitos sostenibles</small></summary><div><small>Comer cada 4 a 5 h, proteína en cada comida, agua como bebida principal y llegar a elegir, no comer con urgencia.</small>
       <details class="acu"><summary>Acuerdos para el próximo control</summary><ul>
         <li>Planificar la comida de cada vuelo y llevar colación de respaldo.</li>
         <li>Proteína en desayuno, almuerzo y cena (porción del tamaño de la palma).</li>
@@ -2164,46 +2638,7 @@ function vNut(){
         <li>Pausa de 10 minutos ante ganas de comer sin hambre clara.</li>
         <li>Registrar al menos 3 situaciones de picoteo o comer emocional.</li>
         <li>Que el agua supere a la bebida: un vaso de agua antes de cada vaso de bebida.</li>
-        <li>Papas fritas: porción servida en un plato, sentado, con proteína y una pausa a la mitad.</li></ul></details></div></div>
-    ${mealPlanHtml(s)}
-    <h3 class="sec">${s===t?"Hoy":cap(sh(s))} <small style="font-size:.78rem;color:var(--muted);font-weight:600" data-count>${habCount(rec)} de ${HKEYS.length} hábitos</small></h3>
-    <details class="card nums"><summary>Calorías y macros <small>opcional, si sabes las cifras</small></summary>
-      <div class="kc"><div class="kring${kc>GOAL.kcal?" over":""}" data-kring><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44" fill="none" stroke-width="11" class="tr"/><circle cx="55" cy="55" r="44" fill="none" stroke-width="11" stroke-linecap="round" class="va" stroke-dasharray="${KR.toFixed(2)}" stroke-dashoffset="${(KR*(1-kp)).toFixed(2)}"/></svg><div><b data-o="kcal">${nf(kc)}</b><small>kcal</small></div></div>
-        <div><div class="kgoal">de ${nf(GOAL.kcal)} kcal</div>${mb("prot","Proteínas","p")}${mb("cb","Carbohidratos","c")}${mb("gr","Grasas","g")}</div></div>
-      <div class="msteps">${Object.entries(MSTEP).map(([k,m]) => `<div class="mstep"><div class="ml"><b>${m.l}</b><small>meta ${nf(GOAL[k])} ${m.u}</small></div>
-        <div class="mctl"><button type="button" class="mbtn" data-act="add" data-v="${k}" data-n="${m.st[0]}" aria-label="Restar ${Math.abs(m.st[0])} ${m.u}">−</button><input type="number" inputmode="numeric" min="0" data-act="n" data-v="${k}" value="${n[k]??""}" placeholder="0" aria-label="${m.l} en ${m.u}"><button type="button" class="mbtn p" data-act="add" data-v="${k}" data-n="${m.st[1]}">+${m.st[1]}</button><button type="button" class="mbtn p" data-act="add" data-v="${k}" data-n="${m.st[2]}">+${m.st[2]}</button></div></div>`).join("")}</div>
-      <p class="hint">Tu nutricionista no te pidió contar calorías: lo importante es anotar qué comiste y que haya proteína.</p>
-    </details>
-    <h3 class="sec">¿Qué comiste ${s===t?"hoy":"ese día"}?</h3>
-    <div class="card food">
-      ${MSLOT.map(([k,l,e]) => { const txt = rec.food?.[k] || "", open = FOPEN.has(k), rc = open ? recentFoods(k, s) : [];
-        const pmb = k!=="o" ? `<button type="button" class="pmt${rec.pm?.[k]?" on":""}" data-act="pm" data-v="${k}" aria-pressed="${!!rec.pm?.[k]}">🍗 ${rec.pm?.[k]?"Con proteína":"¿Con proteína?"}</button>` : "";
-        return `<div class="fslot${open?" open":""}${txt?" has":""}"><button type="button" class="fhead" data-act="fopen" data-v="${k}" aria-expanded="${open}"><span class="em" aria-hidden="true">${e}</span><span class="tx"><b>${l}</b><small>${txt ? esc(txt.length>60 ? txt.slice(0,60)+"…" : txt) : "Toca para anotar"}</small></span>${txt?`<span class="okd">${CHECK}</span>`:`<span class="plus">+</span>`}</button>${pmb}
-          ${open ? `<div class="fbody2"><textarea data-act="food" data-v="${k}" rows="2" placeholder="${{d:"Ej: 2 huevos, pan integral, café",a:"Ej: pollo, arroz, ensalada",o:"Ej: yogur con fruta",c:"Ej: salmón con verduras"}[k]}">${esc(txt)}</textarea>
-            ${rc.length ? `<div class="fpicks"><small>Repetir:</small>${rc.map(x=>`<button type="button" class="fpick" data-act="fpick" data-v="${k}" data-t="${esc(x)}">${esc(x.length>34?x.slice(0,34)+"…":x)}</button>`).join("")}</div>` : ""}</div>` : ""}</div>`; }).join("")}
-      ${(rec.extra||[]).map((x,i) => `<div class="fx"><span class="em sm" aria-hidden="true">🍽️</span><input type="time" data-act="fxh" data-v="${i}" value="${esc(x.h||"")}" aria-label="Hora"><input type="text" data-act="fxt" data-v="${i}" value="${esc(x.t||"")}" placeholder="¿Qué comiste?" aria-label="Otra comida ${i+1}"><button type="button" class="fxdel" data-act="fxdel" data-v="${i}" aria-label="Quitar">×</button></div>`).join("")}
-      <button type="button" class="addfood" data-act="fextra">+ Agregar otra comida</button>
-      ${ml.length ? `<p class="lead" style="margin-top:14px">Suma calorías con una comida frecuente:</p><div class="meals">${ml.map((m,i) => `<button type="button" class="mchip" data-act="meal" data-v="${i}">+ ${esc(m.name)}<small>${nf(m.kcal)} kcal, ${nf(m.prot)} g prot.</small></button>`).join("")}</div>` : ""}
-      ${log.length ? `<ul class="logl">${log.map((m,i) => `<li>${esc(m.name)}<button type="button" data-act="unmeal" data-v="${i}" aria-label="Quitar ${esc(m.name)}">×</button></li>`).join("")}</ul>` : ""}
-    </div>
-    <h3 class="sec">Hábitos</h3>
-    <div class="card">
-      <div class="water">${bottleSvg(agua)}<div class="wtx"><span class="wl">Agua</span><b data-out="agua">${lt(agua)} L</b><small data-out2="agua">${agua>=GOAL.agua ? "¡Meta cumplida!" : `Te faltan ${lt(GOAL.agua-agua)} L de 2 L`}</small>
-        <div class="wbtns"><button type="button" class="wb" data-act="add" data-v="agua" data-n="250"><span>🥛</span>+250 ml<small>Vaso</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="500"><span>🧴</span>+500 ml<small>Botella</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="750"><span>🫗</span>+750 ml<small>Grande</small></button></div>
-        <button type="button" class="linkish" data-act="add" data-v="agua" data-n="-250">Quitar 250 ml</button></div></div>
-      <div class="hsec beb"><div><b>Bebida sin azúcar</b><small data-out="beb">${n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando 💧" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida"}</small></div>
-        <div class="mctl"><button type="button" class="mbtn" data-act="beb" data-v="-1" aria-label="Quitar un vaso de bebida">−</button><b class="bn" data-out="bebn">${n.beb||0}</b><button type="button" class="mbtn p" data-act="beb" data-v="1">+ vaso</button></div></div>
-      <div class="hsec"><div class="flab"><span>Pasos</span><b data-out="pasos">${nf(n.pasos)}</b></div>
-        <input type="range" class="slider" min="0" max="20000" step="250" data-act="slide" data-v="pasos" value="${n.pasos||0}" style="--p:${Math.min(100,(n.pasos||0)/200)}%" aria-label="Pasos del día">
-        <div class="sticks"><span>0</span><span>5 mil</span><span class="goal">10 mil</span><span>15 mil</span><span>20 mil</span></div></div>
-      <div class="hsec"><div class="flab"><span>Horas dormidas</span><b>${n.horas!=null ? `${kgFmt(n.horas)} h${n.horas>=GOAL.sueno?" ✓":""}` : "–"}</b></div>
-        <div class="mctl hrs"><button type="button" class="mbtn" data-act="hrs" data-v="-0.5" aria-label="Restar media hora">−</button><b class="bn">${n.horas!=null ? kgFmt(n.horas) : "–"}</b><button type="button" class="mbtn p" data-act="hrs" data-v="0.5" aria-label="Sumar media hora">+</button>${PLAN[s]?.sleep!=null ? `<small>Tu programación permitía ${kgFmt(PLAN[s].sleep)} h</small>` : ""}</div>
-        <p class="hint">Meta: 7 h o más (consenso AASM y Sleep Research Society). Con turnos, cuenta el sueño de las 24 h, siestas incluidas.</p></div>
-      <div class="hsec"><div class="flab"><span>¿Cómo dormiste?</span><b>${sleep ? SLQ[sleep-1] : "–"}</b></div>
-        <div class="seg5" role="group" aria-label="Calidad del sueño">${SLQ.map((l,i)=>`<button type="button" class="${pop(`${s}:sl:${i+1}`)}" data-act="sueno" data-v="${i+1}" aria-pressed="${sleep===i+1}"><b>${i+1}</b><small>${l}</small></button>`).join("")}</div></div>
-      <div class="hsec swrow"><span>Comí lento una comida (15 a 20 min, sentado)</span><button type="button" class="switch" role="switch" data-act="lenta" aria-checked="${!!h.lenta}" aria-label="Comí lento una comida"><i></i></button></div>
-    </div>
-    ${emoHtml(s)}
+        <li>Papas fritas: porción servida en un plato, sentado, con proteína y una pausa a la mitad.</li></ul></details></div></details>
     </div>`;
 }
 /* Pausa de 10 minutos y registro de comer emocional (pauta de la nutricionista) */
@@ -2226,6 +2661,11 @@ function emoHtml(s){
       ${list.length ? `<ul class="elist">${list.map((x,i)=>`<li><b>${esc(x.h)}</b><span>${esc(x.why||"Sin nombrar")}, hambre ${x.hunger}/10. ${esc(x.did||"")}</span><button type="button" class="fxdel" data-act="emodel" data-v="${i}" aria-label="Borrar">×</button></li>`).join("")}</ul>` : ""}</div>`;
 }
 const FACES = [["😫","Pésimo"],["😕","Malo"],["😐","Regular"],["🙂","Bien"],["😴","Excelente"]];
+const MR = 2*Math.PI*21;
+function miniRing(k, l, v, u, pct, c){
+  const p = Math.max(0, Math.min(1, pct||0));
+  return `<div class="mring" data-r="${k}" style="--c:${c}"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="none" stroke-width="6" class="tr"/><circle cx="26" cy="26" r="21" fill="none" stroke-width="6" stroke-linecap="round" class="va" style="--c0:${MR.toFixed(2)}" stroke-dasharray="${MR.toFixed(2)}" stroke-dashoffset="${(MR*(1-p)).toFixed(2)}"/></svg><b>${v}</b><small>${l}</small><small class="u">${u}</small></div>`;
+}
 function refreshHab(){
   if (R.v!=="nut") return;
   const s = nutSel || today(), rec = getDay(s), n = rec.n || {};
@@ -2236,7 +2676,7 @@ function refreshHab(){
   ["prot","cb","gr"].forEach(k => { const o = q(`[data-o="${k}"]`), b = q(`[data-b="${k}"]`); if (o) o.textContent = `${nf(n[k])} g / ${GOAL[k]} g`; if (b) b.style.width = `${Math.min(100,(n[k]||0)/GOAL[k]*100)}%`; });
   const oa = q('[data-out="agua"]'); if (oa) oa.textContent = `${lt(n.agua||0)} L`;
   const oa2 = q('[data-out2="agua"]'); if (oa2) oa2.textContent = (n.agua||0)>=GOAL.agua ? "¡Meta cumplida!" : `Te faltan ${lt(GOAL.agua-(n.agua||0))} L de 2 L`;
-  const bb = q('[data-out="beb"]'); if (bb) bb.textContent = n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando 💧" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida";
+  const bb = q('[data-out="beb"]'); if (bb) bb.textContent = n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida";
   const bn = q('[data-out="bebn"]'); if (bn) bn.textContent = n.beb||0;
   const bt = q("[data-bottle]"); if (bt) bt.setAttribute("y", (18 + 92*(1-Math.min(1,(n.agua||0)/GOAL.agua))).toFixed(1));
   const op = q('[data-out="pasos"]'); if (op) op.textContent = nf(n.pasos);
@@ -2244,6 +2684,8 @@ function refreshHab(){
   document.querySelectorAll("#view input[data-act=n]").forEach(inp => { if (document.activeElement!==inp) inp.value = n[inp.dataset.v] ?? ""; });
   const sl = q(".slider"); if (sl){ if (document.activeElement!==sl) sl.value = n.pasos||0; sl.style.setProperty("--p", `${Math.min(100,(n.pasos||0)/200)}%`); }
   const c = q("[data-count]"); if (c) c.textContent = `${habCount(rec)} de ${HKEYS.length} hábitos`;
+  [["agua", (n.agua||0)/GOAL.agua, `${lt(n.agua||0)} L`], ["pasos", (n.pasos||0)/10000, nf(n.pasos||0)]].forEach(([k,pct,v]) => { const r = q(`.mring[data-r="${k}"]`); if (!r) return;
+    r.querySelector(".va").setAttribute("stroke-dashoffset", (MR*(1-Math.min(1,pct))).toFixed(2)); r.querySelector("b").textContent = v; });
 }
 
 /* ---------- Progreso ---------- */
@@ -2343,18 +2785,35 @@ function vMas(){
     [FI.bars,"Seguimiento de tu progreso: peso, entrenamientos, hábitos y medidas."],
     [FI.heart,"Índice de recuperación con la carga de 72 h y tu registro de sueño."]
   ];
+  const ini = "J", mc = Object.entries(months).sort();
+  const row = (ic, cls, b, sm, attr) => `<li><button type="button" ${attr}><span class="ic ${cls}">${ic}</span><span class="tx"><b>${b}</b><small>${sm}</small></span>${chev}</button></li>`;
   return `${bar("Perfil y ajustes")}
-  <div class="card prof"><span class="ic">${FI.user}</span><div><b>Jorge</b><small>Tripulante de cabina, base Santiago</small></div></div>
-  <div class="card" style="padding:4px 16px"><ul class="menu">
-    <li><button type="button" data-nav="prog"><span class="ic blue">${FI.chart}</span><span class="tx"><b>Tu progreso</b><small>Semanas, peso, medidas y adherencia</small></span>${chev}</button></li>
-    <li><button type="button" data-nav="des"><span class="ic sl">${FI.moon}</span><span class="tx"><b>Descanso y sueño</b><small>Plan de sueño, registro y parámetros</small></span>${chev}</button></li>
-    <li><button type="button" data-act="import"><span class="ic fly">${FI.upload}</span><span class="tx"><b>Cargar programación</b><small>${lastKey ? `Cargada hasta el ${fDM.format(noon(lastKey))}` : "Sube el PDF de tu programación"}</small></span>${chev}</button></li>
-    <li><button type="button" data-nav="nut"><span class="ic ex">${FI.apple}</span><span class="tx"><b>Nutrición y hábitos</b><small>Calorías, macros, agua, pasos y sueño</small></span>${chev}</button></li>
+  <div class="profh"><span class="av">${ini}</span><div><b>Jorge</b><small>Tripulante de cabina · base Santiago</small></div></div>
+  ${(() => { const t = today(), wl = wkLabel(t), wn = (wl.match(/\d+/)||["–"])[0], done = Object.values(S.days).filter(r => r.st==="hecha"||r.st==="parcial").length;
+    return `<div class="stats4 c3">${[[wn, /Mantención/.test(wl) ? "semana de mantención" : "semana del bloque"], [lastKey ? `${dnum(lastKey)} ${fMon.format(noon(lastKey)).slice(0,3)}` : "–", "programación hasta"], [done, "sesiones registradas"]].map(([v,l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>`; })()}
+  <h3 class="sec">Tu actividad</h3>
+  <div class="card menuc"><ul class="menu">
+    ${row(FI.chart,"blue","Progreso","Semanas, peso, medidas y adherencia",'data-nav="prog"')}
+    ${row(FI.moon,"sl","Descanso y sueño","Plan de sueño, registro y recuperación",'data-nav="des"')}
+    ${row(FI.apple,"ex","Nutrición y hábitos","Comidas, agua, pasos y calorías",'data-nav="nut"')}
   </ul></div>
-  ${restParams()}
+  <h3 class="sec">Programación</h3>
+  <div class="card menuc"><ul class="menu">
+    ${row(FI.upload,"fly","Cargar programación", lastKey ? `Cargada hasta el ${fDM.format(noon(lastKey))} · calendario o Roster Report en PDF` : "Sube el PDF de tu programación",'data-act="import"')}
+  </ul>${mc.length ? `<div class="mchips">${mc.map(([m,c]) => `<span>${monthLabel(m)} <b>${c}</b></span>`).join("")}</div>` : ""}</div>
+  ${ON_WEB ? `<h3 class="sec">Conexiones</h3>${svCard()}` : ""}
+  ${icsCard()}
+  <h3 class="sec">Entrenamiento</h3>
   <div class="card">
-    <h3>Comidas frecuentes</h3>
-    <p class="lead">Aparecen en Nutrición y suman calorías y proteína con un toque.</p>
+    <div class="chd"><span class="ovl">Bloque actual</span><small>${wkLabel(today())}</small></div>
+    <p class="lead" style="margin-top:0">${cap(fDM.format(noon(PLAN_START)))} al ${fDM.format(noon(PLAN_END))}, con las rutinas de Coke. Después del bloque el plan sigue en mantención hasta que inicies uno nuevo.</p>
+    <button type="button" class="btn ghost block" data-act="newblock" style="margin-top:12px">Iniciar nuevo bloque desde hoy</button>
+    <details class="sub"><summary>Reglas del plan</summary><ul class="rules">${RULES.map(r=>`<li>${r}</li>`).join("")}</ul>
+    <p class="note">Objetivo diario: 2.500 kcal, 200 g de proteína, 75 g de grasas, 2 L de agua (meta inicial de tu nutricionista) y 10.000 pasos. Los 255 g de carbohidratos son lo que queda de las calorías; ajústalo con tu nutricionista.</p></details>
+  </div>
+  <h3 class="sec">Ajustes</h3>
+  ${restParams()}
+  <details class="card set"><summary><span class="ovl">Comidas frecuentes</span><small>Aparecen en Nutrición y suman calorías y proteína con un toque.</small></summary>
     ${ml.length ? `<ul class="list">${ml.map((m,i)=>`<li><span>${esc(m.name)}</span><b>${nf(m.kcal)} kcal</b><span class="delta" style="color:var(--muted)">${nf(m.prot)} g</span><button type="button" class="x" data-act="mealdel" data-v="${i}">Borrar</button></li>`).join("")}</ul>` : `<p class="empty">Todavía no tienes comidas guardadas.</p>`}
     <div class="mform">
       <div class="fld"><label for="mlN">Nombre</label><input id="mlN" type="text" placeholder="Shake de proteína" maxlength="40"></div>
@@ -2362,33 +2821,18 @@ function vMas(){
       <div class="fld"><label for="mlP">Prot. (g)</label><input id="mlP" type="number" inputmode="numeric" min="0"></div>
       <button type="button" class="btn" data-act="mealadd">Agregar comida</button>
     </div>
-  </div>
+  </details>
+  <h3 class="sec">Tus datos</h3>
   <div class="card">
-    <h3>Bloque actual <small>Semana ${Math.max(1,Math.min(PLAN_WEEKS,weekOf(today()<PLAN_START?PLAN_START:today())))} de ${PLAN_WEEKS}</small></h3>
-    <p class="lead">${cap(fDM.format(noon(PLAN_START)))} al ${fDM.format(noon(PLAN_END))}, con las rutinas de Coke. Hasta 5 sesiones por semana ubicadas según tus vuelos y tu sueño; el bloque termina cuando completas los 4 niveles de cada rutina.</p>
-    <ul class="rules">${RULES.map(r=>`<li>${r}</li>`).join("")}</ul>
-    <p class="note">Objetivo diario: 2.500 kcal, 200 g de proteína, 75 g de grasas, 2 L de agua (meta inicial de tu nutricionista) y 10.000 pasos. Los 255 g de carbohidratos son lo que queda de las calorías; ajústalo con tu nutricionista.</p>
+    <p class="lead" style="margin-top:0">El respaldo guarda todo lo que registras y sirve para pasar tus datos a otro teléfono o a otra versión de la app. El CSV abre en Excel.${S.cfg.bk?.last ? ` Último respaldo: ${fDM.format(new Date(S.cfg.bk.last))}.` : ""}</p>
+    <button type="button" class="btn block" data-act="bkexp" style="margin-top:12px">Exportar respaldo</button>
+    <div class="row2"><label class="btn ghost sm" style="text-align:center;cursor:pointer;display:grid;place-items:center">Importar respaldo<input type="file" accept=".json,application/json" data-act="bkimp" hidden></label><button type="button" class="btn ghost sm" data-act="csv">Descargar CSV</button></div>
   </div>
-  <div class="card">
-    <h3>Programación cargada</h3>
-    <ul class="months">${Object.entries(months).sort().map(([m,c])=>`<li>${monthLabel(m)}<span>${c} días</span></li>`).join("")}</ul>
-    <button type="button" class="btn ghost block" data-act="import">Cargar programación</button>
-  </div>
-  <div class="card">
-    <h3>Respaldo</h3>
-    <p class="lead">El respaldo guarda todo lo que registras y sirve para pasar tus datos a otro teléfono o a otra versión de la app. El CSV abre en Excel.</p>
-    <button type="button" class="btn block" data-act="bkexp" style="margin-top:10px">Exportar respaldo</button>
-    <label class="btn ghost block" style="margin-top:8px;text-align:center;cursor:pointer">Importar respaldo<input type="file" accept=".json,application/json" data-act="bkimp" hidden></label>
-    <button type="button" class="btn ghost block" data-act="csv" style="margin-top:8px">Descargar CSV</button>
-  </div>
-  <div class="card">
-    <h3>En tu pantalla de inicio</h3>
-    <ol class="steps"><li>Abre el link de la app en Safari.</li><li>Toca Compartir y luego Agregar a pantalla de inicio.</li><li>Ponle de nombre FlyFit.</li></ol>
-  </div>
-  <div class="card">
-    <h3>Cómo coordina FlyFit</h3>
-    <ul class="feat">${feat.map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join("")}</ul>
-  </div>`;
+  <h3 class="sec">Ayuda</h3>
+  <details class="card set"><summary><span class="ovl">En tu pantalla de inicio</span><small>Para abrir FlyFit como una app</small></summary>
+    <ol class="steps"><li>Abre el link de la app en Safari.</li><li>Toca Compartir y luego Agregar a pantalla de inicio.</li><li>Ponle de nombre FlyFit.</li></ol></details>
+  <details class="card set"><summary><span class="ovl">Cómo coordina FlyFit</span><small>Qué calcula la app y con qué datos</small></summary>
+    <ul class="feat">${feat.map(([i,t])=>`<li>${i}<span>${t}</span></li>`).join("")}</ul></details>`;
 }
 
 /* ---------- Navegación ---------- */
@@ -2396,12 +2840,23 @@ let R = {v:"inicio"}, HIST = [], prevTab = "inicio";
 const TABS = [["inicio","Hoy",FI.home],["cal","Agenda",FI.cal],["des","Descanso",FI.moon],["ent","Entreno",FI.dumb],["nut","Nutrición",FI.apple]];
 const TAB_OF = {inicio:"inicio",cal:"cal",dia:"cal",des:"des",ent:"ent",rut:"ent",nut:"nut",prog:"",mas:""};
 $("#tabs").innerHTML = TABS.map(([k,l,i]) => `<button type="button" data-nav="${k}" data-tab>${i}<span>${l}</span></button>`).join("");
+let lastViewKey = "";
+/* Números que suben al entrar a una pantalla (índice de recuperación) */
+function countUp(root){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.querySelectorAll(".ring b").forEach(el => { const to = parseInt(el.textContent,10); if (!isFinite(to)) return; const t0 = performance.now();
+    const step = n => { const k = Math.min(1, (n-t0)/900), e = 1-Math.pow(1-k,3); el.textContent = Math.round(to*e); if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+}
+setInterval(() => { document.querySelectorAll("[data-cd]").forEach(el => { const t = +el.dataset.cd; if (t) el.textContent = (el.dataset.pre||"") + cdTxt(t - Date.now()); }); }, 15000);
 function render(force){
   const a = document.activeElement;
   if (!force && a && a.matches("#view textarea, #view input, #view select")) return;
   const v = R.v;
-  $("#view").innerHTML = v==="inicio" ? vInicio() : v==="cal" ? vCal() : v==="dia" ? vDia(R.s) : v==="ent" ? vEnt() : v==="rut" ? vRut(R.s) : v==="nut" ? vNut() : v==="des" ? vDes() : v==="prog" ? vProg() : vMas();
+  const key = `${v}|${R.s||""}|${v==="inicio"?homeSel||"":""}|${v==="ent"?entSel||"":""}|${v==="des"?desSel||"":""}|${v==="cal"?calMode+(calMode==="sem"?calWs:curM):""}`, enter = key !== lastViewKey; lastViewKey = key;
+  const view = $("#view"); view.classList.remove("enter");
+  view.innerHTML = v==="inicio" ? vInicio() : v==="cal" ? vCal() : v==="dia" ? vDia(R.s) : v==="ent" ? vEnt() : v==="rut" ? vRut(R.s) : v==="nut" ? vNut() : v==="des" ? vDes() : v==="prog" ? vProg() : vMas();
   document.body.dataset.v = v;
+  if (enter){ void view.offsetWidth; view.classList.add("enter"); countUp(view); }
   document.querySelectorAll("#tabs [data-tab]").forEach(b => b.dataset.nav===TAB_OF[v] ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   popKey = null; showSync();
 }
@@ -2427,9 +2882,11 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b || ["INPUT","TEXTAREA","SELECT"].includes(b.tagName)) return;
   const a = b.dataset.act, v = b.dataset.v, s = b.closest("[data-d]")?.dataset.d, rec = s ? getDay(s) : null;
   switch(a){
+    case "hsel": homeSel = v; break;
     case "calmode": calMode = v; break;
-    case "wk7": calWs = addD(calWs, 7*(+v)); break;
-    case "mon": curM = +v>0 ? nextM(curM) : prevM(curM); break;
+    case "wk7": calWs = addD(calWs, 7*(+v)); lastViewKey = ""; break;
+    case "mon": curM = +v>0 ? nextM(curM) : prevM(curM); calSel = null; lastViewKey = ""; break;
+    case "csel": calSel = v; break;
     case "entday": entSel = v; break;
     case "desd": desSel = addD(desSel||today(), +v); break;
     case "light": setDayUndo(s, {ov:"P"}, "Cambiado a recuperación activa"); break;
@@ -2447,7 +2904,7 @@ document.addEventListener("click", e => {
     case "lenta": { const h = Object.assign({}, rec.h); h.lenta = !h.lenta; setDayUndo(s, {h}, h.lenta ? "Comida lenta: lista" : "Comida lenta: desmarcada"); b.setAttribute("aria-checked", h.lenta); refreshHab(); return; }
     case "beb": {
       const n = Object.assign({}, rec.n); n.beb = Math.max(0, (n.beb||0) + +v); setDay(s, {n});
-      if (+v>0 && (n.agua||0) < n.beb*250) toast("Primero un vaso de agua 💧"); else if (+v>0) toast(`Bebida: ${n.beb} ${n.beb===1?"vaso":"vasos"}`);
+      if (+v>0 && (n.agua||0) < n.beb*250) toast("Primero un vaso de agua"); else if (+v>0) toast(`Bebida: ${n.beb} ${n.beb===1?"vaso":"vasos"}`);
       refreshHab(); return;
     }
     case "hrs": { const n = Object.assign({}, rec.n); const base = n.horas ?? (PLAN[s]?.sleep!=null ? Math.round(PLAN[s].sleep*2)/2 : 7); n.horas = n.horas==null ? base : Math.max(0, Math.min(14, n.horas + +v)); setDay(s, {n}); break; }
@@ -2515,7 +2972,7 @@ document.addEventListener("click", async e => {
     case "goaj": return go("aj");
     case "ajback": return go(prevTab);
     case "full": fullView.add(s); break;
-    case "st": { const nv = rec.st===v ? "" : v; popKey = `${s}:st:${nv}`; setDayUndo(s, {st:nv}, nv ? `Sesión: ${LBL[nv].toLowerCase()}` : "Estado quitado"); break; }
+    case "st": { const nv = rec.st===v ? "" : v; popKey = `${s}:st:${nv}`; setDayUndo(s, {st:nv, stv:false}, nv ? `Sesión: ${LBL[nv].toLowerCase()}` : "Estado quitado"); break; }
     case "rpe": { const x = rec.rpe==null ? 6 : Math.max(1, Math.min(10, rec.rpe + +v)); setDay(s, {rpe:x}); break; }
     case "rpe0": setDay(s, {rpe:null}); break;
     case "dur": setDay(s, {min: rec.min===+v ? null : +v}); break;
@@ -2603,6 +3060,16 @@ document.addEventListener("click", async e => {
       toast("Comida borrada", () => { S.cfg.meals = {list:prev}; save("cfg","meals"); rerender(true); }); break;
     }
     case "wkclose": { const w = b.closest("[data-w]").dataset.w; S.weeks[w] = Object.assign({}, S.weeks[w], {done:true}); save("weeks", w); toast("Semana cerrada"); break; }
+    case "newblock": {
+      if (!confirm2("newblock", "Toca otra vez para confirmar: hoy pasa a ser el día 1 y las rutinas vuelven al nivel 1. Lo registrado se mantiene.")) return;
+      S.cfg.block = {start: today()}; save("cfg","block"); rebuild(); calWs = null; entSel = null; toast("Bloque nuevo: hoy es el día 1"); break;
+    }
+    case "icsexp": return icsExport();
+    case "icsopt": { S.cfg.ics = Object.assign({}, ICSC(), {[v]: !ICSC()[v]}); save("cfg","ics"); b.setAttribute("aria-checked", S.cfg.ics[v]); return; }
+    case "svswap": { const car = svDay(s).filter(a => a.min>=20 && SV_CAR[a.type]), min = car.reduce((x,a) => x+a.min, 0);
+      setDayUndo(s, {ov:"C2", st:"hecha", stv:true, min}, "Contada como cardio zona 2"); break; }
+    case "svsync": svSync(false); return;
+    case "svoff": { if (!confirm2("svoff", "Toca otra vez para desconectar Strava. Las actividades ya cargadas se mantienen.")) return; SV = null; svSave(); toast("Strava desconectado"); break; }
     case "wsave": {
       const d = $("#wDate").value, x = num($("#wKg").value), err = $("#wErr");
       if (!d || x==null || x<40 || x>200){ err.hidden = false; err.textContent = "Escribe un peso válido, por ejemplo 95,8."; return; }
@@ -2619,7 +3086,8 @@ document.addEventListener("click", async e => {
     case "mdel": { const prev = S.meds[v]; S.meds[v] = null; save("meds", v); delete S.meds[v]; persistLocal();
       toast("Medición borrada", () => { S.meds[v] = prev; save("meds", v); rerender(true); }); break; }
     case "csv": return saveFile(`flyfit-jorge-${today()}.csv`, buildCsv(), "text/csv");
-    case "bkexp": return saveFile(`flyfit-respaldo-${today()}.json`, JSON.stringify({app:"flyfit", v:1, at:new Date().toISOString(), data:S}), "application/json");
+    case "bkexp": { S.cfg.bk = {last: Date.now()}; save("cfg","bk"); setTimeout(() => rerender(true), 600);
+      return saveFile(`flyfit-respaldo-${today()}.json`, JSON.stringify({app:"flyfit", v:1, at:new Date().toISOString(), data:S}), "application/json"); }
     default: return;
   }
   rerender(true);
@@ -2687,8 +3155,157 @@ setInterval(() => {
     if (c.mode==="rest") el.querySelector("[data-cv]").textContent = fmtT(Math.ceil(c.left));
   });
 }, 250);
+/* ===================== Strava ===================== */
+/* Solo en la versión web (Vercel). El acceso se guarda en este dispositivo, fuera del respaldo. */
+const SV_KEY = "flyfit-strava";
+const ON_WEB = !(window.claude && window.claude.use);
+let SV = null, svBusy = false;
+try { SV = JSON.parse(localStorage.getItem(SV_KEY) || "null"); } catch(e){}
+const svSave = () => { try { SV ? localStorage.setItem(SV_KEY, JSON.stringify(SV)) : localStorage.removeItem(SV_KEY); } catch(e){} };
+const SV_STR = {WeightTraining:1, Workout:1, Crossfit:1, HighIntensityIntervalTraining:1};
+const SV_CAR = {Run:1, TrailRun:1, Ride:1, VirtualRide:1, MountainBikeRide:1, GravelRide:1, EBikeRide:0, Rowing:1, VirtualRow:1, Elliptical:1, StairStepper:1, Swim:1, Hike:1};
+const SV_ES = {WeightTraining:"Fuerza", Workout:"Entrenamiento", Crossfit:"Crossfit", HighIntensityIntervalTraining:"HIIT", Run:"Trote", TrailRun:"Trail", Ride:"Bicicleta", VirtualRide:"Bici indoor", MountainBikeRide:"MTB", GravelRide:"Gravel", Rowing:"Remo", VirtualRow:"Remo indoor", Elliptical:"Elíptica", StairStepper:"Escaladora", Swim:"Natación", Hike:"Cerro", Walk:"Caminata", Yoga:"Yoga"};
+const svType = t => SV_ES[t] || t;
+const svDay = s => getDay(s).sv || [];
+/* Esfuerzo relativo de Strava en las 48 h previas al día s (días s-2 y s-1) */
+/* Sin esfuerzo relativo (Strava gratis o sin pulso) se estima con la duración */
+function svLoad(s){ let e = 0; [addD(s,-2), addD(s,-1)].forEach(d => svDay(d).forEach(a => e += a.effort!=null ? a.effort : (a.min>=15 ? Math.round(a.min*0.5) : 0))); return Math.round(e); }
+async function svToken(){
+  if (!SV) return null;
+  if (SV.expires_at*1000 > Date.now()+120000) return SV.access_token;
+  const r = await fetch("/api/strava/refresh", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({refresh_token: SV.refresh_token})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "No se pudo renovar el acceso a Strava.");
+  SV = Object.assign({}, SV, j); svSave(); return SV.access_token;
+}
+/* Marca la sesión del plan como hecha si hay una actividad compatible ese día */
+function svMatch(s, list){
+  const p = planned(s), rec = getDay(s); if (!isTrain(p) || p.auto==="out" || (rec.st && !rec.stv)) return null;
+  const strong = p.type==="fuerza", ok = list.filter(a => a.min>=15 && (strong ? (SV_STR[a.type] || a.type==="Workout") : (SV_CAR[a.type] || SV_STR[a.type])));
+  if (!ok.length) return null;
+  const min = ok.reduce((x,a) => x+a.min, 0), est = p.rt ? estMin(p.rt, rwk(s)) : 40;
+  return {st: min >= est*0.7 ? "hecha" : "parcial", stv: true, min: rec.min && !rec.stv ? rec.min : min};
+}
+async function svSync(quiet){
+  if (!SV || svBusy) return; svBusy = true;
+  try {
+    const tk = await svToken(), after = Math.floor((Date.now() - 45*864e5)/1000);
+    const r = await fetch(`/api/strava/activities?after=${after}`, {headers:{Authorization:`Bearer ${tk}`}});
+    const a = await r.json().catch(() => []);
+    if (r.status===401){ SV = null; svSave(); throw new Error("Strava cerró la sesión. Vuelve a conectar."); }
+    if (!r.ok) throw new Error(a.error || "No se pudieron leer tus actividades.");
+    const fam = x => SV_STR[x.type] ? "f" : SV_CAR[x.type] ? "c" : x.type, keep = [];
+    a.slice().sort((x,y) => x.start<y.start?-1:1).forEach(x => {
+      const k = keep.find(y => fam(y)===fam(x) && Math.abs(new Date(y.start)-new Date(x.start)) < 15*6e4);
+      if (!k) return keep.push(x);
+      const score = z => (z.effort!=null?2:0) + (z.hr?1:0) + z.min/1000;
+      if (score(x) > score(k)) keep[keep.indexOf(k)] = x;
+    });
+    const by = {}; keep.forEach(x => { const d = ymd(new Date(x.start)); (by[d] = by[d] || []).push(x); });
+    let n = 0, m = 0;
+    for (const [d, list] of Object.entries(by)){
+      list.sort((x,y) => x.start<y.start?-1:1);
+      const prev = JSON.stringify(svDay(d)), cur = JSON.stringify(list);
+      const patch = {}; if (prev!==cur){ patch.sv = list; n += list.length - (getDay(d).sv||[]).length; }
+      const mt = svMatch(d, list); if (mt && (getDay(d).st!==mt.st || getDay(d).min!==mt.min)){ Object.assign(patch, mt); m++; }
+      if (Object.keys(patch).length) setDay(d, patch);
+    }
+    SV.last = Date.now(); svSave();
+    if (!quiet || n>0 || m>0) toast(n>0 || m>0 ? `Strava: ${Math.max(0,n)} actividades nuevas${m?`, ${m} ${m===1?"sesión marcada":"sesiones marcadas"}`:""}` : "Strava al día");
+    rerender(true);
+  } catch(e){ if (!quiet) toast(e.message || "No se pudo sincronizar con Strava."); }
+  finally { svBusy = false; }
+}
+let SVCFG = null;
+function svCfgCheck(){ if (SVCFG!==null || !ON_WEB || location.protocol==="file:") return; SVCFG = "…"; fetch("/api/strava/status").then(r => r.json()).then(j => { SVCFG = !!j.configured; if (R.v==="mas") rerender(); }).catch(() => { SVCFG = false; }); }
+function svCard(){
+  if (!ON_WEB) return "";
+  svCfgCheck();
+  if (!SV && SVCFG===false) return `<div class="card"><div class="chd"><span class="ovl">Strava</span><small>Falta configurar</small></div>
+    <p class="lead" style="margin-top:0">Para conectar Strava falta un paso en Vercel:</p>
+    <ol class="steps"><li>Crea una aplicación en <b>strava.com/settings/api</b> con el dominio <b>${esc(location.host)}</b>.</li><li>En Vercel → flyfit → Settings → Environment Variables agrega <b>STRAVA_CLIENT_ID</b> y <b>STRAVA_CLIENT_SECRET</b>.</li><li>Vuelve a publicar el proyecto y abre esta pantalla de nuevo.</li></ol></div>`;
+  if (!SV) return `<div class="card"><div class="chd"><span class="ovl">Strava</span></div>
+    <p class="lead" style="margin-top:0">Conecta tu cuenta para traer tus actividades: la app marca las sesiones hechas, guarda duración, pulso y esfuerzo, y los suma al índice de recuperación.</p>
+    <a class="btn block" href="/api/strava/auth" style="margin-top:12px;text-align:center;text-decoration:none;background:#FC4C02">Conectar con Strava</a></div>`;
+  return `<div class="card"><div class="chd"><span class="ovl">Strava</span><small>${SV.athlete ? esc(SV.athlete) : "Conectado"}</small></div>
+    <p class="lead" style="margin-top:0">${SV.last ? `Última sincronización: ${cap(fDay.format(new Date(SV.last)))}, ${tt(new Date(SV.last))}.` : "Aún sin sincronizar."} Se actualiza sola al abrir la app.</p>
+    <div class="row2"><button type="button" class="btn sm" data-act="svsync">Sincronizar ahora</button><button type="button" class="btn ghost sm" data-act="svoff">Desconectar</button></div></div>`;
+}
+function svDayCard(s){
+  const l = svDay(s); if (!l.length) return "";
+  const p = planned(s), extra = !isTrain(p) || p.auto==="out" || !svMatch(s, l) && !getDay(s).stv;
+  return `<div class="card"><div class="chd"><span class="ovl">Strava</span><small>${l.length} ${l.length===1?"actividad":"actividades"}${extra && l.some(a=>a.min>=15) ? " · fuera del plan" : ""}</small></div>
+    <ul class="gaps">${l.map(a => `<li><span class="gd">${tt(new Date(a.start))}</span><span><b style="color:var(--ink);font-weight:600">${esc(a.name)}</b><br><small style="color:var(--muted)">${svType(a.type)} · ${a.min} min${a.km?` · ${kgFmt(a.km)} km`:""}${a.hr?` · ${a.hr} ppm`:""}</small></span><b style="color:#FC4C02">${a.effort!=null?`${a.effort}`:""}</b></li>`).join("")}</ul>
+    ${l.some(a => a.effort!=null) ? `<p class="hint">El número naranjo es el esfuerzo relativo de Strava.</p>` : ""}
+    ${(() => { const car = l.filter(a => a.min>=20 && SV_CAR[a.type]), r = getDay(s);
+      return isTrain(p) && p.type==="fuerza" && car.length && !r.st ? `<div class="rec" style="--c:#FC4C02">${XI.info}<div>El plan decía ${esc(p.name.toLowerCase())} y registraste ${esc(svType(car[0].type).toLowerCase())}.<button type="button" class="linkish" data-act="svswap">Contarla como cardio zona 2 ›</button></div></div>` : ""; })()}</div>`;
+}
+/* Vuelta desde Strava: los datos llegan en el fragmento de la URL */
+(function(){
+  const h = location.hash;
+  if (h.startsWith("#strava=")){
+    try { SV = JSON.parse(atob(h.slice(8).replace(/-/g,"+").replace(/_/g,"/"))); svSave(); setTimeout(() => { toast("Strava conectado"); svSync(true); }, 300); } catch(e){}
+    history.replaceState(null, "", location.pathname);
+  } else if (h.startsWith("#strava-error=")){
+    const m = decodeURIComponent(h.slice(14)); history.replaceState(null, "", location.pathname); setTimeout(() => toast(m), 300);
+  } else if (SV && ON_WEB) setTimeout(() => svSync(true), 800);
+})();
+
+/* ===================== Calendario (.ics) ===================== */
+/* Exporta levantarte, servicio, entreno y acostarte de los próximos días, con alarmas, para el calendario del teléfono. */
+const ICS_DEF = {days:14, wake:true, duty:true, train:true, bed:true};
+const ICSC = () => Object.assign({}, ICS_DEF, S.cfg.ics || {});
+const icsT = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+const icsE = x => String(x).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const icsFold = l => { const out = []; let x = l; while (x.length > 74){ out.push(x.slice(0,74)); x = " " + x.slice(74); } out.push(x); return out.join("\r\n"); };
+function icsBuild(){
+  const c = ICSC(), t = today(), ev = [], stamp = icsT(new Date());
+  const add = (uid, a, b, sum, desc, alarm) => ev.push(["BEGIN:VEVENT", `UID:${uid}@flyfit`, `DTSTAMP:${stamp}`, `DTSTART:${icsT(a)}`, `DTEND:${icsT(b)}`,
+    `SUMMARY:${icsE(sum)}`, desc ? `DESCRIPTION:${icsE(desc)}` : null, "TRANSP:TRANSPARENT",
+    alarm!=null ? ["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsE(sum)}`,`TRIGGER:${alarm ? `-PT${alarm}M` : "PT0M"}`,"END:VALARM"].join("\r\n") : null, "END:VEVENT"].filter(Boolean).join("\r\n"));
+  const seen = new Set();
+  for (let i=0; i<c.days; i++){
+    const s = addD(t,i), d0 = at(s,"00:00"), d1 = at(addD(s,1),"00:00"), n0 = night(addD(s,-1)), n1 = night(s), p = planned(s);
+    if (c.wake && n0.kind!=="none" && n0.wake>=d0 && n0.wake<d1 && n0.wake>new Date()) add(`wake-${s}`, n0.wake, addM(n0.wake,10), "FlyFit · Levantarte", `${hDur(n0.wake-n0.bed)} de sueño.`, 0);
+    if (c.duty) duties.filter(d => ymd(d.s)===s && d.e > new Date()).forEach(d => { if (seen.has(d.s.getTime())) return; seen.add(d.s.getTime());
+      add(`duty-${icsT(d.s)}`, d.s, d.e, `FlyFit · Servicio ${chain(d)}`, `Presentación ${startTxt(d)}, término ${endTxt(d)}. Jornada ${hDur(d.e-d.s)}.`, null); });
+    const tw = trainWin(s,p), svl = getDay(s).sv || [];
+    if (c.train && tw && !tw.none && tw.b > new Date() && !svl.length && getDay(s).st!=="hecha") add(`train-${s}`, tw.a, tw.b, `FlyFit · ${p.name}`, `${p.det || ""} Ventana sugerida coordinada con tu sueño y tus vuelos.`.trim(), 30);
+    if (c.bed && n1.kind!=="none" && n1.bed > new Date()) add(`bed-${s}`, n1.bed, addM(n1.bed,15), n1.kind==="pre" ? "FlyFit · Sueño previo al servicio" : "FlyFit · Acostarte", `${hDur(n1.wake-n1.bed)} hasta las ${tt(n1.wake)}${n1.why?`, ajustado por ${n1.why}`:""}.`, 30);
+  }
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FlyFit//Plan//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:FlyFit",...ev,"END:VCALENDAR"].join("\r\n").split("\r\n").map(icsFold).join("\r\n") + "\r\n";
+}
+function icsExport(){
+  const ics = icsBuild(), n = (ics.match(/BEGIN:VEVENT/g)||[]).length;
+  if (!n) return toast("No hay eventos para exportar en los próximos días.");
+  if (ON_WEB && location.protocol==="https:"){
+    const f = document.createElement("form"); f.method = "POST"; f.action = "/api/ics"; f.style.display = "none";
+    const i = document.createElement("textarea"); i.name = "ics"; i.value = ics; f.appendChild(i); document.body.appendChild(f); f.submit(); f.remove();
+  } else saveFile(`flyfit-${today()}.ics`, ics, "text/calendar");
+}
+function icsCard(){
+  const c = ICSC(), sw = (k,l) => `<div class="hsec swrow" style="margin-top:10px"><span>${l}</span><button type="button" class="switch" role="switch" data-act="icsopt" data-v="${k}" aria-checked="${!!c[k]}" aria-label="${l}"><i></i></button></div>`;
+  return `<div class="card"><div class="chd"><span class="ovl">Calendario del teléfono</span><small>Próximos ${c.days} días</small></div>
+    <p class="lead" style="margin-top:0">Agrega tu plan al calendario con alarmas: suena al levantarte y 30 min antes de entrenar y de acostarte. Cuando cambie tu programación, vuelve a exportarlo.</p>
+    ${sw("wake","Levantarte")}${sw("duty","Servicios de vuelo")}${sw("train","Entrenamientos")}${sw("bed","Acostarte")}
+    <button type="button" class="btn block" data-act="icsexp" style="margin-top:14px">Agregar al calendario</button></div>`;
+}
+
+/* Respaldo: en la versión web los datos viven solo en este teléfono; se recuerda respaldar cada 7 días */
+function bkNag(){
+  if (!ON_WEB) return "";
+  const n = Object.keys(S.days).length + Object.keys(S.weights).length; if (n < 3) return "";
+  const last = S.cfg.bk?.last || 0, d = Math.floor((Date.now()-last)/864e5); if (last && d < 7) return "";
+  return `<div class="card"><div class="rec" style="--c:var(--mid);margin-top:0">${XI.info}<div>${last ? `Tu último respaldo fue hace ${d} días.` : "Aún no respaldas tus datos."} En esta versión tus registros viven solo en este teléfono: si lo pierdes o borras Safari, se pierden.<button type="button" class="linkish" data-act="bkexp">Descargar respaldo ahora ›</button></div></div></div>`;
+}
+/* Confirmación en dos toques (las ventanas confirm() no funcionan dentro de Claude) */
+let C2 = {k:null, t:0};
+function confirm2(k, msg){ if (C2.k===k && Date.now()-C2.t < 5000){ C2 = {k:null, t:0}; return true; } C2 = {k, t:Date.now()}; toast(msg); return false; }
 /* Arranque */
 rebuild(); render(true); showSync();
+/* Uso sin conexión: solo en la versión web (Vercel), nunca dentro de Claude */
+if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost") && ON_WEB) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
 setInterval(() => { if (R.v==="inicio") render(false); }, 30000);
 
 (async () => {
