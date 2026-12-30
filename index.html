@@ -800,6 +800,69 @@ input[type=text],input[type=number],input[type=date],input[type=month],select,te
 /* Modo oscuro */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 0 0 1px rgba(255,255,255,.04)}}
 :root[data-theme="dark"]{--sh:0 0 0 1px rgba(255,255,255,.04)}
+
+/* ===== v3: Agenda y Nutrición ===== */
+/* Fila de cifras sin caja */
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 20px 2px}
+.stats4 b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.1;white-space:nowrap}
+.stats4 small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;margin-top:2px}
+/* Semana como lista agrupada */
+.roster.grouped{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);gap:0;padding:2px 0;margin:14px 16px 0;overflow:hidden}
+.roster.grouped .drow{box-shadow:none;border-radius:0;background:transparent;padding:14px 16px;border-top:1px solid var(--hair)}
+.roster.grouped li:first-child .drow{border-top:0}
+.roster.grouped .drow.now{box-shadow:none;background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.roster.grouped .drow:active{background:color-mix(in srgb,var(--ink) 4%,transparent);transform:none}
+.legwrap{margin:12px 20px 0}
+/* Mes limpio */
+.mcard{padding:12px 10px 14px}
+.mcard .mgrid{margin:0;gap:2px 0}
+.mgrid .h{font-size:.7rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.mday{border:0;border-radius:14px;background:transparent;min-height:60px;padding:4px 0 6px;gap:1px;box-shadow:none;transition:background .2s var(--ease)}
+.mday .n{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:.95rem;font-weight:600;color:var(--ink)}
+.mday.today .n{background:var(--blue);color:#fff}
+.mday.today{box-shadow:none}
+.mday.sel{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.mday .c{font-size:.58rem;font-weight:700;color:var(--t);letter-spacing:0;min-height:.8em;line-height:1}
+.mday .tb{width:22px;height:3px;border-radius:2px;background:var(--t);margin-top:2px;opacity:.85}
+.mday[style*="--none"] .tb{opacity:0}
+.mday .mk{position:static;width:5px;height:5px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ex) 45%,transparent);margin-top:3px}
+.mday .mk.ok{background:var(--ex)}
+.mday.out{opacity:.32}
+.mcard .mlegend{margin:12px 6px 0;gap:6px 14px}
+.mlegend i{border-radius:2px;height:3px;width:14px}
+.mlegend .dotx{width:6px;height:6px;border-radius:50%;background:var(--ex)}
+/* Anillos de Nutrición */
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.mring{display:flex;flex-direction:column;align-items:center;gap:1px}
+.mring svg{width:56px;height:56px;transform:rotate(-90deg);margin-bottom:6px}
+.mring .tr{stroke:color-mix(in srgb,var(--c) 16%,transparent)} .mring .va{stroke:var(--c);transition:stroke-dashoffset .5s var(--ease);animation:draw 1.1s var(--ease) both .1s}
+.mring b{font-size:.98rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.mring small{font-size:.72rem;color:var(--text);font-weight:600}
+.mring small.u{font-weight:500;color:var(--muted);font-size:.66rem}
+/* Comidas y hábitos */
+.food{padding:4px 16px}
+.fhead .em{width:40px;height:40px;font-size:.85rem;font-weight:700;color:var(--blue);background:var(--blue-soft);border:0}
+.fhead .plus{border-radius:10px}
+.pmt{margin:-2px 0 10px 52px;border:0;background:var(--card2);color:var(--muted);border-radius:8px;padding:5px 10px;font-weight:600}
+.pmt.on{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.pmt svg{vertical-align:-1px}
+.addfood{border:0;background:var(--card2);border-radius:12px}
+.wb{border:0;background:var(--card2);border-radius:12px;padding:10px 4px}
+.wb:active{background:var(--blue-soft)}
+.hsec.beb{border-top:1px solid var(--hair);padding-top:14px}
+.hsec.beb .mbtn.p{white-space:nowrap}
+.hlist .hsec{margin-top:0;padding:14px 0;border-top:1px solid var(--hair)}
+.hlist .hsec:first-child{border-top:0;padding-top:2px}
+.hlist .rowlink{border:0;background:transparent;border-top:1px solid var(--hair);border-radius:0;margin:0;padding:14px 0 2px}
+.mbtn{border:0;background:var(--card2)}
+details.goal2 summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}
+details.goal2 summary::-webkit-details-marker{display:none}
+details.goal2 summary::after{content:"Ver pauta y acuerdos";color:var(--blue);font-weight:600;font-size:.84rem;margin-top:6px}
+details.goal2[open] summary::after{content:"Ocultar"}
+details.goal2 summary small{color:var(--muted);font-size:.84rem}
+details.goal2 > div{margin-top:12px;font-size:.86rem;color:var(--text)}
+details.goal2 > div small{display:block;color:var(--text);font-size:.86rem}
+details.nums summary{font-size:1.08rem;letter-spacing:-.02em}
 </style>
 </head>
 <body data-v="inicio">
@@ -2067,7 +2130,7 @@ function dayRow(s){
   const i = info(s), p = planned(s), rec = getDay(s), t = today(), n1 = night(s), tw = trainWin(s,p);
   let main, sub = "";
   if (i.type==="vuelo"){ const d = i.duty; main = chain(d); sub = `${timeTxt(d)} · jornada ${hDur(d.e-d.s)}${lastDest(d)!=="SCL"?` · pernocta en ${city(lastDest(d))}`:""}`; }
-  else main = {fuera: i.place?`En ${city(i.place)}`:"Fuera de base", blanco:"Día blanco: asignación hasta las 21:00 de la víspera", guardia:`Turno en casa · ${i.hs}–${i.he}`, reunion:`Reunión con tu jefa · ${i.hs}–${i.he}`, libre: i.code==="DR" ? "Día requerido (DR)" : "Sin vuelos", tierra:"Feriado devuelto", sininfo:"Sin programación cargada"}[i.type];
+  else main = {fuera: i.place?`En ${city(i.place)}`:"Fuera de base", blanco:"Día blanco", guardia:`Turno en casa · ${i.hs}–${i.he}`, reunion:`Reunión con tu jefa · ${i.hs}–${i.he}`, libre: i.code==="DR" ? "Día requerido (DR)" : "Sin vuelos", tierra:"Feriado devuelto", sininfo:"Sin programación cargada"}[i.type];
   let ses = "";
   if (isTrain(p) && p.auto!=="out"){
     const done = rec.st==="hecha" || rec.st==="parcial";
@@ -2136,46 +2199,64 @@ function vInicio(){
 }
 
 /* ---------- Agenda ---------- */
-let calMode = "sem", calWs = null, curM = null;
+let calMode = "sem", calWs = null, curM = null, calSel = null;
 const minM = "2026-09";
-const maxM = () => { const a = PLAN_END.slice(0,7), b = (lastKey||"").slice(0,7); return a>b?a:b; };
+const maxM = () => { const a = PLAN_END.slice(0,7), b = (lastKey||"").slice(0,7), c = addD(today(),62).slice(0,7); return [a,b,c].sort().at(-1); };
+/* Cifras de un rango de días: vuelos, horas de servicio, pernoctas, días libres, sesiones y sueño medio */
+function rangeStats(a, b){
+  let fl = 0, dh = 0, away = 0, free = 0, trn = 0, done = 0, sl = 0, sn = 0;
+  for (let s=a; s<=b; s=addD(s,1)){
+    const i = info(s), p = planned(s), r = getDay(s), n = night(s);
+    if (i.type==="vuelo") fl++;
+    if (i.type==="fuera" || (i.type==="vuelo" && lastDest(i.duty)!=="SCL")) away++;
+    if (i.type==="libre" || i.type==="tierra") free++;
+    if (isTrain(p) && p.auto!=="out"){ trn++; if (r.st==="hecha" || r.st==="parcial") done++; }
+    if (n.kind!=="none"){ sl += n.len/60; sn++; }
+  }
+  duties.forEach(d => { const x = ymd(d.s); if (x>=a && x<=b) dh += (d.e-d.s)/36e5; });
+  return {fl, dh, away, free, trn, done, sl: sn ? sl/sn : null};
+}
+const statRow = items => `<div class="stats4">${items.map(([v,l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("")}</div>`;
 function vCal(){
   const t = today();
   if (!calWs) calWs = weekStart(t<PLAN_START?PLAN_START:t);
   if (!curM) curM = t.slice(0,7);
   let body = "";
   if (calMode==="sem"){
-    const we = addD(calWs,6), wn = weekOf(calWs);
-    let fl = 0, trn = 0, sl = 0, sn = 0;
-    for (let i=0;i<7;i++){ const s = addD(calWs,i), p = planned(s), n = night(s); if (info(s).type==="vuelo") fl++; if (isTrain(p) && p.auto!=="out") trn++; if (n.kind!=="none"){ sl += n.len/60; sn++; } }
+    const we = addD(calWs,6), st = rangeStats(calWs, we);
     body = `<div class="wnav"><button type="button" class="iconb" data-act="wk7" data-v="-1" aria-label="Semana anterior">${FI.left}</button><div><b>${range(calWs,we)}</b><small>${wkLabel(calWs)}</small></div><button type="button" class="iconb" data-act="wk7" data-v="1" aria-label="Semana siguiente">${FI.right}</button></div>
-      <div class="card"><div class="kpis3" style="margin-top:0;border-top:0">
-        <div style="padding-top:0"><small>Días de vuelo</small><b>${fl}</b></div>
-        <div style="padding-top:0"><small>Sesiones</small><b>${trn}</b></div>
-        <div style="padding-top:0"><small>Sueño medio</small><b>${sn?kg(sl/sn):"–"}<span> h</span></b></div>
-      </div>${groupsHtml(calWs)}</div>
-      <ul class="roster">${Array.from({length:7},(_,i)=>dayRow(addD(calWs,i))).join("")}</ul>
-      <div style="margin:0 14px">${LEG}</div>`;
+      ${statRow([[st.fl,"días de vuelo"],[`${Math.round(st.dh)} h`,"de servicio"],[`${st.done}/${st.trn}`,"sesiones"],[st.sl!=null?`${kg(st.sl)} h`:"–","sueño medio"]])}
+      <ul class="roster grouped">${Array.from({length:7},(_,i)=>dayRow(addD(calWs,i))).join("")}</ul>
+      <div class="legwrap">${LEG}</div>`;
   } else {
     const first = `${curM}-01`, nm = `${nextM(curM)}-01`, start = monday(first), lastD = addD(nm,-1), end = addD(lastD, 6-wd(lastD));
+    const sel = calSel && calSel.slice(0,7)===curM ? calSel : (t.slice(0,7)===curM ? t : first), st = rangeStats(first, lastD);
     let g = ["L","M","M","J","V","S","D"].map(x=>`<span class="h">${x}</span>`).join("");
     for (let k=start; k<=end; k=addD(k,1)){
-      const i = info(k), p = planned(k), r = getDay(k);
+      const i = info(k), p = planned(k), r = getDay(k), out = k.slice(0,7)!==curM;
       const trn = isTrain(p) && p.auto!=="out", ok = r.st==="hecha"||r.st==="parcial";
-      const ics = flightIcons(i) + (trn ? `<i class="tr${ok?" ok":""}">${FI.dumb}</i>` : "");
       const lbl = `${fDay.format(noon(k))}: ${KIND[i.type]}${i.type==="vuelo"?`, ${flightKind(i)}`:""}${p?`, ${p.name}`:""}${ok?", hecha":""}`;
-      g += `<button type="button" class="mday${k.slice(0,7)!==curM?" out":""}${k===t?" today":""}" style="--t:${TONE[i.type]}" data-nav="dia" data-s="${k}" aria-label="${esc(lbl)}"><span class="n">${dnum(k)}</span><span class="ics">${ics}</span><span class="c">${codeOf(i)||""}</span></button>`;
+      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
     }
-    body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
-      <div class="mgrid">${g}</div>
-      <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Fuera</span><span style="--t:var(--res)"><i></i>Día B o HSB</span><span style="--t:var(--off)"><i></i>Libre o DR</span><span style="--t:var(--ground)"><i></i>DH o reunión</span></div>
-      <div class="mlegend ic2"><span><b class="fl">${FI.to}</b>Sale a pernocte</span><span><b class="fl">${FI.ld}</b>Vuelve de pernocte</span><span><b class="fl">${FI.to}${FI.ld}</b>Va y vuelve el mismo día</span><span><b class="tr">${FI.dumb}</b>Entrenamiento</span></div>`;
+    body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b><small>${st.fl ? `${st.fl} días de vuelo` : "Sin vuelos cargados"}</small></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
+      ${statRow([[`${Math.round(st.dh)} h`,"de servicio"],[st.away,"noches fuera"],[st.free,"días libres"],[`${st.done}/${st.trn}`,"sesiones"]])}
+      <div class="card mcard"><div class="mgrid">${g}</div>
+        <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Pernocta</span><span style="--t:var(--res)"><i></i>B o HSB</span><span style="--t:var(--off)"><i></i>Libre</span><span><i class="dotx"></i>Entreno</span></div></div>
+      ${dayPlanCard(sel, true, cap(fDay.format(noon(sel))))}`;
   }
   return `${bar("Agenda", moreBtn, true)}
     <div class="tabsx"><button type="button" data-act="calmode" data-v="sem" aria-pressed="${calMode==="sem"}">Semana</button><button type="button" data-act="calmode" data-v="mes" aria-pressed="${calMode==="mes"}">Mes</button></div>
     ${body}
     <div class="calfoot"><span>${lastKey ? `Programación hasta el ${fDM.format(noon(lastKey))}` : ""}</span><button type="button" class="btn ghost sm" data-act="import">Cargar programación</button></div>`;
 }
+/* Deslizar a los lados en Agenda: semana o mes anterior / siguiente */
+(() => { let x0 = null, y0 = 0;
+  document.addEventListener("touchstart", e => { if (R.v!=="cal" || e.touches.length!==1 || e.target.closest(".days,input,textarea,select")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener("touchend", e => { if (x0==null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 45) return; const d = dx < 0 ? 1 : -1;
+    if (calMode==="sem") calWs = addD(calWs, 7*d); else { const m = d>0 ? nextM(curM) : prevM(curM); if (m < minM || m > maxM()) return; curM = m; calSel = null; }
+    lastViewKey = ""; render(true); }, {passive:true});
+})();
 
 /* ---------- Descanso ---------- */
 let desSel = null;
@@ -2447,19 +2528,42 @@ function vNut(){
   const ml = meals(), log = rec.log || [], agua = n.agua||0, glasses = Math.floor(agua/500);
   const sleep = n.sueno ?? (h.sueno ? 4 : null), kc = n.kcal||0, kp = Math.min(1, kc/GOAL.kcal);
   const mb = (k,l,c) => `<div class="mb"><div class="mbl"><span>${l}</span><span data-o="${k}">${nf(n[k])} g / ${GOAL[k]} g</span></div><div class="mbt"><i class="${c}" data-b="${k}" style="width:${Math.min(100,(n[k]||0)/GOAL[k]*100)}%"></i></div></div>`;
+  const pc = ["d","a","c"].filter(k => rec.pm?.[k]).length, hs = n.horas ?? null;
+  const rings = [["agua","Agua",`${lt(agua)} L`,"de 2 L",agua/GOAL.agua,"#2F7DE6"],["prot","Proteína",`${pc} de 3`,"comidas",pc/3,"var(--teal)"],
+    ["pasos","Pasos",nf(n.pasos||0),"de 10 mil",(n.pasos||0)/10000,"var(--ex)"],["sueno","Sueño",hs!=null?`${kgFmt(hs)} h`:"–","de 7 h",hs!=null?hs/GOAL.sueno:0,"var(--sleep)"]];
   return `${bar("Nutrición", moreBtn, true)}<div data-d="${s}" class="habcard">
     <div class="dnav"><button type="button" class="iconb" data-act="nutd" data-v="-1" aria-label="Día anterior">${FI.left}</button><b>${s===t?"Hoy":cap(fDay.format(noon(s)))}</b><button type="button" class="iconb" data-act="nutd" data-v="1" aria-label="Día siguiente"${s>=t?" disabled":""}>${FI.right}</button></div>
-    <div class="card goal"><span class="ic">${FI.target}</span><div><small>Pauta de tu nutricionista</small><b>Detener el aumento de peso con hábitos sostenibles</b><small>Comer cada 4 a 5 h, proteína en cada comida, agua como bebida principal y llegar a elegir, no comer con urgencia.</small>
-      <details class="acu"><summary>Acuerdos para el próximo control</summary><ul>
-        <li>Planificar la comida de cada vuelo y llevar colación de respaldo.</li>
-        <li>Proteína en desayuno, almuerzo y cena (porción del tamaño de la palma).</li>
-        <li>Una comida lenta al día, de 15 a 20 min.</li>
-        <li>Pausa de 10 minutos ante ganas de comer sin hambre clara.</li>
-        <li>Registrar al menos 3 situaciones de picoteo o comer emocional.</li>
-        <li>Que el agua supere a la bebida: un vaso de agua antes de cada vaso de bebida.</li>
-        <li>Papas fritas: porción servida en un plato, sentado, con proteína y una pausa a la mitad.</li></ul></details></div></div>
+    <div class="card"><div class="chd"><span class="ovl">${s===t?"Tu día":"Ese día"}</span><small data-count>${habCount(rec)} de ${HKEYS.length} hábitos</small></div>
+      <div class="rings">${rings.map(([k,l,v,u,pct,c]) => miniRing(k,l,v,u,pct,c)).join("")}</div></div>
     ${mealPlanHtml(s)}
-    <h3 class="sec">${s===t?"Hoy":cap(sh(s))} <small style="font-size:.78rem;color:var(--muted);font-weight:600" data-count>${habCount(rec)} de ${HKEYS.length} hábitos</small></h3>
+    <h3 class="sec">Comidas</h3>
+    <div class="card food">
+      ${MSLOT.map(([k,l,e]) => { const txt = rec.food?.[k] || "", open = FOPEN.has(k), rc = open ? recentFoods(k, s) : [];
+        const pmb = k!=="o" ? `<button type="button" class="pmt${rec.pm?.[k]?" on":""}" data-act="pm" data-v="${k}" aria-pressed="${!!rec.pm?.[k]}">${rec.pm?.[k]?CHECK.replace("<svg ","<svg width=\"12\" height=\"12\" ")+" Con proteína":"+ Proteína"}</button>` : "";
+        return `<div class="fslot${open?" open":""}${txt?" has":""}"><button type="button" class="fhead" data-act="fopen" data-v="${k}" aria-expanded="${open}"><span class="em" aria-hidden="true">${e}</span><span class="tx"><b>${l}</b><small>${txt ? esc(txt.length>60 ? txt.slice(0,60)+"…" : txt) : "Toca para anotar"}</small></span>${txt?`<span class="okd">${CHECK}</span>`:`<span class="plus">+</span>`}</button>${pmb}
+          ${open ? `<div class="fbody2"><textarea data-act="food" data-v="${k}" rows="2" placeholder="${{d:"Ej: 2 huevos, pan integral, café",a:"Ej: pollo, arroz, ensalada",o:"Ej: yogur con fruta",c:"Ej: salmón con verduras"}[k]}">${esc(txt)}</textarea>
+            ${rc.length ? `<div class="fpicks"><small>Repetir:</small>${rc.map(x=>`<button type="button" class="fpick" data-act="fpick" data-v="${k}" data-t="${esc(x)}">${esc(x.length>34?x.slice(0,34)+"…":x)}</button>`).join("")}</div>` : ""}</div>` : ""}</div>`; }).join("")}
+      ${(rec.extra||[]).map((x,i) => `<div class="fx"><span class="em sm" aria-hidden="true">·</span><input type="time" data-act="fxh" data-v="${i}" value="${esc(x.h||"")}" aria-label="Hora"><input type="text" data-act="fxt" data-v="${i}" value="${esc(x.t||"")}" placeholder="¿Qué comiste?" aria-label="Otra comida ${i+1}"><button type="button" class="fxdel" data-act="fxdel" data-v="${i}" aria-label="Quitar">×</button></div>`).join("")}
+      <button type="button" class="addfood" data-act="fextra">+ Agregar otra comida</button>
+      ${ml.length ? `<p class="lead" style="margin-top:14px">Suma calorías con una comida frecuente:</p><div class="meals">${ml.map((m,i) => `<button type="button" class="mchip" data-act="meal" data-v="${i}">+ ${esc(m.name)}<small>${nf(m.kcal)} kcal, ${nf(m.prot)} g prot.</small></button>`).join("")}</div>` : ""}
+      ${log.length ? `<ul class="logl">${log.map((m,i) => `<li>${esc(m.name)}<button type="button" data-act="unmeal" data-v="${i}" aria-label="Quitar ${esc(m.name)}">×</button></li>`).join("")}</ul>` : ""}
+    </div>
+    <h3 class="sec">Agua</h3>
+    <div class="card">
+      <div class="water">${bottleSvg(agua)}<div class="wtx"><b data-out="agua">${lt(agua)} L</b><small data-out2="agua">${agua>=GOAL.agua ? "¡Meta cumplida!" : `Te faltan ${lt(GOAL.agua-agua)} L de 2 L`}</small>
+        <div class="wbtns"><button type="button" class="wb" data-act="add" data-v="agua" data-n="250">+250 ml<small>Vaso</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="500">+500 ml<small>Botella</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="750">+750 ml<small>Grande</small></button></div>
+        <button type="button" class="linkish" data-act="add" data-v="agua" data-n="-250">Quitar 250 ml</button></div></div>
+      <div class="hsec beb"><div><b>Bebida sin azúcar</b><small data-out="beb">${n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida"}</small></div>
+        <div class="mctl"><button type="button" class="mbtn" data-act="beb" data-v="-1" aria-label="Quitar un vaso de bebida">−</button><b class="bn" data-out="bebn">${n.beb||0}</b><button type="button" class="mbtn p" data-act="beb" data-v="1">+ vaso</button></div></div>
+    </div>
+    <h3 class="sec">Hábitos</h3>
+    <div class="card hlist">
+      <div class="hsec"><div class="flab"><span>Pasos</span><b data-out="pasos">${nf(n.pasos)}</b></div>
+        <input type="range" class="slider" min="0" max="20000" step="250" data-act="slide" data-v="pasos" value="${n.pasos||0}" style="--p:${Math.min(100,(n.pasos||0)/200)}%" aria-label="Pasos del día">
+        <div class="sticks"><span>0</span><span>5 mil</span><span class="goal">10 mil</span><span>15 mil</span><span>20 mil</span></div></div>
+      <div class="hsec swrow"><span>Comí lento una comida (15 a 20 min, sentado)</span><button type="button" class="switch" role="switch" data-act="lenta" aria-checked="${!!h.lenta}" aria-label="Comí lento una comida"><i></i></button></div>
+      <button type="button" class="rowlink" data-nav="des" data-s="${s}"><span class="ic sl" style="width:34px;height:34px">${FI.moon}</span><span class="tx"><b>Sueño</b><small>${hs!=null?`${fmtH(hs)}`:"Sin registrar"}${n.sueno?` · ${SLQ[n.sueno-1].toLowerCase()}`:""} · se registra en Descanso</small></span>${chev}</button>
+    </div>
     <details class="card nums"><summary>Calorías y macros <small>opcional, si sabes las cifras</small></summary>
       <div class="kc"><div class="kring${kc>GOAL.kcal?" over":""}" data-kring><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44" fill="none" stroke-width="11" class="tr"/><circle cx="55" cy="55" r="44" fill="none" stroke-width="11" stroke-linecap="round" class="va" style="--c0:${KR.toFixed(2)}" stroke-dasharray="${KR.toFixed(2)}" stroke-dashoffset="${(KR*(1-kp)).toFixed(2)}"/></svg><div><b data-o="kcal">${nf(kc)}</b><small>kcal</small></div></div>
         <div><div class="kgoal">de ${nf(GOAL.kcal)} kcal</div>${mb("prot","Proteínas","p")}${mb("cb","Carbohidratos","c")}${mb("gr","Grasas","g")}</div></div>
@@ -2467,36 +2571,16 @@ function vNut(){
         <div class="mctl"><button type="button" class="mbtn" data-act="add" data-v="${k}" data-n="${m.st[0]}" aria-label="Restar ${Math.abs(m.st[0])} ${m.u}">−</button><input type="number" inputmode="numeric" min="0" data-act="n" data-v="${k}" value="${n[k]??""}" placeholder="0" aria-label="${m.l} en ${m.u}"><button type="button" class="mbtn p" data-act="add" data-v="${k}" data-n="${m.st[1]}">+${m.st[1]}</button><button type="button" class="mbtn p" data-act="add" data-v="${k}" data-n="${m.st[2]}">+${m.st[2]}</button></div></div>`).join("")}</div>
       <p class="hint">Tu nutricionista no te pidió contar calorías: lo importante es anotar qué comiste y que haya proteína.</p>
     </details>
-    <h3 class="sec">¿Qué comiste ${s===t?"hoy":"ese día"}?</h3>
-    <div class="card food">
-      ${MSLOT.map(([k,l,e]) => { const txt = rec.food?.[k] || "", open = FOPEN.has(k), rc = open ? recentFoods(k, s) : [];
-        const pmb = k!=="o" ? `<button type="button" class="pmt${rec.pm?.[k]?" on":""}" data-act="pm" data-v="${k}" aria-pressed="${!!rec.pm?.[k]}">🍗 ${rec.pm?.[k]?"Con proteína":"¿Con proteína?"}</button>` : "";
-        return `<div class="fslot${open?" open":""}${txt?" has":""}"><button type="button" class="fhead" data-act="fopen" data-v="${k}" aria-expanded="${open}"><span class="em" aria-hidden="true">${e}</span><span class="tx"><b>${l}</b><small>${txt ? esc(txt.length>60 ? txt.slice(0,60)+"…" : txt) : "Toca para anotar"}</small></span>${txt?`<span class="okd">${CHECK}</span>`:`<span class="plus">+</span>`}</button>${pmb}
-          ${open ? `<div class="fbody2"><textarea data-act="food" data-v="${k}" rows="2" placeholder="${{d:"Ej: 2 huevos, pan integral, café",a:"Ej: pollo, arroz, ensalada",o:"Ej: yogur con fruta",c:"Ej: salmón con verduras"}[k]}">${esc(txt)}</textarea>
-            ${rc.length ? `<div class="fpicks"><small>Repetir:</small>${rc.map(x=>`<button type="button" class="fpick" data-act="fpick" data-v="${k}" data-t="${esc(x)}">${esc(x.length>34?x.slice(0,34)+"…":x)}</button>`).join("")}</div>` : ""}</div>` : ""}</div>`; }).join("")}
-      ${(rec.extra||[]).map((x,i) => `<div class="fx"><span class="em sm" aria-hidden="true">🍽️</span><input type="time" data-act="fxh" data-v="${i}" value="${esc(x.h||"")}" aria-label="Hora"><input type="text" data-act="fxt" data-v="${i}" value="${esc(x.t||"")}" placeholder="¿Qué comiste?" aria-label="Otra comida ${i+1}"><button type="button" class="fxdel" data-act="fxdel" data-v="${i}" aria-label="Quitar">×</button></div>`).join("")}
-      <button type="button" class="addfood" data-act="fextra">+ Agregar otra comida</button>
-      ${ml.length ? `<p class="lead" style="margin-top:14px">Suma calorías con una comida frecuente:</p><div class="meals">${ml.map((m,i) => `<button type="button" class="mchip" data-act="meal" data-v="${i}">+ ${esc(m.name)}<small>${nf(m.kcal)} kcal, ${nf(m.prot)} g prot.</small></button>`).join("")}</div>` : ""}
-      ${log.length ? `<ul class="logl">${log.map((m,i) => `<li>${esc(m.name)}<button type="button" data-act="unmeal" data-v="${i}" aria-label="Quitar ${esc(m.name)}">×</button></li>`).join("")}</ul>` : ""}
-    </div>
-    <h3 class="sec">Hábitos</h3>
-    <div class="card">
-      <div class="water">${bottleSvg(agua)}<div class="wtx"><span class="wl">Agua</span><b data-out="agua">${lt(agua)} L</b><small data-out2="agua">${agua>=GOAL.agua ? "¡Meta cumplida!" : `Te faltan ${lt(GOAL.agua-agua)} L de 2 L`}</small>
-        <div class="wbtns"><button type="button" class="wb" data-act="add" data-v="agua" data-n="250"><span>🥛</span>+250 ml<small>Vaso</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="500"><span>🧴</span>+500 ml<small>Botella</small></button><button type="button" class="wb" data-act="add" data-v="agua" data-n="750"><span>🫗</span>+750 ml<small>Grande</small></button></div>
-        <button type="button" class="linkish" data-act="add" data-v="agua" data-n="-250">Quitar 250 ml</button></div></div>
-      <div class="hsec beb"><div><b>Bebida sin azúcar</b><small data-out="beb">${n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando 💧" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida"}</small></div>
-        <div class="mctl"><button type="button" class="mbtn" data-act="beb" data-v="-1" aria-label="Quitar un vaso de bebida">−</button><b class="bn" data-out="bebn">${n.beb||0}</b><button type="button" class="mbtn p" data-act="beb" data-v="1">+ vaso</button></div></div>
-      <div class="hsec"><div class="flab"><span>Pasos</span><b data-out="pasos">${nf(n.pasos)}</b></div>
-        <input type="range" class="slider" min="0" max="20000" step="250" data-act="slide" data-v="pasos" value="${n.pasos||0}" style="--p:${Math.min(100,(n.pasos||0)/200)}%" aria-label="Pasos del día">
-        <div class="sticks"><span>0</span><span>5 mil</span><span class="goal">10 mil</span><span>15 mil</span><span>20 mil</span></div></div>
-      <div class="hsec"><div class="flab"><span>Horas dormidas</span><b>${n.horas!=null ? `${kgFmt(n.horas)} h${n.horas>=GOAL.sueno?" ✓":""}` : "–"}</b></div>
-        <div class="mctl hrs"><button type="button" class="mbtn" data-act="hrs" data-v="-0.5" aria-label="Restar media hora">−</button><b class="bn">${n.horas!=null ? kgFmt(n.horas) : "–"}</b><button type="button" class="mbtn p" data-act="hrs" data-v="0.5" aria-label="Sumar media hora">+</button>${PLAN[s]?.sleep!=null ? `<small>Tu programación permitía ${kgFmt(PLAN[s].sleep)} h</small>` : ""}</div>
-        <p class="hint">Meta: 7 h o más (consenso AASM y Sleep Research Society). Con turnos, cuenta el sueño de las 24 h, siestas incluidas.</p></div>
-      <div class="hsec"><div class="flab"><span>¿Cómo dormiste?</span><b>${sleep ? SLQ[sleep-1] : "–"}</b></div>
-        <div class="seg5" role="group" aria-label="Calidad del sueño">${SLQ.map((l,i)=>`<button type="button" class="${pop(`${s}:sl:${i+1}`)}" data-act="sueno" data-v="${i+1}" aria-pressed="${sleep===i+1}"><b>${i+1}</b><small>${l}</small></button>`).join("")}</div></div>
-      <div class="hsec swrow"><span>Comí lento una comida (15 a 20 min, sentado)</span><button type="button" class="switch" role="switch" data-act="lenta" aria-checked="${!!h.lenta}" aria-label="Comí lento una comida"><i></i></button></div>
-    </div>
     ${emoHtml(s)}
+    <details class="card goal2"><summary><span class="ovl">Pauta de tu nutricionista</span><small>Detener el aumento de peso con hábitos sostenibles</small></summary><div><small>Comer cada 4 a 5 h, proteína en cada comida, agua como bebida principal y llegar a elegir, no comer con urgencia.</small>
+      <details class="acu"><summary>Acuerdos para el próximo control</summary><ul>
+        <li>Planificar la comida de cada vuelo y llevar colación de respaldo.</li>
+        <li>Proteína en desayuno, almuerzo y cena (porción del tamaño de la palma).</li>
+        <li>Una comida lenta al día, de 15 a 20 min.</li>
+        <li>Pausa de 10 minutos ante ganas de comer sin hambre clara.</li>
+        <li>Registrar al menos 3 situaciones de picoteo o comer emocional.</li>
+        <li>Que el agua supere a la bebida: un vaso de agua antes de cada vaso de bebida.</li>
+        <li>Papas fritas: porción servida en un plato, sentado, con proteína y una pausa a la mitad.</li></ul></details></div></details>
     </div>`;
 }
 /* Pausa de 10 minutos y registro de comer emocional (pauta de la nutricionista) */
@@ -2519,6 +2603,11 @@ function emoHtml(s){
       ${list.length ? `<ul class="elist">${list.map((x,i)=>`<li><b>${esc(x.h)}</b><span>${esc(x.why||"Sin nombrar")}, hambre ${x.hunger}/10. ${esc(x.did||"")}</span><button type="button" class="fxdel" data-act="emodel" data-v="${i}" aria-label="Borrar">×</button></li>`).join("")}</ul>` : ""}</div>`;
 }
 const FACES = [["😫","Pésimo"],["😕","Malo"],["😐","Regular"],["🙂","Bien"],["😴","Excelente"]];
+const MR = 2*Math.PI*21;
+function miniRing(k, l, v, u, pct, c){
+  const p = Math.max(0, Math.min(1, pct||0));
+  return `<div class="mring" data-r="${k}" style="--c:${c}"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="none" stroke-width="6" class="tr"/><circle cx="26" cy="26" r="21" fill="none" stroke-width="6" stroke-linecap="round" class="va" style="--c0:${MR.toFixed(2)}" stroke-dasharray="${MR.toFixed(2)}" stroke-dashoffset="${(MR*(1-p)).toFixed(2)}"/></svg><b>${v}</b><small>${l}</small><small class="u">${u}</small></div>`;
+}
 function refreshHab(){
   if (R.v!=="nut") return;
   const s = nutSel || today(), rec = getDay(s), n = rec.n || {};
@@ -2529,7 +2618,7 @@ function refreshHab(){
   ["prot","cb","gr"].forEach(k => { const o = q(`[data-o="${k}"]`), b = q(`[data-b="${k}"]`); if (o) o.textContent = `${nf(n[k])} g / ${GOAL[k]} g`; if (b) b.style.width = `${Math.min(100,(n[k]||0)/GOAL[k]*100)}%`; });
   const oa = q('[data-out="agua"]'); if (oa) oa.textContent = `${lt(n.agua||0)} L`;
   const oa2 = q('[data-out2="agua"]'); if (oa2) oa2.textContent = (n.agua||0)>=GOAL.agua ? "¡Meta cumplida!" : `Te faltan ${lt(GOAL.agua-(n.agua||0))} L de 2 L`;
-  const bb = q('[data-out="beb"]'); if (bb) bb.textContent = n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando 💧" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida";
+  const bb = q('[data-out="beb"]'); if (bb) bb.textContent = n.beb ? `${n.beb} ${n.beb===1?"vaso":"vasos"} · ${(n.agua||0) > (n.beb||0)*350 ? "el agua va ganando" : "toma agua primero"}` : "Primero un vaso de agua, después la bebida";
   const bn = q('[data-out="bebn"]'); if (bn) bn.textContent = n.beb||0;
   const bt = q("[data-bottle]"); if (bt) bt.setAttribute("y", (18 + 92*(1-Math.min(1,(n.agua||0)/GOAL.agua))).toFixed(1));
   const op = q('[data-out="pasos"]'); if (op) op.textContent = nf(n.pasos);
@@ -2537,6 +2626,8 @@ function refreshHab(){
   document.querySelectorAll("#view input[data-act=n]").forEach(inp => { if (document.activeElement!==inp) inp.value = n[inp.dataset.v] ?? ""; });
   const sl = q(".slider"); if (sl){ if (document.activeElement!==sl) sl.value = n.pasos||0; sl.style.setProperty("--p", `${Math.min(100,(n.pasos||0)/200)}%`); }
   const c = q("[data-count]"); if (c) c.textContent = `${habCount(rec)} de ${HKEYS.length} hábitos`;
+  [["agua", (n.agua||0)/GOAL.agua, `${lt(n.agua||0)} L`], ["pasos", (n.pasos||0)/10000, nf(n.pasos||0)]].forEach(([k,pct,v]) => { const r = q(`.mring[data-r="${k}"]`); if (!r) return;
+    r.querySelector(".va").setAttribute("stroke-dashoffset", (MR*(1-Math.min(1,pct))).toFixed(2)); r.querySelector("b").textContent = v; });
 }
 
 /* ---------- Progreso ---------- */
@@ -2704,7 +2795,7 @@ function render(force){
   const a = document.activeElement;
   if (!force && a && a.matches("#view textarea, #view input, #view select")) return;
   const v = R.v;
-  const key = `${v}|${R.s||""}|${v==="inicio"?homeSel||"":""}|${v==="ent"?entSel||"":""}|${v==="des"?desSel||"":""}`, enter = key !== lastViewKey; lastViewKey = key;
+  const key = `${v}|${R.s||""}|${v==="inicio"?homeSel||"":""}|${v==="ent"?entSel||"":""}|${v==="des"?desSel||"":""}|${v==="cal"?calMode+(calMode==="sem"?calWs:curM):""}`, enter = key !== lastViewKey; lastViewKey = key;
   const view = $("#view"); view.classList.remove("enter");
   view.innerHTML = v==="inicio" ? vInicio() : v==="cal" ? vCal() : v==="dia" ? vDia(R.s) : v==="ent" ? vEnt() : v==="rut" ? vRut(R.s) : v==="nut" ? vNut() : v==="des" ? vDes() : v==="prog" ? vProg() : vMas();
   document.body.dataset.v = v;
@@ -2736,8 +2827,9 @@ document.addEventListener("click", e => {
   switch(a){
     case "hsel": homeSel = v; break;
     case "calmode": calMode = v; break;
-    case "wk7": calWs = addD(calWs, 7*(+v)); break;
-    case "mon": curM = +v>0 ? nextM(curM) : prevM(curM); break;
+    case "wk7": calWs = addD(calWs, 7*(+v)); lastViewKey = ""; break;
+    case "mon": curM = +v>0 ? nextM(curM) : prevM(curM); calSel = null; lastViewKey = ""; break;
+    case "csel": calSel = v; break;
     case "entday": entSel = v; break;
     case "desd": desSel = addD(desSel||today(), +v); break;
     case "light": setDayUndo(s, {ov:"P"}, "Cambiado a recuperación activa"); break;
@@ -2755,7 +2847,7 @@ document.addEventListener("click", e => {
     case "lenta": { const h = Object.assign({}, rec.h); h.lenta = !h.lenta; setDayUndo(s, {h}, h.lenta ? "Comida lenta: lista" : "Comida lenta: desmarcada"); b.setAttribute("aria-checked", h.lenta); refreshHab(); return; }
     case "beb": {
       const n = Object.assign({}, rec.n); n.beb = Math.max(0, (n.beb||0) + +v); setDay(s, {n});
-      if (+v>0 && (n.agua||0) < n.beb*250) toast("Primero un vaso de agua 💧"); else if (+v>0) toast(`Bebida: ${n.beb} ${n.beb===1?"vaso":"vasos"}`);
+      if (+v>0 && (n.agua||0) < n.beb*250) toast("Primero un vaso de agua"); else if (+v>0) toast(`Bebida: ${n.beb} ${n.beb===1?"vaso":"vasos"}`);
       refreshHab(); return;
     }
     case "hrs": { const n = Object.assign({}, rec.n); const base = n.horas ?? (PLAN[s]?.sleep!=null ? Math.round(PLAN[s].sleep*2)/2 : 7); n.horas = n.horas==null ? base : Math.max(0, Math.min(14, n.horas + +v)); setDay(s, {n}); break; }
