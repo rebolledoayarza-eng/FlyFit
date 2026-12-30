@@ -682,15 +682,15 @@ details.nums summary small{color:var(--muted);font-weight:500;font-size:.76rem}
 <script>
 const $ = q => document.querySelector(q);
 const TZ = "America/Santiago";
-const AP = {SCL:"Santiago",MVD:"Montevideo",CPO:"Copiapó",MHC:"Castro",ANF:"Antofagasta",PMC:"Puerto Montt",IQQ:"Iquique",ZCO:"Temuco",LSC:"La Serena",GIG:"Río de Janeiro",BBA:"Balmaceda",CCP:"Concepción",BOG:"Bogotá",CJC:"Calama",MDZ:"Mendoza",ARI:"Arica",PUQ:"Punta Arenas",ZAL:"Valdivia",ZOS:"Osorno",PNT:"Puerto Natales",IPC:"Isla de Pascua",LIM:"Lima",GRU:"São Paulo",EZE:"Buenos Aires",AEP:"Buenos Aires",COR:"Córdoba",ASU:"Asunción",FLN:"Florianópolis",UIO:"Quito",GYE:"Guayaquil",MIA:"Miami",JFK:"Nueva York",MCO:"Orlando",LAX:"Los Ángeles",CUN:"Cancún",PUJ:"Punta Cana",MAD:"Madrid",BCN:"Barcelona",LIS:"Lisboa",POA:"Porto Alegre",FRA:"Fráncfort",LHR:"Londres",SYD:"Sídney",MEL:"Melbourne",AKL:"Auckland"};
-const OFF = {BOG:"-05:00",LIM:"-05:00",UIO:"-05:00",GYE:"-05:00",MIA:"-05:00",JFK:"-05:00",MCO:"-05:00",CUN:"-05:00",LAX:"-08:00",PUJ:"-04:00",IPC:"-05:00",MAD:"+01:00",BCN:"+01:00",FRA:"+01:00",LIS:"+00:00",LHR:"+00:00",SYD:"+11:00",MEL:"+11:00",AKL:"+13:00"};
+const AP = {SCL:"Santiago",MVD:"Montevideo",CPO:"Copiapó",MHC:"Castro",ANF:"Antofagasta",PMC:"Puerto Montt",IQQ:"Iquique",ZCO:"Temuco",LSC:"La Serena",GIG:"Río de Janeiro",BBA:"Balmaceda",CCP:"Concepción",BOG:"Bogotá",CJC:"Calama",MDZ:"Mendoza",ARI:"Arica",PUQ:"Punta Arenas",ZAL:"Valdivia",ZOS:"Osorno",PNT:"Puerto Natales",IPC:"Isla de Pascua",LIM:"Lima",GRU:"São Paulo",EZE:"Buenos Aires",AEP:"Buenos Aires",COR:"Córdoba",ASU:"Asunción",FLN:"Florianópolis",UIO:"Quito",GYE:"Guayaquil",MIA:"Miami",JFK:"Nueva York",MCO:"Orlando",LAX:"Los Ángeles",CUN:"Cancún",PUJ:"Punta Cana",MAD:"Madrid",BCN:"Barcelona",LIS:"Lisboa",CCS:"Caracas",POA:"Porto Alegre",FRA:"Fráncfort",LHR:"Londres",SYD:"Sídney",MEL:"Melbourne",AKL:"Auckland"};
+const OFF = {CCS:"-04:00",BOG:"-05:00",LIM:"-05:00",UIO:"-05:00",GYE:"-05:00",MIA:"-05:00",JFK:"-05:00",MCO:"-05:00",CUN:"-05:00",LAX:"-08:00",PUJ:"-04:00",IPC:"-05:00",MAD:"+01:00",BCN:"+01:00",FRA:"+01:00",LIS:"+00:00",LHR:"+00:00",SYD:"+11:00",MEL:"+11:00",AKL:"+13:00"};
 const off = c => OFF[c] || "-03:00";
 /* Zona horaria de cada aeropuerto. Las horas de la programación vienen en hora local (LT) de cada estación. */
 const APTZ = {SCL:"America/Santiago",CPO:"America/Santiago",MHC:"America/Santiago",ANF:"America/Santiago",PMC:"America/Santiago",IQQ:"America/Santiago",ZCO:"America/Santiago",LSC:"America/Santiago",BBA:"America/Santiago",CCP:"America/Santiago",CJC:"America/Santiago",ARI:"America/Santiago",ZAL:"America/Santiago",ZOS:"America/Santiago",PUQ:"America/Punta_Arenas",PNT:"America/Punta_Arenas",IPC:"Pacific/Easter",
-  MVD:"America/Montevideo",GIG:"America/Sao_Paulo",GRU:"America/Sao_Paulo",FLN:"America/Sao_Paulo",POA:"America/Sao_Paulo",BOG:"America/Bogota",MDZ:"America/Argentina/Mendoza",EZE:"America/Argentina/Buenos_Aires",AEP:"America/Argentina/Buenos_Aires",COR:"America/Argentina/Cordoba",
+  MVD:"America/Montevideo",GIG:"America/Sao_Paulo",GRU:"America/Sao_Paulo",FLN:"America/Sao_Paulo",POA:"America/Sao_Paulo",BOG:"America/Bogota",CCS:"America/Caracas",MDZ:"America/Argentina/Mendoza",EZE:"America/Argentina/Buenos_Aires",AEP:"America/Argentina/Buenos_Aires",COR:"America/Argentina/Cordoba",
   LIM:"America/Lima",ASU:"America/Asuncion",UIO:"America/Guayaquil",GYE:"America/Guayaquil",MIA:"America/New_York",JFK:"America/New_York",MCO:"America/New_York",LAX:"America/Los_Angeles",CUN:"America/Cancun",PUJ:"America/Santo_Domingo",
   MAD:"Europe/Madrid",BCN:"Europe/Madrid",LIS:"Europe/Lisbon",FRA:"Europe/Berlin",LHR:"Europe/London",SYD:"Australia/Sydney",MEL:"Australia/Melbourne",AKL:"Pacific/Auckland"};
-const COUNTRY = {"America/Montevideo":"Uruguay","America/Sao_Paulo":"Brasil","America/Bogota":"Colombia","America/Argentina/Mendoza":"Argentina","America/Argentina/Buenos_Aires":"Argentina","America/Argentina/Cordoba":"Argentina","America/Lima":"Perú","America/Asuncion":"Paraguay","America/Guayaquil":"Ecuador","America/New_York":"EE. UU.","America/Los_Angeles":"EE. UU.","America/Cancun":"México","America/Santo_Domingo":"Rep. Dominicana","Europe/Madrid":"España","Europe/Lisbon":"Portugal","Europe/Berlin":"Alemania","Europe/London":"Reino Unido","Australia/Sydney":"Australia","Australia/Melbourne":"Australia","Pacific/Auckland":"Nueva Zelanda","Pacific/Easter":"Isla de Pascua","America/Punta_Arenas":"Magallanes"};
+const COUNTRY = {"America/Montevideo":"Uruguay","America/Sao_Paulo":"Brasil","America/Bogota":"Colombia","America/Caracas":"Venezuela","America/Argentina/Mendoza":"Argentina","America/Argentina/Buenos_Aires":"Argentina","America/Argentina/Cordoba":"Argentina","America/Lima":"Perú","America/Asuncion":"Paraguay","America/Guayaquil":"Ecuador","America/New_York":"EE. UU.","America/Los_Angeles":"EE. UU.","America/Cancun":"México","America/Santo_Domingo":"Rep. Dominicana","Europe/Madrid":"España","Europe/Lisbon":"Portugal","Europe/Berlin":"Alemania","Europe/London":"Reino Unido","Australia/Sydney":"Australia","Australia/Melbourne":"Australia","Pacific/Auckland":"Nueva Zelanda","Pacific/Easter":"Isla de Pascua","America/Punta_Arenas":"Magallanes"};
 const tzOf = c => APTZ[c] || "America/Santiago";
 const _fmts = {};
 const fmtIn = tz => _fmts[tz] || (_fmts[tz] = new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}));
@@ -762,10 +762,31 @@ const BUILTIN = [
   {date:"2026-11-28",type:"vuelo",r:"14:08",d:"22:26",legs:["PMC-SCL","SCL-CPO","CPO-SCL"],note:"Puerto Montt a Santiago como pasajero."},
   {date:"2026-11-29",type:"blanco",note:"De 03:00 a 21:00."},
   {date:"2026-11-30",type:"vuelo",r:"04:25",d:"10:48",legs:["SCL-CJC","CJC-SCL"]},
+  /* Enero 2027: Roster Report del 2 de enero al 1 de febrero, horas locales (LT) */
+  {date:"2027-01-02",type:"blanco",note:"Te pueden asignar actividad hasta las 21:00 del día anterior."},
+  {date:"2027-01-03",type:"vuelo",r:"07:40",d:"18:30",legs:["SCL-LIM","LIM-SCL"]},
+  ...["04","05","14","15","16","17","25","26","27","28"].map(d => ({date:`2027-01-${d}`,type:"libre"})),
+  {date:"2027-01-06",type:"vuelo",r:"07:40",d:"18:12",legs:["SCL-MVD","MVD-SCL","SCL-PMC"]},
+  {date:"2027-01-07",type:"vuelo",r:"13:10",d:"22:29",legs:["PMC-PUQ","PUQ-PMC","PMC-SCL"]},
+  ...["08","13"].map(d => ({date:`2027-01-${d}`,type:"blanco",note:"Te pueden asignar actividad hasta las 21:00 del día anterior."})),
+  {date:"2027-01-09",type:"guardia",code:"HSB1",hs:"03:30",he:"15:29"},
+  {date:"2027-01-10",type:"vuelo",r:"05:56",d:"17:13",legs:["SCL-BBA","BBA-SCL","SCL-BBA"]},
+  {date:"2027-01-11",type:"vuelo",r:"16:10",d:"02:08",legs:["BBA-SCL","SCL-ANF","ANF-SCL"]},
+  {date:"2027-01-12",type:"vuelo",r:"18:10",d:"22:24",legs:["SCL-LSC","LSC-SCL"]},
+  {date:"2027-01-18",type:"vuelo",r:"07:40",d:"18:30",legs:["SCL-LIM","LIM-SCL"]},
+  {date:"2027-01-19",type:"guardia",code:"HSB2",hs:"12:00",he:"23:59"},
+  {date:"2027-01-20",type:"vuelo",r:"13:30",d:"20:40",legs:["SCL-CCS"]},
+  {date:"2027-01-21",type:"fuera",place:"CCS",back:"2027-01-22"},
+  {date:"2027-01-22",type:"vuelo",r:"21:30",d:"06:30",legs:["CCS-SCL"]},
+  {date:"2027-01-23",type:"libre",note:"Llegas de un servicio nocturno; sin otra asignación."},
+  {date:"2027-01-24",type:"tierra"},
+  {date:"2027-01-29",type:"vuelo",r:"05:11",d:"10:06",legs:["SCL-PUQ"]},
+  {date:"2027-01-30",type:"fuera",place:"PUQ",back:"2027-01-31"},
+  {date:"2027-01-31",type:"vuelo",r:"17:36",d:"22:29",legs:["PUQ-SCL"]},
   ...["04","05","06","07","17","18","19","20","26","27"].map(d => ({date:`2026-10-${d}`,type:"libre"}))
 ];
 const TONE = {vuelo:"var(--fly)",fuera:"var(--away)",blanco:"var(--res)",guardia:"var(--res)",reunion:"var(--ground)",libre:"var(--off)",tierra:"var(--ground)",sininfo:"var(--none)"};
-const KIND = {vuelo:"Día de vuelo",fuera:"Fuera de casa",blanco:"Día B (blanco)",guardia:"Turno en casa (HSB1)",reunion:"Reunión con tu jefa (MTC)",libre:"Día libre",tierra:"DH, feriado devuelto",sininfo:"Sin programación cargada"};
+const KIND = {vuelo:"Día de vuelo",fuera:"Fuera de casa",blanco:"Día B (blanco)",guardia:"Turno en casa (HSB)",reunion:"Reunión con tu jefa (MTC)",libre:"Día libre",tierra:"DH, feriado devuelto",sininfo:"Sin programación cargada"};
 
 /* Plan: rutinas de Coke (Focus Training). Día 1 = lunes 9 de noviembre de 2026 (se reinició ese día); cada semana son
    7 días corridos desde el día 1 (lunes a domingo). Cada rutina avanza un nivel (1 a 4 de Coke) cada vez que se hace, no por fecha:
@@ -1016,7 +1037,7 @@ function sleepOpp(s){
     if (ideal > bed) bed = ideal;
     return Math.max(0, Math.min(8, (wake-bed)/36e5));
   }
-  const cap = {blanco:"08:00", guardia:"08:00", reunion: i.hs ? `${String(Math.max(0,+i.hs.slice(0,2)-1)).padStart(2,"0")}:30` : "10:00"}[i.type];
+  const cap = {blanco:"08:00", guardia: (i.hs||"00:00") >= "10:00" ? null : "08:00", reunion: i.hs ? `${String(Math.max(0,+i.hs.slice(0,2)-1)).padStart(2,"0")}:30` : "10:00"}[i.type];
   if (!cap) return 8;
   return Math.max(0, Math.min(8, (TL(s, cap, "SCL") - bed)/36e5));
 }
@@ -1024,6 +1045,8 @@ function dayCls(s){
   const i = info(s), pv = info(addD(s,-1)), sl = sleepOpp(s);
   const late = pv.type==="vuelo" && (ymd(pv.duty.e)===s || hr(pv.duty.e)>=22 || ymd(pv.duty.s)!==addD(s,-1));
   const r = c => ({c: c!=="X" && sl<6 ? "S" : c, late, sleep: sl});
+  /* Llegada de un servicio nocturno (término antes del mediodía de hoy, presentación ayer en la noche): solo cardio suave */
+  if (pv.type==="vuelo" && ymd(pv.duty.e)===s && hr(pv.duty.e) < 12 && ymd(pv.duty.s)!==s && i.type!=="vuelo") return {c:"S", late:true, sleep: sl};
   if (i.type==="vuelo"){
     const d = i.duty, h = (d.e-d.s)/36e5, startsHere = ymd(d.s)===s, oAway = d.legs[0].slice(0,3)!=="SCL", dAway = lastDest(d)!=="SCL";
     const sH = hr(d.s), eH = ymd(d.e)===s ? hr(d.e) : 24;
@@ -1119,7 +1142,7 @@ function adaptFor(s, sess){
   }
   if (i.type==="fuera") return rest ? "Descanso planificado. Aprovecha de caminar." : `Día completo${i.place?` en ${city(i.place)}`:" fuera de casa"}: haz la rutina si el gimnasio del hotel tiene el equipo; si no, fuerza en hotel o sal a trotar.`;
   if (i.type==="blanco") return (rest ? "Descanso planificado." : "Día blanco: si a las 21:00 de la víspera no te asignaron nada, haz la sesión completa. Si te activan, cámbiala a recuperación activa.") + night;
-  if (i.type==="guardia") return (rest ? `Descanso planificado. Turno en casa hasta las ${i.he}.` : `Turno en casa de ${i.hs} a ${i.he}: entrena después de las ${String(+i.he.slice(0,2)+1).padStart(2,"0")}:00, cerca de casa.`) + night;
+  if (i.type==="guardia") return (rest ? `Descanso planificado. Turno en casa hasta las ${i.he}.` : (i.hs >= "10:00" ? `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}: entrena en la mañana, antes de que parta, y ten el bolso listo.` : `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}: entrena después, cerca de casa.`)) + night;
   if (i.type==="reunion") return (rest ? "Descanso planificado." : `Reunión de ${i.hs} a ${i.he}: entrena después, desde las ${String(+i.he.slice(0,2)+1).padStart(2,"0")}:00.`) + night;
   if (i.type==="libre" || i.type==="tierra") return (rest ? "Descanso planificado. Una caminata suave suma pasos." : "Día libre en Santiago: buen día para la sesión completa.") + night;
   return (rest ? "Descanso planificado." : "Aún no hay programación de vuelos para este día; se ajusta sola cuando la cargues.") + night;
@@ -1146,7 +1169,7 @@ function status(now){
   }
   const td = info(t);
   if (td.type==="blanco") return {k:"blanco", label:"Día B", where:"En Santiago. Revisa si te asignaron actividad."};
-  if (td.type==="guardia") return {k:"guardia", label:"Turno en casa", where:`HSB1 de ${td.hs} a ${td.he}. Ten el bolso listo.`};
+  if (td.type==="guardia") return {k:"guardia", label:"Turno en casa", where:`${td.code||"HSB"} de ${td.hs} a ${td.he}. Ten el bolso listo.`};
   if (td.type==="reunion") return {k:"reunion", label:"Reunión con tu jefa", where:`De ${td.hs} a ${td.he}.`};
   if (td.type==="libre") return {k:"libre", label:td.code==="DR"?"Día requerido (DR)":"Día libre", where:"En Santiago, sin vuelos hoy."};
   if (td.type==="tierra") return {k:"tierra", label:"DH", where:"Feriado devuelto, sin vuelos hoy."};
@@ -1329,7 +1352,7 @@ function rosterFromItems(items){
       else if (code==="DR") e = {date, type:"libre", code:"DR"};
       else if (code==="B") e = {date, type:"blanco"};
       else if (code==="DH") e = {date, type:"tierra"};
-      else if (/^HSB/.test(code) && st && en) e = {date, type:"guardia", hs:st[1], he:en[1]};
+      else if (/^HSB/.test(code) && st && en) e = {date, type:"guardia", code, hs:st[1], he:en[1]};
       else if (code && st && en) e = {date, type:"reunion", hs:st[1], he:en[1], note:`Código ${code}.`};
       else if (code) e = {date, type:"libre", note:`Código ${code}: revísalo en tu programación.`};
       else if (away) e = {date, type:"fuera", place:away};
@@ -1339,10 +1362,75 @@ function rosterFromItems(items){
   });
   return {month, arr:out};
 }
+/* Formato "Roster Report" (lista por día, con tramos y jornadas de varios días). Las horas vienen en hora local (LT)
+   de cada aeropuerto. El PDF puede venir girado: se detecta qué eje separa las filas. */
+const MON3 = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,ene:1,abr:4,ago:8,dic:12,set:9};
+function rosterListFromPages(pages){
+  const DRE = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, TRE = /^(\d{2}:\d{2})(?:\(\+(\d)\))?$/, DEP = /^([A-Z]{3})\s+(\d{2}:\d{2})(?:\(\+(\d)\))?$/, FLT = /^[A-Z0-9]{2}\d{2,4}[A-Z]?$/;
+  const dOf = t => { const m = t.match(DRE); if (!m || !MON3[m[2].toLowerCase()]) return null; return `${m[3]}-${String(MON3[m[2].toLowerCase()]).padStart(2,"0")}-${m[1].padStart(2,"0")}`; };
+  const rows = [];
+  for (const items of pages){
+    const X = items.map(it => ({t:it.str.trim(), a:it.transform[4], b:it.transform[5]})).filter(i => i.t);
+    const ds = X.filter(i => dOf(i.t)); if (ds.length < 1) continue;
+    const vr = k => { const v = ds.map(i => i[k]), m = v.reduce((x,y)=>x+y,0)/v.length; return v.reduce((x,y)=>x+(y-m)**2,0); };
+    const R = vr("a") >= vr("b") ? "a" : "b", C = R==="a" ? "b" : "a";
+    /* Las fechas van en orden: así se sabe hacia dónde avanzan las filas */
+    const sorted = ds.slice().sort((x,y) => x[R]-y[R]), up = sorted.length<2 || dOf(sorted[0].t) <= dOf(sorted.at(-1).t);
+    const its = X.slice().sort((x,y) => up ? x[R]-y[R] : y[R]-x[R]);
+    let cur = null;
+    its.forEach(i => { if (!cur || Math.abs(i[R]-cur.p) > 8){ cur = {p:i[R], it:[]}; rows.push(cur); } cur.it.push(i); });
+    rows.forEach(r => { if (!r.c){ r.c = C; r.it.sort((x,y) => x[C]-y[C]); } });
+  }
+  const out = []; let date = null, duty = null;
+  for (const r of rows){
+    const T = r.it.map(i => i.t), di = T.findIndex(t => dOf(t)); if (di>=0) date = dOf(T[di]);
+    if (!date) continue;
+    const dep = T.findIndex(t => DEP.test(t)), fl = T.findIndex(t => FLT.test(t) && !DEP.test(t));
+    if (dep>=0 && fl>=0 && fl<dep){
+      const rep = T.slice(0, fl).map(t => t.match(TRE)).filter(Boolean).at(-1);
+      const [, o] = T[dep].match(DEP), de = T[dep+1], tail = T.slice(dep+3).map(t => t.match(TRE)).filter(Boolean);
+      if (!/^[A-Z]{3}$/.test(de||"")) continue;
+      if (rep){ if (duty) out.push(duty); duty = {date: addD(date, +(rep[2]||0)), type:"vuelo", r: rep[1], legs: []}; }
+      if (!duty) continue;
+      duty.legs.push(`${o}-${de}`);
+      const rel = rep ? (tail.length===3 ? tail[0] : null) : (tail.length>=2 ? tail[0] : null);
+      if (rel){ const rd = addD(date, +(rel[2]||0)); duty.d = rel[1]; duty.dNext = rd > duty.date; out.push(duty); duty = null; }
+      continue;
+    }
+    if (dep>=0){
+      const code = T.slice(di>=0 ? di+1 : 0, dep).filter(t => !/^[A-Za-z]{3}$/.test(t) || /^(DO|DH|DR|DL|VAC|MTC)$/.test(t)).find(t => /^[A-Z][A-Z0-9]{0,5}$/.test(t)) || "";
+      const st = T[dep].match(DEP)[2], en = (T.slice(dep+1).map(t => t.match(TRE)).filter(Boolean)[0]||[])[1];
+      if (code==="B") out.push({date, type:"blanco"});
+      else if (["DO","DL","VAC","LIB"].includes(code)) out.push({date, type:"libre"});
+      else if (code==="DR") out.push({date, type:"libre", code:"DR"});
+      else if (code==="DH") out.push({date, type:"tierra"});
+      else if (/^HSB/.test(code) && en) out.push({date, type:"guardia", code, hs:st, he:en});
+      else if (code && en && !(st==="00:00" && en==="23:59")) out.push({date, type:"reunion", code, hs:st, he:en, note:`Código ${code}.`});
+      else if (code) out.push({date, type:"libre", code: code.slice(0,4), note:`Código ${code}: revísalo en tu programación.`});
+    }
+  }
+  if (duty) out.push(duty);
+  if (!out.length) return null;
+  /* Días sin fila entre dos asignaciones: pernocta si el último servicio terminó fuera de Santiago; si no, sin asignación */
+  const by = {}; out.forEach(e => by[e.date] = by[e.date] || e);
+  const dates = Object.keys(by).sort(), res = [];
+  let away = null;
+  for (let s = dates[0]; s <= dates.at(-1); s = addD(s,1)){
+    const e = by[s];
+    if (e){ res.push(e); if (e.type==="vuelo"){ const dst = e.legs.at(-1).slice(4); away = dst!=="SCL" ? dst : null; } else away = null; continue; }
+    const prev = out.filter(x => x.type==="vuelo" && x.date < s).at(-1), ended = prev && (prev.dNext ? addD(prev.date,1) : prev.date) >= s;
+    if (away) res.push({date:s, type:"fuera", place:away});
+    else res.push({date:s, type:"libre", note: ended ? "Llegas de un servicio nocturno; sin otra asignación." : "Sin asignación en la programación."});
+  }
+  return {month: dates[0].slice(0,7), arr: res};
+}
+
 async function readPdf(file){
   const lib = await loadPdfJs(), doc = await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, res = [];
-  for (let k=1; k<=doc.numPages; k++){ const r = rosterFromItems((await (await doc.getPage(k)).getTextContent()).items); if (r) res.push(r); }
-  if (!res.length) throw {message:"No reconocí un calendario mensual en ese PDF. Sube el PDF de la vista calendario de tu programación."};
+  const pages = [];
+  for (let k=1; k<=doc.numPages; k++){ const items = (await (await doc.getPage(k)).getTextContent()).items; pages.push(items); const r = rosterFromItems(items); if (r) res.push(r); }
+  if (!res.length){ const l = rosterListFromPages(pages); if (l){ const arr = normalize(l.arr, null); if (arr.length) return {month:l.month, arr}; } }
+  if (!res.length) throw {message:"No reconocí tu programación en ese PDF. Sube el calendario mensual o el Roster Report de tu programación."};
   const arr = res.flatMap(r => normalize(r.arr, r.month));
   if (!arr.length) throw {message:"El PDF no tiene días válidos para cargar."};
   return {month:res[0].month, arr};
@@ -1370,7 +1458,7 @@ function normalize(arr, month){
       Object.assign(e, {r, legs, s:s.toISOString(), e:en.toISOString()});
     }
     if (x.type==="fuera" && /^[A-Z]{3}$/.test(x.place||"")) e.place = x.place;
-    if (x.type==="guardia" || x.type==="reunion"){ if (!/^\d{2}:\d{2}$/.test(x.hs||"") || !/^\d{2}:\d{2}$/.test(x.he||"")) continue; e.hs = x.hs; e.he = x.he; }
+    if (x.type==="guardia" || x.type==="reunion"){ if (!/^\d{2}:\d{2}$/.test(x.hs||"") || !/^\d{2}:\d{2}$/.test(x.he||"")) continue; e.hs = x.hs; e.he = x.he; if (x.code) e.code = String(x.code).slice(0,6); }
     if (x.type==="libre" && x.code){ e.code = String(x.code).slice(0,4); if (e.code==="DR" && !x.note) e.note = "Día requerido (DR): libre que solicitaste."; }
     if (x.type==="blanco" && !x.note) e.note = "Te pueden asignar actividad hasta las 21:00 del día anterior.";
     if (x.note) e.note = String(x.note).slice(0,200);
@@ -1589,7 +1677,8 @@ function mealPlan(s){
   const i = info(s); if (i.type!=="vuelo") return null;
   const d = i.duty; if (ymd(d.s)!==s && d.date===s) return null;
   const away = d.legs[0].slice(0,3)!=="SCL", night = hr(d.s)>=19;
-  const wake = night ? new Date(d.s.getTime()-150*60000) : new Date(d.s.getTime()-RC().prep*60000);
+  const nw = nightOf(addD(s,-1)).wake, w0 = new Date(d.s.getTime()-RC().prep*60000);
+  const wake = night ? new Date(d.s.getTime()-150*60000) : (ymd(nw)===s && nw < w0 ? nw : w0);
   const o = homeOf(d), de = lastDest(d);
   const legAt = t => { const k = Math.min(d.legs.length-1, Math.floor((t-d.s)/(d.e-d.s)*d.legs.length)); return d.legs[Math.max(0,k)].slice(0,3); };
   const out = [[wake, night ? "Cena completa antes de salir: proteína, verduras y carbohidrato" : "Al despertar: comida con proteína, carbohidrato y fruta", o]];
@@ -1620,7 +1709,7 @@ function sleepTip(s){
     return `Mañana te presentas a las ${timeIn(td.s, tzOf(homeOf(td)))}${away?` en ${city(td.legs[0].slice(0,3))}`:""}. Acuéstate a las <b>${timeIn(bed, tzOf(homeOf(td)))}</b> para dormir 8 h${tzOf(homeOf(td))!=="America/Santiago" && tzOffMin(tzOf(homeOf(td)),td.s)!==tzOffMin("America/Santiago",td.s) ? ` (hora de ${city(homeOf(td))})` : ""} y despertar a las ${timeIn(wake, tzOf(homeOf(td)))}.`;
   }
   if (lateHome) return "Terminas tarde: duerme apenas llegues y mañana despierta sin alarma si puedes.";
-  if (info(t1).type==="guardia") return "Mañana estás de guardia desde las 03:00: acuéstate a las <b>23:00</b> con el teléfono a mano.";
+  if (info(t1).type==="guardia") return `Mañana tienes turno en casa desde las ${info(t1).hs||"03:00"}: acuéstate a las <b>23:00</b> con el teléfono a mano.`;
   if (info(t1).type==="blanco") return "Mañana es día B: acuéstate a las <b>23:00</b> por si te asignan temprano.";
   return "Mañana no vuelas: acuéstate a las <b>23:00</b> para dormir 8 h.";
 }
@@ -1648,15 +1737,17 @@ let ACTS = null;
 function acts(){
   if (ACTS) return ACTS;
   ACTS = Object.entries(days).filter(([,i]) => (i.type==="guardia" || i.type==="reunion") && i.hs && i.he)
-    .map(([d,i]) => ({date:d, code: i.type==="guardia" ? "HSB1" : "MTC", label: i.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa", home: i.type==="guardia", s:at(d,i.hs), e:at(d,i.he)}))
+    .map(([d,i]) => ({date:d, code: i.code || (i.type==="guardia" ? "HSB" : "MTC"), label: i.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa", home: i.type==="guardia", s:at(d,i.hs), e:at(d,i.he)}))
     .sort((a,b) => a.s-b.s);
   return ACTS;
 }
+/* Alias para usarlo donde una variable local se llama night */
+const nightOf = k => night(k);
 /* Sueño principal de la noche que parte el día k (de k a k+1). */
 function night(k){
   const c = RC(), L = c.sleepH*60, k1 = addD(k,1);
   let bed = +c.bed.slice(0,2) < 12 ? at(k1,c.bed) : at(k,c.bed), wake = addM(bed,L), kind = "main", why = "", recup = null;
-  const nx = [...duties, ...acts().filter(a => !a.home)].sort((a,b) => a.s-b.s).find(d => d.s > at(k,"16:00") && d.s <= at(k1,"16:00"));
+  const nx = [...duties, ...acts().filter(a => !a.home)].sort((a,b) => a.s-b.s).find(d => d.s > at(k,"19:00") && d.s <= at(k1,"16:00"));
   const pv = duties.filter(d => d!==nx && d.e > at(k,"12:00") && d.e <= at(k1,"10:00")).at(-1);
   const wm = nx ? addM(nx.s,-c.prep) : null;
   if (wm && wake > wm){ wake = wm; bed = addM(wake,-L); why = nx.code ? `reunión a las ${tt(nx.s)}` : `presentación a las ${tt(nx.s)}`; }
@@ -1672,7 +1763,7 @@ function night(k){
 /* Siesta previa a una jornada larga de tarde. */
 function napOf(s){
   const c = RC();
-  const d = duties.find(x => ymd(x.s)===s && hr(x.s)>=14 && hr(x.s)<20 && ((x.e-x.s)/36e5>=8 || ymd(x.e)!==s));
+  const d = duties.find(x => ymd(x.s)===s && hr(x.s)>=14 && hr(x.s)<19 && ((x.e-x.s)/36e5>=8 || ymd(x.e)!==s));
   if (!d) return null;
   const b = addM(d.s, -c.prep-30), a = addM(b,-90), n = night(addD(s,-1));
   if (a < addM(n.wake,240)) return null;
@@ -2008,7 +2099,7 @@ function vDia(s){
   } else {
     const txt = i.type==="fuera" ? `${i.place?`Todo el día en ${city(i.place)}.`:"Pernoctas fuera de Santiago."}${i.back?` Vuelves el ${fDay.format(noon(i.back))}.`:""}`
       : i.type==="blanco" ? `Hasta las 21:00 del día anterior te pueden asignar actividad. Si no te activan, entrenas normal.`
-      : i.type==="guardia" ? `Turno en casa (HSB1) de ${i.hs} a ${i.he}. Pueden llamarte a volar en ese horario; el gimnasio queda para después.`
+      : i.type==="guardia" ? `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}. Pueden llamarte a volar en ese horario; el gimnasio queda ${i.hs >= "10:00" ? "para la mañana, antes del turno" : "para después del turno"}.`
       : i.type==="reunion" ? `Reunión con tu jefa de ${i.hs} a ${i.he}.`
       : i.type==="libre" ? (i.code==="DR" ? "DR: día requerido, libre que solicitaste." : `Sin vuelos. Día libre en Santiago.${i.note?` ${esc(i.note)}`:""}`)
       : i.type==="tierra" ? "Feriado devuelto, sin vuelos." : "Este día no está en la programación cargada.";
