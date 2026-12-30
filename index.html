@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0E2D69">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FlyFit</title>
+<meta name="claude:search" content="App personal para tripulantes de cabina que coordina la programación de vuelos con el sueño, el descanso y el entrenamiento. Muestra el día en una línea de 24 horas, la hora de levantarse y acostarse, la ventana para entrenar, un índice de recuperación, la rutina de gimnasio y la nutrición. Parecido a un planificador de turnos con seguimiento de entrenamiento.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="icon" href="icon.png?v=2">
@@ -2646,7 +2647,7 @@ document.addEventListener("click", async e => {
     }
     case "wkclose": { const w = b.closest("[data-w]").dataset.w; S.weeks[w] = Object.assign({}, S.weeks[w], {done:true}); save("weeks", w); toast("Semana cerrada"); break; }
     case "newblock": {
-      if (!confirm("¿Iniciar un bloque nuevo desde hoy? Hoy pasa a ser el día 1 y las rutinas de Coke vuelven al nivel 1. Lo que ya registraste se mantiene.")) return;
+      if (!confirm2("newblock", "Toca otra vez para confirmar: hoy pasa a ser el día 1 y las rutinas vuelven al nivel 1. Lo registrado se mantiene.")) return;
       S.cfg.block = {start: today()}; save("cfg","block"); rebuild(); calWs = null; entSel = null; toast("Bloque nuevo: hoy es el día 1"); break;
     }
     case "icsexp": return icsExport();
@@ -2654,7 +2655,7 @@ document.addEventListener("click", async e => {
     case "svswap": { const car = svDay(s).filter(a => a.min>=20 && SV_CAR[a.type]), min = car.reduce((x,a) => x+a.min, 0);
       setDayUndo(s, {ov:"C2", st:"hecha", stv:true, min}, "Contada como cardio zona 2"); break; }
     case "svsync": svSync(false); return;
-    case "svoff": { if (!confirm("¿Desconectar Strava de este dispositivo? Las actividades ya cargadas se mantienen.")) return; SV = null; svSave(); toast("Strava desconectado"); break; }
+    case "svoff": { if (!confirm2("svoff", "Toca otra vez para desconectar Strava. Las actividades ya cargadas se mantienen.")) return; SV = null; svSave(); toast("Strava desconectado"); break; }
     case "wsave": {
       const d = $("#wDate").value, x = num($("#wKg").value), err = $("#wErr");
       if (!d || x==null || x<40 || x>200){ err.hidden = false; err.textContent = "Escribe un peso válido, por ejemplo 95,8."; return; }
@@ -2883,6 +2884,9 @@ function bkNag(){
   const last = S.cfg.bk?.last || 0, d = Math.floor((Date.now()-last)/864e5); if (last && d < 7) return "";
   return `<div class="card"><div class="rec" style="--c:var(--mid);margin-top:0">${XI.info}<div>${last ? `Tu último respaldo fue hace ${d} días.` : "Aún no respaldas tus datos."} En esta versión tus registros viven solo en este teléfono: si lo pierdes o borras Safari, se pierden.<button type="button" class="linkish" data-act="bkexp">Descargar respaldo ahora ›</button></div></div></div>`;
 }
+/* Confirmación en dos toques (las ventanas confirm() no funcionan dentro de Claude) */
+let C2 = {k:null, t:0};
+function confirm2(k, msg){ if (C2.k===k && Date.now()-C2.t < 5000){ C2 = {k:null, t:0}; return true; } C2 = {k, t:Date.now()}; toast(msg); return false; }
 /* Arranque */
 rebuild(); render(true); showSync();
 /* Uso sin conexión: solo en la versión web (Vercel), nunca dentro de Claude */
