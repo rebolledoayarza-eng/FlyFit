@@ -2131,7 +2131,8 @@ function agendaItems(s){
   const np = napOf(s); if (np) items.push({t:np.a, e:np.b, c:"var(--nap)", ic:FI.moon, b:`Siesta hasta las ${tt(np.b)}`, m:"90 min, un ciclo completo antes de una jornada larga."});
   const tw0 = trainWin(s,p), svl = getDay(s).sv || [], tw = svl.length ? null : tw0;
   svl.forEach(a => { const st = new Date(a.start); items.push({t:st, e:addM(st,a.min||0), c:"#FC4C02", ic:FI.dumb, b:`${a.name} hasta las ${tt(addM(st,a.min||0))}`, m:`Registrado en Strava: ${svType(a.type).toLowerCase()}, ${a.min} min${a.hr?`, ${a.hr} ppm`:""}${a.effort!=null?`, esfuerzo ${a.effort}`:""}.`}); });
-  if (tw && !tw.none) items.push({t:tw.a, e:tw.b, k:"train", c:"var(--ex)", ic:FI.dumb, b:`${p.name} hasta las ${tt(tw.b)}`, m:`Unos ${tw.D} min, con margen para comer, ducharte y dormir.`});
+  if (tw && !tw.none) items.push({t:tw.a, e:tw.b, k:"train", c:"var(--ex)", ic:FI.dumb, b:`${p.name} hasta las ${tt(tw.b)}`, m: info(s).type==="sininfo" ? `Hora tentativa: este día no tiene programación cargada, así que no considera vuelos.` : `Unos ${tw.D} min, con margen para comer, ducharte y dormir.`});
+  if (info(s).type==="sininfo") items.push({t:d0, k:"nodata", c:"var(--warn)", ic:XI.info, b:"Sin programación cargada", m:"La app no sabe si vuelas este día. Sube el PDF del mes en Agenda → Cargar programación para que los horarios se ajusten."});
   if (tw && tw.none) items.push({t:at(s,"12:00"), c:"var(--warn)", ic:FI.dumb, b:`${p.name}: sin ventana segura`, m:"Haz una versión de 20-25 min o cambia a recuperación activa."});
   if (n1.kind!=="none") items.push({t:n1.bed, k:"bed", c:"var(--sleep)", ic:FI.moon, b: n1.kind==="pre" ? "Sueño previo al servicio" : "Acostarte", m:`${hDur(n1.wake-n1.bed)} hasta las ${tDay(n1.wake,s)}${n1.why?`, ajustado por ${n1.why}`:""}`});
   items.sort((a,b) => a.t-b.t);
@@ -2145,7 +2146,7 @@ function agenda(s){
 /* Lo que viene: el próximo evento (o el que está ocurriendo) entre hoy y mañana */
 function nextUp(){
   const now = new Date(), t = today();
-  const all = [...agendaItems(t), ...agendaItems(addD(t,1))];
+  const all = [...agendaItems(t), ...agendaItems(addD(t,1))].filter(x => x.k!=="nodata");
   return all.find(x => (x.e||x.t) > now && x.t <= now) || all.find(x => x.t > now) || null;
 }
 const cdTxt = ms => { const m = Math.max(0, Math.round(ms/6e4)); if (m < 1) return "ahora"; if (m < 60) return `en ${m} min`; const h = Math.floor(m/60), r = m%60; return h < 24 ? `en ${h} h${r?` ${r} min`:""}` : `en ${Math.floor(h/24)} d`; };
@@ -2173,6 +2174,7 @@ function readyCard(s){
   } else if (isTrain(p) && p.auto!=="out"){
     if (tw.none) recs.push(["warn", `No cabe una sesión de ${tw.D} min sin quitarle horas al sueño o al servicio. Haz una versión de 20-25 min o cambia a recuperación activa.`, true]);
     else if (r.lvl==="low") recs.push(["warn", `Recuperación baja. Si entrenas, hazlo a RPE 5-6 entre ${tt(tw.a)} y ${tt(tw.b)}, o cambia a recuperación activa.`, true]);
+    else if (info(s).type==="sininfo") recs.push(["warn", `Este día no tiene programación cargada: la hora de entreno (${tt(tw.a)}) no considera vuelos. Carga tu programación para que se ajuste.`]);
     else recs.push(["ok", `Entrena entre ${tt(tw.a)} y ${tt(tw.b)}: no choca con tu sueño ni con el servicio.`]);
     if (bl && !tw.none && r.lvl!=="low") recs.push(["mid", "Día blanco: si a las 21:00 de ayer no te asignaron nada, entrena normal. Si te activaron, cambia la sesión.", true]);
   } else if (p && p.key==="P") recs.push(["mid", "Hoy solo recuperación activa: pasos suaves y movilidad."]);
