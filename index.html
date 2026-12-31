@@ -1312,6 +1312,10 @@ function dayCls(s){
     const d = i.duty, h = (d.e-d.s)/36e5, startsHere = ymd(d.s)===s, oAway = d.legs[0].slice(0,3)!=="SCL", dAway = lastDest(d)!=="SCL";
     const sH = hr(d.s), eH = ymd(d.e)===s ? hr(d.e) : 24;
     if (!startsHere || h>=10) return {c:"X", late, sleep: sl};
+    /* El descanso antes del servicio va primero: un nocturno (presentación desde las 19:00 y término al día siguiente) deja solo cardio suave */
+    if (sH>=19 && ymd(d.e)!==s) return {c:"S", late, sleep: sl};
+    /* Presentación antes de las 07:00: te levantas de madrugada; solo sesión liviana si el servicio es corto y termina temprano */
+    if (sH<7) return r(h<6 && eH<=13 ? "L" : "S");
     if (dAway) return r(eH<=19 ? "H" : "X");
     if (oAway && sH>=13) return r("H");
     if (eH<=16 || sH>=13) return r("L");
@@ -1976,10 +1980,19 @@ function sleepTip(s){
 }
 
 /* ===================== Motor de coordinación: sueño, servicio y entreno ===================== */
-const DEF_REST = {sleepH:8, prep:120, bed:"23:00", wind:45, trainAt:"10:00", home:120, hotel:60, post:60};
+const DEF_REST = {sleepH:8, prep:120, pick:60, bed:"23:00", wind:45, trainAt:"10:00", home:150, hotel:90, post:60, v:2};
+/* Tiempos de un servicio. La programación trae presentación (1 h antes de la salida) y término (30 min después del aterrizaje). */
+const DEP_AFTER_R = 60, LAND_BEFORE_D = 30;
+const depOf  = d => addM(d.s, DEP_AFTER_R);      // salida del primer vuelo
+const landOf = d => addM(d.e, -LAND_BEFORE_D);   // aterrizaje del último vuelo
+const pickOf = d => addM(d.s, -RC().pick);       // te pasan a buscar
+const prepOf = d => addM(d.s, -RC().prep);       // empiezas a arreglarte
 /* Llegada a casa (o al hotel si pernoctas fuera) después de aterrizar */
-const arrOf = d => addM(d.e, lastDest(d)==="SCL" ? RC().home : RC().hotel);
-const RC = () => Object.assign({}, DEF_REST, (S.cfg && S.cfg.rest) || {});
+const arrOf = d => addM(landOf(d), lastDest(d)==="SCL" ? RC().home : RC().hotel);
+const RC = () => { const r = (S.cfg && S.cfg.rest) || {};
+  /* Versión anterior: el traslado se contaba desde el término; ahora desde el aterrizaje (30 min antes) */
+  if (r.v !== 2 && (r.home != null || r.hotel != null)) { if (r.home != null) r.home += LAND_BEFORE_D; if (r.hotel != null) r.hotel += LAND_BEFORE_D; r.v = 2; }
+  return Object.assign({}, DEF_REST, r); };
 /* Hora de pared en Santiago -> instante real. Respeta el cambio de horario de Chile (UTC-3 en verano, UTC-4 en invierno). */
 const _atC = new Map();
 const at = (s,t) => { const k = s+t; let v = _atC.get(k); if (!v){ v = TL(s, t, "SCL"); if (_atC.size > 20000) _atC.clear(); _atC.set(k, v); } return new Date(v.getTime()); };
@@ -1992,6 +2005,7 @@ const fmtH = h => hDur(h*36e5);
 const hShort = ms => { const m = Math.max(0, Math.round(ms/6e4)); return `${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`; };
 const fmtGap = h => h>=48 ? `${Math.floor(h/24)} d ${Math.round(h%24)} h` : fmtH(h);
 const gc = h => h<12 ? "bad" : h<16 ? "mid" : "good";
+const gcF = h => h<9 ? "bad" : h<12 ? "mid" : "good";  // tiempo libre real, ya sin traslados ni preparación
 const SLQ = ["Muy mal","Mal","Regular","Bien","Excelente"];
 /* Turno en casa (HSB) y reunión (MTC) con horario */
 let ACTS = null;
@@ -2033,8 +2047,11 @@ function napOf(s){
 /* Intervalos ocupados (con márgenes) para elegir la hora de entreno. */
 function busyOf(s){
   const c = RC(), out = [];
-  [night(addD(s,-1)), night(s)].forEach(n => { if (n.kind!=="none") out.push([addM(n.bed,-120), addM(n.wake,45)]); if (n.recup) out.push([addM(n.recup.a,-15), addM(n.recup.b,60)]); });
-  duties.forEach(d => out.push([addM(d.s,-c.prep-60), addM(arrOf(d),c.post)]));
+  /* La noche previa a un servicio pide 3 h sin entreno antes de dormir (2 h en una noche normal) */
+  [night(addD(s,-1)), night(s)].forEach(n => { if (n.kind!=="none"){ const pre = duties.some(d => d.s > n.wake && d.s - n.wake < 12*36e5) || n.kind==="pre";
+      out.push([addM(n.bed, pre ? -180 : -120), addM(n.wake,45)]); } if (n.recup) out.push([addM(n.recup.a,-15), addM(n.recup.b,60)]); });
+  /* Antes del servicio: 2 h libres antes de empezar a arreglarte, para comer y descansar */
+  duties.forEach(d => out.push([addM(prepOf(d),-120), addM(arrOf(d),c.post)]));
   acts().forEach(a => out.push(a.home ? [a.s, addM(a.e,1)] : [addM(a.s,-c.prep-30), addM(a.e,60)]));
   const np = napOf(s); if (np) out.push([addM(np.a,-30), addM(np.b,30)]);
   return out;
@@ -2098,12 +2115,19 @@ const LEG = `<div class="tleg"><span style="--c:var(--sleep)"><i></i>Sueño</spa
 /* Agenda cronológica del día. */
 function agendaItems(s){
   const items = [], p = planned(s), n0 = night(addD(s,-1)), n1 = night(s), d0 = at(s,"00:00"), d1 = at(addD(s,1),"00:00"), inD = x => x>=d0 && x<d1;
-  if (n0.kind!=="none" && inD(n0.wake)) items.push({t:n0.wake, k:"wake", c:"var(--sleep)", ic:FI.sun, b:"Levantarte", m:`${hDur(n0.wake-n0.bed)} de sueño${n0.short?`, recortado por ${n0.why}`:""}`});
+  const dPrep = duties.find(d => inD(d.s) && Math.abs(prepOf(d) - n0.wake) < 6e4);
+  if (n0.kind!=="none" && inD(n0.wake)) items.push({t:n0.wake, k:"wake", c:"var(--sleep)", ic:FI.sun, b: dPrep ? "Levantarte y arreglarte" : "Levantarte", m:`${hDur(n0.wake-n0.bed)} de sueño${n0.short?`, recortado por ${n0.why}`:""}`});
   if (n0.recup && inD(n0.recup.a)) items.push({t:n0.recup.a, e:n0.recup.b, c:"var(--nap)", ic:FI.bed, b:`Sueño de recuperación hasta las ${tt(n0.recup.b)}`, m:"Oscuridad total y sin pantallas. No pases de las 13:00 para cuidar la noche."});
+  duties.forEach(d => { const c = RC(), pk = pickOf(d), pp = prepOf(d), fromHome = d.legs?.[0]?.startsWith("SCL") ?? true;
+    if (inD(pp) && !(dPrep===d)) items.push({t:pp, e:pk, c:"var(--sleep)", ic:FI.sun, b:"Empezar a arreglarte", m:`${fmtH(c.pick/60)} antes de que te pasen a buscar.`});
+    if (inD(pk)) items.push({t:pk, e:d.s, c:"var(--rest)", ic: fromHome ? FI.home : FI.bed, b: fromHome ? "Te pasan a buscar" : "Transporte desde el hotel", m:`Traslado al aeropuerto para presentarte a las ${tt(d.s)}.`});
+    const dp = depOf(d), ld = landOf(d);
+    if (inD(dp)) items.push({t:dp, c:"var(--fly)", ic:FI.to, b:`Salida · ${(d.legs?.[0]||"").replace("-"," → ")}`, m:`Salida del primer vuelo, 1 h después de presentarte.`});
+    if (inD(ld)) items.push({t:ld, c:"var(--fly)", ic:FI.ld, b:`Aterrizaje en ${city(lastDest(d))}`, m:`Término a las ${tt(d.e)}, 30 min después.`}); });
   duties.filter(d => d.e>d0 && d.s<d1).forEach(d => items.push({t: inD(d.s) ? d.s : d0, e:d.e, k:"duty", c:"var(--fly)", ic:FI.plane, b: inD(d.s) ? `Presentación · ${chain(d)}` : `Servicio en curso · ${chain(d)}`, m:`Jornada ${hDur(d.e-d.s)}${d.est?" aprox.":""}, término ${tDay(d.e,s)}${lastDest(d)!=="SCL"?`. Pernoctas en ${city(lastDest(d))}`:""}`}));
   acts().filter(a => a.e>d0 && a.s<d1).forEach(a => items.push({t:a.s, e:a.e, c:"var(--ground)", ic: a.home ? FI.home : FI.user, b:`${a.label} hasta las ${tt(a.e)}`, m: a.home ? "Turno en casa: bolso listo; el gimnasio queda para después del turno." : "Presencial: te levantas con margen y el entreno queda fuera de este horario."}));
   duties.filter(d => { const ar = arrOf(d); return ar>=d0 && ar<d1; }).forEach(d => { const ar = arrOf(d), c = RC(), home = lastDest(d)==="SCL";
-    items.push({t:ar, e:addM(ar, c.post||0), c:"var(--rest)", ic: home ? FI.home : FI.bed, b: home ? "Llegada a casa" : `Llegada al hotel en ${city(lastDest(d))}`, m: `${hDur(ar-d.e)} desde el término a las ${tt(d.e)}.${c.post ? ` Descanso post vuelo hasta las ${tt(addM(ar,c.post))}: come, dúchate y desconecta antes de entrenar.` : ""}`}); });
+    items.push({t:ar, e:addM(ar, c.post||0), c:"var(--rest)", ic: home ? FI.home : FI.bed, b: home ? "Llegada a casa" : `Llegada al hotel en ${city(lastDest(d))}`, m: `${hDur(ar-landOf(d))} desde el aterrizaje.${c.post && !(night(s).kind!=="none" && night(s).bed < addM(ar,c.post+30)) ? ` Descanso post vuelo hasta las ${tt(addM(ar,c.post))}: come, dúchate y desconecta antes de entrenar.` : ""}`}); });
   const np = napOf(s); if (np) items.push({t:np.a, e:np.b, c:"var(--nap)", ic:FI.moon, b:`Siesta hasta las ${tt(np.b)}`, m:"90 min, un ciclo completo antes de una jornada larga."});
   const tw0 = trainWin(s,p), svl = getDay(s).sv || [], tw = svl.length ? null : tw0;
   svl.forEach(a => { const st = new Date(a.start); items.push({t:st, e:addM(st,a.min||0), c:"#FC4C02", ic:FI.dumb, b:`${a.name} hasta las ${tt(addM(st,a.min||0))}`, m:`Registrado en Strava: ${svType(a.type).toLowerCase()}, ${a.min} min${a.hr?`, ${a.hr} ppm`:""}${a.effort!=null?`, esfuerzo ${a.effort}`:""}.`}); });
@@ -2220,7 +2244,7 @@ function vInicio(){
   const now = new Date(), t = ymd(now), st = status(now), sel = homeSel && homeSel >= t && homeSel <= addD(t,13) ? homeSel : t;
   const p = planned(t), n1 = night(t), tw = trainWin(t,p), it = info(t), nu = nextUp();
   const dt = duties.filter(d => d.e>at(t,"00:00") && d.s<at(addD(t,1),"00:00"));
-  const kS = dt.length ? [`${tt(dt[0].s)}–${tt(dt.at(-1).e)}`, dt.length>1 ? `${dt.length} jornadas` : `Jornada ${hShort(dt[0].e-dt[0].s)} h`]
+  const kS = dt.length ? [`${tt(dt[0].s)}–${tt(dt.at(-1).e)}`, ymd(pickOf(dt[0]))===t ? `Te buscan ${tt(pickOf(dt[0]))}` : `Jornada ${hShort(dt[0].e-dt[0].s)} h`]
     : actTxt(it) ? [actTxt(it), it.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa"]
     : [it.type==="fuera" ? "Pernocta" : kindS(it), it.type==="fuera" && it.place ? city(it.place) : "Sin servicio hoy"];
   const kT = isTrain(p) && p.auto!=="out" ? (tw.none ? ["Sin ventana", p.name] : [tt(tw.a), p.name]) : p && p.key==="P" ? ["Suave","Recuperación activa"] : p ? ["Descanso","Plan del bloque"] : ["–","Fuera del bloque"];
@@ -2324,15 +2348,16 @@ let desSel = null;
 function restParams(){
   const c = RC(), opt = (arr, v, f=x=>x) => arr.map(x => `<option value="${x}"${String(x)===String(v)?" selected":""}>${f(x)}</option>`).join("");
   const times = (a,b,st) => { const o = []; for (let m=a; m<=b; m+=st){ const h = Math.floor(m/60)%24; o.push(`${String(h).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`); } return o; };
-  return `<details class="card set"><summary><span class="ovl">Parámetros de descanso</span><small>Sueño ${fmtH(c.sleepH)} · levantarte ${fmtH(c.prep/60)} antes · traslado ${fmtH(c.home/60)}</small></summary>
-    <p class="lead">Con estos valores se calculan tu hora de acostarte, las siestas y la ventana de entrenamiento. Después de aterrizar se cuenta el traslado a casa (o al hotel) y luego el descanso post vuelo antes de entrenar.</p>
+  return `<details class="card set"><summary><span class="ovl">Parámetros de descanso</span><small>Sueño ${fmtH(c.sleepH)} · arreglarte ${fmtH(c.prep/60)} y te buscan ${fmtH(c.pick/60)} antes de presentarte · casa ${fmtH(c.home/60)} tras aterrizar</small></summary>
+    <p class="lead">La presentación es 1 h antes de la salida y el término 30 min después del aterrizaje. Antes de presentarte se cuenta el tiempo para arreglarte y el traslado; después de aterrizar, el traslado a casa (o al hotel) y el descanso post vuelo. El entreno nunca usa ese tiempo ni las 2 h previas a arreglarte, ni las 3 h antes de dormir la noche previa a un servicio.</p>
     <div class="two" style="margin-top:12px">
       <div class="fld"><label for="rc-sl">Sueño objetivo</label><select id="rc-sl" data-act="rc" data-v="sleepH">${opt([6.5,7,7.5,8,8.5,9], c.sleepH, fmtH)}</select></div>
-      <div class="fld"><label for="rc-pr">Levantarte antes de presentarte</label><select id="rc-pr" data-act="rc" data-v="prep">${opt([60,75,90,105,120,150], c.prep, x=>fmtH(x/60))}</select></div>
+      <div class="fld"><label for="rc-pr">Empezar a arreglarte antes de presentarte</label><select id="rc-pr" data-act="rc" data-v="prep">${opt([60,90,120,150,180], c.prep, x=>fmtH(x/60))}</select></div>
+      <div class="fld"><label for="rc-pk">Te pasan a buscar antes de presentarte</label><select id="rc-pk" data-act="rc" data-v="pick">${opt([30,45,60,75,90], c.pick, x=>fmtH(x/60))}</select></div>
       <div class="fld"><label for="rc-bd">Hora habitual de dormir</label><select id="rc-bd" data-act="rc" data-v="bed">${opt(times(21*60, 24*60+30, 30), c.bed)}</select></div>
       <div class="fld"><label for="rc-tr">Hora preferida de entreno</label><select id="rc-tr" data-act="rc" data-v="trainAt">${opt(times(6*60, 20*60, 60), c.trainAt)}</select></div>
-      <div class="fld"><label for="rc-hm">Aterrizaje a casa</label><select id="rc-hm" data-act="rc" data-v="home">${opt([60,90,120,150,180], c.home, x=>fmtH(x/60))}</select></div>
-      <div class="fld"><label for="rc-ht">Aterrizaje al hotel</label><select id="rc-ht" data-act="rc" data-v="hotel">${opt([30,45,60,90,120], c.hotel, x=>fmtH(x/60))}</select></div>
+      <div class="fld"><label for="rc-hm">Del aterrizaje a casa</label><select id="rc-hm" data-act="rc" data-v="home">${opt([90,120,150,180,210,240], c.home, x=>fmtH(x/60))}</select></div>
+      <div class="fld"><label for="rc-ht">Del aterrizaje al hotel</label><select id="rc-ht" data-act="rc" data-v="hotel">${opt([45,60,90,120,150], c.hotel, x=>fmtH(x/60))}</select></div>
       <div class="fld"><label for="rc-po">Descanso post vuelo</label><select id="rc-po" data-act="rc" data-v="post">${opt([0,30,60,90,120,180], c.post, x=>x?fmtH(x/60):"Sin descanso")}</select></div>
     </div></details>`;
 }
@@ -2341,8 +2366,8 @@ function vDes(){
   const hs = n.horas ?? null, plan = n0.kind==="none" ? null : n0.len/60;
   const caf = n1.kind!=="none" ? addM(n1.bed,-360) : null;
   const ups = duties.filter(d => ymd(d.s)>=s).slice(0,7);
-  const gaps = ups.map(d => { const k = duties.indexOf(d), pv = duties[k-1]; if (!pv) return ""; const h = (d.s-pv.e)/36e5, ds = ymd(d.s);
-    return `<li><span class="gd">${wdn(ds)} ${dnum(ds)}</span><span>${ymd(pv.e)===ds ? tt(pv.e) : `${wdn(ymd(pv.e))} ${dnum(ymd(pv.e))}, ${tt(pv.e)}`} → ${tt(d.s)}</span><b class="${gc(h)}">${fmtGap(h)}</b></li>`; }).join("");
+  const gaps = ups.map(d => { const k = duties.indexOf(d), pv = duties[k-1]; if (!pv) return ""; const a = arrOf(pv), b = prepOf(d), h = (b-a)/36e5, ds = ymd(b); if (h > 7*24) return "";  // sin programación entre medio (mes sin cargar)
+    return `<li><span class="gd">${wdn(ds)} ${dnum(ds)}</span><span>${ymd(a)===ds ? tt(a) : `${wdn(ymd(a))} ${dnum(ymd(a))}, ${tt(a)}`} → ${tt(b)}</span><b class="${gcF(h)}">${fmtGap(Math.max(0,h))}</b></li>`; }).join("");
   return `${bar("Descanso", moreBtn, true)}<div data-d="${s}">
     <div class="dnav"><button type="button" class="iconb" data-act="desd" data-v="-1" aria-label="Día anterior">${FI.left}</button><b>${s===t?"Hoy":cap(fDay.format(noon(s)))}</b><button type="button" class="iconb" data-act="desd" data-v="1" aria-label="Día siguiente">${FI.right}</button></div>
     <div class="card night">
@@ -2364,8 +2389,8 @@ function vDes(){
     </div>
     <div class="card"><div class="chd"><span class="ovl">Plan de sueño, 7 noches</span><small>Toca un día</small></div>
       <ul class="gt">${Array.from({length:7},(_,i)=>gRow(addD(s,i),"sueno")).join("")}</ul></div>
-    ${gaps ? `<div class="card"><div class="chd"><span class="ovl">Entre jornadas</span><small>Del término a la próxima presentación</small></div><ul class="gaps">${gaps}</ul>
-      <p class="note">En rojo, menos de 12 h; en ámbar, menos de 16 h. Esos días la app prioriza el sueño sobre el entrenamiento.</p></div>` : ""}
+    ${gaps ? `<div class="card"><div class="chd"><span class="ovl">Tiempo libre entre servicios</span><small>Llegada → arreglarte</small></div><ul class="gaps">${gaps}</ul>
+      <p class="note">Tiempo libre real: desde que llegas a casa (o al hotel) hasta que empiezas a arreglarte para el siguiente servicio. En rojo, menos de 9 h; en ámbar, menos de 12 h. Esos días la app prioriza el sueño sobre el entrenamiento.</p></div>` : ""}
     <div class="card"><div class="chd"><span class="ovl">Pautas para hoy</span></div><ul class="tips">
       <li>Termina el entrenamiento al menos 2 h antes de dormir.</li>
       <li>Antes de una presentación temprana, cena liviana y pantalla fuera 30 min antes de acostarte.</li>
@@ -3116,7 +3141,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const el = e.target;
-  if (el.dataset.act==="rc"){ const k = el.dataset.v; S.cfg.rest = Object.assign({}, RC(), {[k]: ["sleepH","prep","home","hotel","post"].includes(k) ? +el.value : el.value}); save("cfg","rest"); rebuild(); toast("Parámetros de descanso actualizados"); return rerender(true); }
+  if (el.dataset.act==="rc"){ const k = el.dataset.v; S.cfg.rest = Object.assign({}, RC(), {[k]: ["sleepH","prep","pick","home","hotel","post"].includes(k) ? +el.value : el.value}); save("cfg","rest"); rebuild(); toast("Parámetros de descanso actualizados"); return rerender(true); }
   if (el.dataset.act!=="ov") return;
   const s = el.closest("[data-d]").dataset.d, base = planned(s).base;
   setDayUndo(s, {ov: el.value===base ? "" : el.value}, `Sesión cambiada a ${SESS[el.value].name.toLowerCase()}`); rerender(true);
