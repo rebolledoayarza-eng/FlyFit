@@ -2,7 +2,7 @@
    Estrategia "red primero": con internet siempre carga la versión publicada y guarda una copia;
    sin internet (o si la red tarda más de 4 s) usa la última copia guardada.
    Solo guarda los archivos de la app, nunca datos personales ni respuestas de /api. */
-const CACHE = "flyfit-app-v9";
+const CACHE = "flyfit-app-v10";
 const SHELL = ["./", "index.html", "manifest.json", "icon.png?v=2"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
