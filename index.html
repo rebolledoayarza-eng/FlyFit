@@ -924,6 +924,12 @@ details.ss > div p{margin:0 0 8px}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px}
 .mchips span{font-size:.76rem;color:var(--muted);background:var(--card2);padding:4px 9px;border-radius:8px}
 .mchips b{color:var(--ink);font-weight:700}
+
+/* Íconos de vuelo en el mes: despega (sale), aterriza (vuelve), ambos (va y vuelve el mismo día) */
+.mcard .mday .ics{height:15px;gap:0;margin-top:1px}
+.mcard .mday .ics i{width:14px;height:14px}
+.mcard .mday .ics svg{width:14px;height:14px}
+.mcard .mday{min-height:72px}
 </style>
 </head>
 <body data-v="inicio">
@@ -2372,12 +2378,12 @@ function vCal(){
       const i = info(k), p = planned(k), r = getDay(k), out = k.slice(0,7)!==curM;
       const trn = isTrain(p) && p.auto!=="out", ok = r.st==="hecha"||r.st==="parcial";
       const lbl = `${fDay.format(noon(k))}: ${KIND[i.type]}${i.type==="vuelo"?`, ${flightKind(i)}`:""}${p?`, ${p.name}`:""}${ok?", hecha":""}`;
-      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
+      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="ics">${flightIcons(i)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
     }
     body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b><small>${st.fl ? `${st.fl} días de vuelo` : "Sin vuelos cargados"}</small></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
       ${statRow([[`${Math.round(st.dh)} h`,"de servicio"],[st.away,"noches fuera"],[st.free,"días libres"],[`${st.done}/${st.trn}`,"sesiones"]])}
       <div class="card mcard"><div class="mgrid">${g}</div>
-        <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Pernocta</span><span style="--t:var(--res)"><i></i>B o HSB</span><span style="--t:var(--off)"><i></i>Libre</span><span><i class="dotx"></i>Entreno</span></div></div>
+        <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Pernocta</span><span style="--t:var(--res)"><i></i>B o HSB</span><span style="--t:var(--off)"><i></i>Libre</span><span><i class="dotx"></i>Entreno</span></div><div class="mlegend ic2"><span><b class="fl">${FI.to}</b>Sale</span><span><b class="fl">${FI.ld}</b>Vuelve</span><span><b class="fl">${FI.to}${FI.ld}</b>Va y vuelve el mismo día</span></div></div>
       ${dayPlanCard(sel, true, cap(fDay.format(noon(sel))))}`;
   }
   return `${bar("Agenda", moreBtn, true)}
