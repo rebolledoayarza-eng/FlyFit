@@ -1023,6 +1023,39 @@ const BUILTIN = [
   {date:"2026-11-28",type:"vuelo",r:"14:08",d:"22:26",legs:["PMC-SCL","SCL-CPO","CPO-SCL"],note:"Puerto Montt a Santiago como pasajero."},
   {date:"2026-11-29",type:"blanco",note:"De 03:00 a 21:00."},
   {date:"2026-11-30",type:"vuelo",r:"04:25",d:"10:48",legs:["SCL-CJC","CJC-SCL"]},
+  /* Diciembre 2026: Roster Report del 1 de diciembre al 1 de enero, horas de Santiago */
+  {date:"2026-12-01",type:"vuelo",r:"17:30",d:"23:14",legs:["SCL-GRU"],tz:"base"},
+  {date:"2026-12-02",type:"fuera",place:"GRU",back:"2026-12-03"},
+  {date:"2026-12-03",type:"vuelo",r:"07:40",d:"18:46",legs:["GRU-SCL","SCL-ZCO","ZCO-SCL"],tz:"base"},
+  {date:"2026-12-04",type:"libre",code:"DR",note:"Día requerido (DR): libre que solicitaste."},
+  {date:"2026-12-05",type:"libre",code:"DR",note:"Día requerido (DR): libre que solicitaste."},
+  {date:"2026-12-06",type:"libre",code:"DR",note:"Día requerido (DR): libre que solicitaste."},
+  {date:"2026-12-07",type:"libre",code:"DR",note:"Día requerido (DR): libre que solicitaste."},
+  {date:"2026-12-08",type:"blanco",note:"De 03:00 a 21:00."},
+  {date:"2026-12-09",type:"vuelo",r:"04:03",d:"12:35",legs:["SCL-PNT","PNT-SCL"],tz:"base"},
+  {date:"2026-12-10",type:"vuelo",r:"05:50",d:"16:43",legs:["SCL-CCP","CCP-CJC","CJC-CCP","CCP-SCL"],tz:"base"},
+  {date:"2026-12-11",type:"libre"},
+  {date:"2026-12-12",type:"libre"},
+  {date:"2026-12-13",type:"vuelo",r:"06:14",d:"14:23",legs:["SCL-PUQ","PUQ-PMC"],tz:"base"},
+  {date:"2026-12-14",type:"fuera",place:"PMC",back:"2026-12-15"},
+  {date:"2026-12-15",type:"vuelo",r:"16:41",d:"01:32",legs:["PMC-SCL","SCL-ANF","ANF-SCL"],tz:"base"},
+  {date:"2026-12-16",type:"libre",note:"Llegas de un servicio nocturno; sin otra asignación."},
+  {date:"2026-12-17",type:"libre",code:"LA",note:"Código LA: revísalo en tu programación."},
+  {date:"2026-12-18",type:"libre"},
+  {date:"2026-12-19",type:"libre"},
+  {date:"2026-12-20",type:"vuelo",r:"18:25",d:"01:07",legs:["SCL-UIO"],tz:"base"},
+  {date:"2026-12-21",type:"fuera",place:"UIO",back:"2026-12-23"},
+  {date:"2026-12-22",type:"fuera",place:"UIO",back:"2026-12-23"},
+  {date:"2026-12-23",type:"vuelo",r:"00:50",d:"07:32",legs:["UIO-SCL"],tz:"base"},
+  {date:"2026-12-24",type:"reunion",code:"ASB1",hs:"07:00",he:"14:10",note:"Reserva en el aeropuerto: llevas uniforme y bolso listos."},
+  {date:"2026-12-25",type:"guardia",code:"HSB1",hs:"03:30",he:"15:29"},
+  {date:"2026-12-26",type:"guardia",code:"HSB1",hs:"03:30",he:"15:29"},
+  {date:"2026-12-27",type:"vuelo",r:"03:31",d:"12:19",legs:["SCL-PUQ","PUQ-SCL"],tz:"base"},
+  {date:"2026-12-28",type:"libre"},
+  {date:"2026-12-29",type:"libre"},
+  {date:"2026-12-30",type:"libre"},
+  {date:"2026-12-31",type:"libre"},
+  {date:"2027-01-01",type:"vuelo",r:"10:38",d:"21:33",legs:["SCL-CJC","CJC-LSC","LSC-CJC","CJC-SCL"],tz:"base"},
   /* Enero 2027: Roster Report del 2 de enero al 1 de febrero, horas locales (LT) */
   {date:"2027-01-02",type:"blanco",note:"Te pueden asignar actividad hasta las 21:00 del día anterior."},
   {date:"2027-01-03",type:"vuelo",r:"07:40",d:"18:30",legs:["SCL-LIM","LIM-SCL"]},
@@ -1276,8 +1309,10 @@ function wkLabel(s){
 /* Presentación en la hora local del aeropuerto de salida; término en la del último aeropuerto */
 function withTimes(x){
   const o = x.legs[0].slice(0,3), de = x.legs.at(-1).slice(4), rd = x.rDay || x.date;
-  const st = TL(rd, x.r, o);
-  let en = TL(x.date, x.d, de); if (en<=st) en = TL(addD(x.date,1), x.d, de);
+  /* tz "base": la programación trae todas las horas en hora de Santiago (no en la hora local de cada aeropuerto) */
+  const zo = x.tz==="base" ? "SCL" : o, zd = x.tz==="base" ? "SCL" : de;
+  const st = TL(rd, x.r, zo);
+  let en = TL(x.date, x.d, zd); if (en<=st) en = TL(addD(x.date,1), x.d, zd);
   return Object.assign({}, x, {s:st, e:en, r: x.rDay ? `${x.r} del ${Number(x.rDay.slice(8))}` : x.r, d: x.est ? "madrugada" : x.d});
 }
 /* Clasificación del día según la programación:
@@ -1414,7 +1449,7 @@ function adaptFor(s, sess){
 }
 function codeOf(i){
   if (i.type==="vuelo"){ const aw = [...new Set(i.duty.legs.map(l=>l.split("-")[1]).filter(c=>c!=="SCL"))]; return (aw[0]||"SCL")+(aw.length>1?` +${aw.length-1}`:""); }
-  return {fuera:i.place||"Fuera", blanco:"B", guardia:"HSB", reunion:"MTC", libre:i.code||"Libre", tierra:"DH", sininfo:""}[i.type];
+  return {fuera:i.place||"Fuera", blanco:"B", guardia:"HSB", reunion:i.code||"MTC", libre:i.code||"Libre", tierra:"DH", sininfo:""}[i.type];
 }
 function status(now){
   const cur = duties.find(d => now>=d.s && now<=d.e);
@@ -1631,7 +1666,7 @@ function rosterFromItems(items){
    de cada aeropuerto. El PDF puede venir girado: se detecta qué eje separa las filas. */
 const MON3 = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,ene:1,abr:4,ago:8,dic:12,set:9};
 function rosterListFromPages(pages){
-  const DRE = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, TRE = /^(\d{2}:\d{2})(?:\(\+(\d)\))?$/, DEP = /^([A-Z]{3})\s+(\d{2}:\d{2})(?:\(\+(\d)\))?$/, FLT = /^[A-Z0-9]{2}\d{2,4}[A-Z]?$/;
+  const DRE = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, TRE = /^(\d{2}:\d{2})\s?(?:\(\+(\d)\))?$/, DEP = /^([A-Z]{3})\s+(\d{2}:\d{2})\s?(?:\(\+(\d)\))?$/, FLT = /^[A-Z0-9]{2}\d{2,4}[A-Z]?$/;
   const dOf = t => { const m = t.match(DRE); if (!m || !MON3[m[2].toLowerCase()]) return null; return `${m[3]}-${String(MON3[m[2].toLowerCase()]).padStart(2,"0")}-${m[1].padStart(2,"0")}`; };
   const rows = [];
   for (const items of pages){
@@ -1650,12 +1685,14 @@ function rosterListFromPages(pages){
   for (const r of rows){
     const T = r.it.map(i => i.t), di = T.findIndex(t => dOf(t)); if (di>=0) date = dOf(T[di]);
     if (!date) continue;
-    const dep = T.findIndex(t => DEP.test(t)), fl = T.findIndex(t => FLT.test(t) && !DEP.test(t));
+    /* El número de vuelo es el último código antes de la salida (la celda del pairing puede partirse, p. ej. "LAC" + "C320") */
+    const dep = T.findIndex(t => DEP.test(t)), fl = dep>=0 ? T.slice(0, dep).findLastIndex(t => FLT.test(t)) : -1;
     if (dep>=0 && fl>=0 && fl<dep){
       const rep = T.slice(0, fl).map(t => t.match(TRE)).filter(Boolean).at(-1);
-      const [, o] = T[dep].match(DEP), de = T[dep+1], tail = T.slice(dep+3).map(t => t.match(TRE)).filter(Boolean);
+      /* Llegada en dos celdas ("LIM", "10:30") o en una ("LIM 10:30") */
+      const [, o] = T[dep].match(DEP), one = DEP.test(T[dep+1]||""), de = one ? T[dep+1].slice(0,3) : T[dep+1], tail = T.slice(dep + (one ? 2 : 3)).map(t => t.match(TRE)).filter(Boolean);
       if (!/^[A-Z]{3}$/.test(de||"")) continue;
-      if (rep){ if (duty) out.push(duty); duty = {date: addD(date, +(rep[2]||0)), type:"vuelo", r: rep[1], legs: []}; }
+      if (rep){ if (duty) out.push(duty); duty = {date: addD(date, +(rep[2]||0)), type:"vuelo", r: rep[1], legs: [], dh: (tail.at(-1)||[])[1]}; }
       if (!duty) continue;
       duty.legs.push(`${o}-${de}`);
       const rel = rep ? (tail.length===3 ? tail[0] : null) : (tail.length>=2 ? tail[0] : null);
@@ -1670,12 +1707,20 @@ function rosterListFromPages(pages){
       else if (code==="DR") out.push({date, type:"libre", code:"DR"});
       else if (code==="DH") out.push({date, type:"tierra"});
       else if (/^HSB/.test(code) && en) out.push({date, type:"guardia", code, hs:st, he:en});
+      else if (/^ASB/.test(code) && en) out.push({date, type:"reunion", code, hs:st, he:en, note:"Reserva en el aeropuerto: llevas uniforme y bolso listos."});
       else if (code && en && !(st==="00:00" && en==="23:59")) out.push({date, type:"reunion", code, hs:st, he:en, note:`Código ${code}.`});
       else if (code) out.push({date, type:"libre", code: code.slice(0,4), note:`Código ${code}: revísalo en tu programación.`});
     }
   }
   if (duty) out.push(duty);
   if (!out.length) return null;
+  /* ¿Horas locales o de Santiago? Se elige la lectura que reproduce las horas de servicio (DH) del PDF */
+  const mins = x => { try { const w = withTimes(x); return Math.round((w.e-w.s)/6e4); } catch(e){ return null; } };
+  const hm = t => t ? +t.slice(0,2)*60 + +t.slice(3,5) : null;
+  let loc = 0, base = 0;
+  out.filter(x => x.type==="vuelo" && x.d && x.dh).forEach(x => { const want = hm(x.dh), a = mins(x), b = mins(Object.assign({}, x, {tz:"base"}));
+    if (a==null || b==null || a===b) return; if (Math.abs(a-want)<=2) loc++; if (Math.abs(b-want)<=2) base++; });
+  out.forEach(x => { if (x.type==="vuelo"){ if (base > loc) x.tz = "base"; delete x.dh; } });
   /* Días sin fila entre dos asignaciones: pernocta si el último servicio terminó fuera de Santiago; si no, sin asignación */
   const by = {}; out.forEach(e => by[e.date] = by[e.date] || e);
   const dates = Object.keys(by).sort(), res = [];
@@ -1716,7 +1761,8 @@ function normalize(arr, month){
       const legs = (Array.isArray(x.legs)?x.legs:[]).map(l => String(l).toUpperCase().replace(/\s/g,"").replace(/[–—>]/g,"-").replace(/-+/g,"-")).filter(l => /^[A-Z]{3}-[A-Z]{3}$/.test(l));
       const r = /^\d{2}:\d{2}$/.test(x.r||"") ? x.r : null;
       if (!legs.length || !r) continue;
-      const s = TL(x.date, r, legs[0].slice(0,3)), de = legs.at(-1).slice(4);
+      const zb = x.tz==="base", s = TL(x.date, r, zb ? "SCL" : legs[0].slice(0,3)), de = zb ? "SCL" : legs.at(-1).slice(4);
+      if (zb) e.tz = "base";
       let en;
       if (/^\d{2}:\d{2}$/.test(x.d||"")){ en = TL(x.dNext?addD(x.date,1):x.date, x.d, de); if (en<=s) en = TL(addD(x.date,1), x.d, de); e.d = x.d; }
       else { en = new Date(s.getTime()+8*36e5); e.d = "sin dato"; e.est = true; }
@@ -2009,10 +2055,11 @@ const gcF = h => h<9 ? "bad" : h<12 ? "mid" : "good";  // tiempo libre real, ya 
 const SLQ = ["Muy mal","Mal","Regular","Bien","Excelente"];
 /* Turno en casa (HSB) y reunión (MTC) con horario */
 let ACTS = null;
+const actLabel = i => i.type==="guardia" ? "Turno en casa" : /^ASB/.test(i.code||"") ? "Reserva en aeropuerto" : /^MTC/.test(i.code||"MTC") ? "Reunión con tu jefa" : `Actividad ${i.code}`;
 function acts(){
   if (ACTS) return ACTS;
   ACTS = Object.entries(days).filter(([,i]) => (i.type==="guardia" || i.type==="reunion") && i.hs && i.he)
-    .map(([d,i]) => ({date:d, code: i.code || (i.type==="guardia" ? "HSB" : "MTC"), label: i.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa", home: i.type==="guardia", s:at(d,i.hs), e:at(d,i.he)}))
+    .map(([d,i]) => ({date:d, code: i.code || (i.type==="guardia" ? "HSB" : "MTC"), label: actLabel(i), home: i.type==="guardia", s:at(d,i.hs), e:at(d,i.he)}))
     .sort((a,b) => a.s-b.s);
   return ACTS;
 }
@@ -2131,7 +2178,8 @@ function agendaItems(s){
   const np = napOf(s); if (np) items.push({t:np.a, e:np.b, c:"var(--nap)", ic:FI.moon, b:`Siesta hasta las ${tt(np.b)}`, m:"90 min, un ciclo completo antes de una jornada larga."});
   const tw0 = trainWin(s,p), svl = getDay(s).sv || [], tw = svl.length ? null : tw0;
   svl.forEach(a => { const st = new Date(a.start); items.push({t:st, e:addM(st,a.min||0), c:"#FC4C02", ic:FI.dumb, b:`${a.name} hasta las ${tt(addM(st,a.min||0))}`, m:`Registrado en Strava: ${svType(a.type).toLowerCase()}, ${a.min} min${a.hr?`, ${a.hr} ppm`:""}${a.effort!=null?`, esfuerzo ${a.effort}`:""}.`}); });
-  if (tw && !tw.none) items.push({t:tw.a, e:tw.b, k:"train", c:"var(--ex)", ic:FI.dumb, b:`${p.name} hasta las ${tt(tw.b)}`, m:`Unos ${tw.D} min, con margen para comer, ducharte y dormir.`});
+  if (tw && !tw.none) items.push({t:tw.a, e:tw.b, k:"train", c:"var(--ex)", ic:FI.dumb, b:`${p.name} hasta las ${tt(tw.b)}`, m: info(s).type==="sininfo" ? `Hora tentativa: este día no tiene programación cargada, así que no considera vuelos.` : `Unos ${tw.D} min, con margen para comer, ducharte y dormir.`});
+  if (info(s).type==="sininfo") items.push({t:d0, k:"nodata", c:"var(--warn)", ic:XI.info, b:"Sin programación cargada", m:"La app no sabe si vuelas este día. Sube el PDF del mes en Agenda → Cargar programación para que los horarios se ajusten."});
   if (tw && tw.none) items.push({t:at(s,"12:00"), c:"var(--warn)", ic:FI.dumb, b:`${p.name}: sin ventana segura`, m:"Haz una versión de 20-25 min o cambia a recuperación activa."});
   if (n1.kind!=="none") items.push({t:n1.bed, k:"bed", c:"var(--sleep)", ic:FI.moon, b: n1.kind==="pre" ? "Sueño previo al servicio" : "Acostarte", m:`${hDur(n1.wake-n1.bed)} hasta las ${tDay(n1.wake,s)}${n1.why?`, ajustado por ${n1.why}`:""}`});
   items.sort((a,b) => a.t-b.t);
@@ -2145,7 +2193,7 @@ function agenda(s){
 /* Lo que viene: el próximo evento (o el que está ocurriendo) entre hoy y mañana */
 function nextUp(){
   const now = new Date(), t = today();
-  const all = [...agendaItems(t), ...agendaItems(addD(t,1))];
+  const all = [...agendaItems(t), ...agendaItems(addD(t,1))].filter(x => x.k!=="nodata");
   return all.find(x => (x.e||x.t) > now && x.t <= now) || all.find(x => x.t > now) || null;
 }
 const cdTxt = ms => { const m = Math.max(0, Math.round(ms/6e4)); if (m < 1) return "ahora"; if (m < 60) return `en ${m} min`; const h = Math.floor(m/60), r = m%60; return h < 24 ? `en ${h} h${r?` ${r} min`:""}` : `en ${Math.floor(h/24)} d`; };
@@ -2158,7 +2206,7 @@ const XI = {
 };
 const LV = {ok:["Óptima","var(--ok)"], mid:["Moderada","var(--mid)"], low:["Baja","var(--warn)"]};
 const KIND_S = {vuelo:"Vuelo",fuera:"Pernocta",blanco:"Día B",guardia:"HSB1",reunion:"MTC",libre:"Libre",tierra:"DH",sininfo:"Sin datos"};
-const kindS = i => i.type==="libre" && i.code ? i.code : KIND_S[i.type];
+const kindS = i => (i.type==="libre" || i.type==="reunion" || i.type==="guardia") && i.code ? i.code : KIND_S[i.type];
 const moreBtn = `<button type="button" class="iconb" data-nav="mas" aria-label="Perfil, ajustes y más">${FI.user}</button>`;
 const RR = 2*Math.PI*34;
 function ringHtml(r){
@@ -2173,6 +2221,7 @@ function readyCard(s){
   } else if (isTrain(p) && p.auto!=="out"){
     if (tw.none) recs.push(["warn", `No cabe una sesión de ${tw.D} min sin quitarle horas al sueño o al servicio. Haz una versión de 20-25 min o cambia a recuperación activa.`, true]);
     else if (r.lvl==="low") recs.push(["warn", `Recuperación baja. Si entrenas, hazlo a RPE 5-6 entre ${tt(tw.a)} y ${tt(tw.b)}, o cambia a recuperación activa.`, true]);
+    else if (info(s).type==="sininfo") recs.push(["warn", `Este día no tiene programación cargada: la hora de entreno (${tt(tw.a)}) no considera vuelos. Carga tu programación para que se ajuste.`]);
     else recs.push(["ok", `Entrena entre ${tt(tw.a)} y ${tt(tw.b)}: no choca con tu sueño ni con el servicio.`]);
     if (bl && !tw.none && r.lvl!=="low") recs.push(["mid", "Día blanco: si a las 21:00 de ayer no te asignaron nada, entrena normal. Si te activaron, cambia la sesión.", true]);
   } else if (p && p.key==="P") recs.push(["mid", "Hoy solo recuperación activa: pasos suaves y movilidad."]);
@@ -2245,7 +2294,7 @@ function vInicio(){
   const p = planned(t), n1 = night(t), tw = trainWin(t,p), it = info(t), nu = nextUp();
   const dt = duties.filter(d => d.e>at(t,"00:00") && d.s<at(addD(t,1),"00:00"));
   const kS = dt.length ? [`${tt(dt[0].s)}–${tt(dt.at(-1).e)}`, ymd(pickOf(dt[0]))===t ? `Te buscan ${tt(pickOf(dt[0]))}` : `Jornada ${hShort(dt[0].e-dt[0].s)} h`]
-    : actTxt(it) ? [actTxt(it), it.type==="guardia" ? "Turno en casa" : "Reunión con tu jefa"]
+    : actTxt(it) ? [actTxt(it), actLabel(it)]
     : [it.type==="fuera" ? "Pernocta" : kindS(it), it.type==="fuera" && it.place ? city(it.place) : "Sin servicio hoy"];
   const kT = isTrain(p) && p.auto!=="out" ? (tw.none ? ["Sin ventana", p.name] : [tt(tw.a), p.name]) : p && p.key==="P" ? ["Suave","Recuperación activa"] : p ? ["Descanso","Plan del bloque"] : ["–","Fuera del bloque"];
   const kD = n1.kind==="none" ? ["–","Sin ventana"] : [tt(n1.bed), `Levantarte ${tt(n1.wake)}`];
@@ -2420,7 +2469,7 @@ function vDia(s){
       <div class="route">${codes.map(c=>`<span><b>${c}</b><small>${esc(city(c))}</small></span>`).join(`<i>${FI.right}</i>`)}</div>
       <div class="opsg"><div><small>Presentación</small><b>${esc(startTxt(d))}</b></div><div><small>Término</small><b>${esc(endTxt(d))}</b></div><div><small>Jornada</small><b>${hShort(d.e-d.s)} h${d.est?"*":""}</b></div></div>
       <div class="opsr">${pv?`<div><small>Descanso previo</small><b class="${gc((d.s-pv.e)/36e5)}">${fmtGap((d.s-pv.e)/36e5)}</b></div>`:"<div></div>"}${nx?`<div><small>Descanso posterior</small><b class="${gc((nx.s-d.e)/36e5)}">${fmtGap((nx.s-d.e)/36e5)}</b></div>`:"<div></div>"}<div><small>Dormir</small><b>${restRec(s,d)}</b></div></div>
-      ${tzs.map(z=>`<p class="note">${COUNTRY[z]||z}: ${(tzOffMin(z,d.s)-tzOffMin("America/Santiago",d.s))/60>0?"+":""}${(tzOffMin(z,d.s)-tzOffMin("America/Santiago",d.s))/60} h respecto de Chile. Presentación y término van en hora local.</p>`).join("")}
+      ${tzs.map(z=>`<p class="note">${COUNTRY[z]||z}: ${(tzOffMin(z,d.s)-tzOffMin("America/Santiago",d.s))/60>0?"+":""}${(tzOffMin(z,d.s)-tzOffMin("America/Santiago",d.s))/60} h respecto de Chile. ${d.tz==="base" ? "Tu programación trae las horas en hora de Santiago." : "Presentación y término van en hora local."}</p>`).join("")}
       ${d.est?`<p class="note">* Término estimado.</p>`:""}
     </div>`;
   } else {
