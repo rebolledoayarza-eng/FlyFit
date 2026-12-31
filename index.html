@@ -1862,14 +1862,14 @@ const FI = {
   ld: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 19h19v2h-19zM9.68 13.27l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43z"/></svg>`
 };
 /* Avión despegando = sale a pernocte; aterrizando = vuelve de pernocte; ambos = va y vuelve el mismo día */
-function flightIcons(i){
-  if (i.type!=="vuelo") return "";
-  const o = i.duty.legs[0].slice(0,3), de = lastDest(i.duty);
+/* Íconos del día k: despega si sales (o si el servicio aterriza otro día); aterriza el día en que llegas a Santiago */
+function flightIcons(k){
   const to = `<i class="fl" title="Despegue">${FI.to}</i>`, ld = `<i class="fl" title="Aterrizaje">${FI.ld}</i>`;
-  if (o==="SCL" && de!=="SCL") return to;
-  if (o!=="SCL" && de==="SCL") return ld;
-  if (o==="SCL" && de==="SCL") return to+ld;
-  return to;
+  let T = false, L = false;
+  duties.forEach(d => { const st = ymd(d.s), lk = ymd(landOf(d)), o = d.legs[0].slice(0,3), back = lastDest(d)==="SCL";
+    if (st===k){ const same = back && lk===k; if (o==="SCL" || !same) T = true; if (same) L = true; }
+    else if (back && lk===k) L = true; });
+  return (T ? to : "") + (L ? ld : "");
 }
 function flightKind(i){
   if (i.type!=="vuelo") return "";
@@ -2378,7 +2378,7 @@ function vCal(){
       const i = info(k), p = planned(k), r = getDay(k), out = k.slice(0,7)!==curM;
       const trn = isTrain(p) && p.auto!=="out", ok = r.st==="hecha"||r.st==="parcial";
       const lbl = `${fDay.format(noon(k))}: ${KIND[i.type]}${i.type==="vuelo"?`, ${flightKind(i)}`:""}${p?`, ${p.name}`:""}${ok?", hecha":""}`;
-      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="ics">${flightIcons(i)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
+      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="ics">${flightIcons(k)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
     }
     body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b><small>${st.fl ? `${st.fl} días de vuelo` : "Sin vuelos cargados"}</small></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
       ${statRow([[`${Math.round(st.dh)} h`,"de servicio"],[st.away,"noches fuera"],[st.free,"días libres"],[`${st.done}/${st.trn}`,"sesiones"]])}
