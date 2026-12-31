@@ -924,6 +924,12 @@ details.ss > div p{margin:0 0 8px}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px}
 .mchips span{font-size:.76rem;color:var(--muted);background:var(--card2);padding:4px 9px;border-radius:8px}
 .mchips b{color:var(--ink);font-weight:700}
+
+/* Íconos de vuelo en el mes: despega (sale), aterriza (vuelve), ambos (va y vuelve el mismo día) */
+.mcard .mday .ics{height:15px;gap:0;margin-top:1px}
+.mcard .mday .ics i{width:14px;height:14px}
+.mcard .mday .ics svg{width:14px;height:14px}
+.mcard .mday{min-height:72px}
 </style>
 </head>
 <body data-v="inicio">
@@ -1040,7 +1046,7 @@ const BUILTIN = [
   {date:"2026-12-14",type:"fuera",place:"PMC",back:"2026-12-15"},
   {date:"2026-12-15",type:"vuelo",r:"16:41",d:"01:32",legs:["PMC-SCL","SCL-ANF","ANF-SCL"],tz:"base"},
   {date:"2026-12-16",type:"libre",note:"Llegas de un servicio nocturno; sin otra asignación."},
-  {date:"2026-12-17",type:"libre",code:"LA",note:"Código LA: revísalo en tu programación."},
+  {date:"2026-12-17",type:"libre",code:"LA",note:"Libre adicional (LA): día libre extra que solicitaste."},
   {date:"2026-12-18",type:"libre"},
   {date:"2026-12-19",type:"libre"},
   {date:"2026-12-20",type:"vuelo",r:"18:25",d:"01:07",legs:["SCL-UIO"],tz:"base"},
@@ -1471,7 +1477,7 @@ function status(now){
   if (td.type==="blanco") return {k:"blanco", label:"Día B", where:"En Santiago. Revisa si te asignaron actividad."};
   if (td.type==="guardia") return {k:"guardia", label:"Turno en casa", where:`${td.code||"HSB"} de ${td.hs} a ${td.he}. Ten el bolso listo.`};
   if (td.type==="reunion") return {k:"reunion", label:"Reunión con tu jefa", where:`De ${td.hs} a ${td.he}.`};
-  if (td.type==="libre") return {k:"libre", label:td.code==="DR"?"Día requerido (DR)":"Día libre", where:"En Santiago, sin vuelos hoy."};
+  if (td.type==="libre") return {k:"libre", label:td.code==="DR"?"Día requerido (DR)":td.code==="LA"?"Libre adicional (LA)":"Día libre", where:"En Santiago, sin vuelos hoy."};
   if (td.type==="tierra") return {k:"tierra", label:"DH", where:"Feriado devuelto, sin vuelos hoy."};
   if (td.type==="fuera") return {k:"fuera", label:"Fuera de casa", where:td.place?`En ${city(td.place)}.`:"Pernoctas fuera de Santiago."};
   if (td.type==="vuelo"){
@@ -1650,6 +1656,7 @@ function rosterFromItems(items){
     else {
       if (["DO","DL","VAC","LIB","FER"].includes(code)) e = {date, type:"libre"};
       else if (code==="DR") e = {date, type:"libre", code:"DR"};
+      else if (code==="LA") e = {date, type:"libre", code:"LA"};
       else if (code==="B") e = {date, type:"blanco"};
       else if (code==="DH") e = {date, type:"tierra"};
       else if (/^HSB/.test(code) && st && en) e = {date, type:"guardia", code, hs:st[1], he:en[1]};
@@ -1705,6 +1712,7 @@ function rosterListFromPages(pages){
       if (code==="B") out.push({date, type:"blanco"});
       else if (["DO","DL","VAC","LIB"].includes(code)) out.push({date, type:"libre"});
       else if (code==="DR") out.push({date, type:"libre", code:"DR"});
+      else if (code==="LA") out.push({date, type:"libre", code:"LA"});
       else if (code==="DH") out.push({date, type:"tierra"});
       else if (/^HSB/.test(code) && en) out.push({date, type:"guardia", code, hs:st, he:en});
       else if (/^ASB/.test(code) && en) out.push({date, type:"reunion", code, hs:st, he:en, note:"Reserva en el aeropuerto: llevas uniforme y bolso listos."});
@@ -1770,7 +1778,7 @@ function normalize(arr, month){
     }
     if (x.type==="fuera" && /^[A-Z]{3}$/.test(x.place||"")) e.place = x.place;
     if (x.type==="guardia" || x.type==="reunion"){ if (!/^\d{2}:\d{2}$/.test(x.hs||"") || !/^\d{2}:\d{2}$/.test(x.he||"")) continue; e.hs = x.hs; e.he = x.he; if (x.code) e.code = String(x.code).slice(0,6); }
-    if (x.type==="libre" && x.code){ e.code = String(x.code).slice(0,4); if (e.code==="DR" && !x.note) e.note = "Día requerido (DR): libre que solicitaste."; }
+    if (x.type==="libre" && x.code){ e.code = String(x.code).slice(0,4); if (e.code==="DR" && !x.note) e.note = "Día requerido (DR): libre que solicitaste."; if (e.code==="LA" && (!x.note || /revísalo/.test(x.note))) e.note = "Libre adicional (LA): día libre extra que solicitaste."; }
     if (x.type==="blanco" && !x.note) e.note = "Te pueden asignar actividad hasta las 21:00 del día anterior.";
     if (x.note) e.note = String(x.note).slice(0,200);
     out.push(e);
@@ -1790,7 +1798,7 @@ Devuelve SOLO un arreglo JSON, sin texto adicional, con un objeto por cada día 
 Reglas:
 - vuelo: día con tramos de vuelo. r = hora de presentación, d = hora de término de la jornada (hora local), dNext = true si termina después de medianoche. legs = tramos en orden con códigos IATA de 3 letras.
 - blanco: código B (le pueden asignar actividad hasta las 21:00 del día anterior).
-- libre: DO, día libre o vacaciones. DR (día requerido) también es libre con "code":"DR".
+- libre: DO, día libre o vacaciones. DR (día requerido) también es libre con "code":"DR"; LA (libre adicional) es libre con "code":"LA".
 - guardia: HSB (turno en casa); hs y he = inicio y término.
 - reunion: MTC (reunión con jefatura); hs y he = inicio y término.
 - tierra: DH (feriado trabajado que se devuelve como día libre).
@@ -1854,14 +1862,14 @@ const FI = {
   ld: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 19h19v2h-19zM9.68 13.27l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43z"/></svg>`
 };
 /* Avión despegando = sale a pernocte; aterrizando = vuelve de pernocte; ambos = va y vuelve el mismo día */
-function flightIcons(i){
-  if (i.type!=="vuelo") return "";
-  const o = i.duty.legs[0].slice(0,3), de = lastDest(i.duty);
+/* Íconos del día k: despega si sales (o si el servicio aterriza otro día); aterriza el día en que llegas a Santiago */
+function flightIcons(k){
   const to = `<i class="fl" title="Despegue">${FI.to}</i>`, ld = `<i class="fl" title="Aterrizaje">${FI.ld}</i>`;
-  if (o==="SCL" && de!=="SCL") return to;
-  if (o!=="SCL" && de==="SCL") return ld;
-  if (o==="SCL" && de==="SCL") return to+ld;
-  return to;
+  let T = false, L = false;
+  duties.forEach(d => { const st = ymd(d.s), lk = ymd(landOf(d)), o = d.legs[0].slice(0,3), back = lastDest(d)==="SCL";
+    if (st===k){ const same = back && lk===k; if (o==="SCL" || !same) T = true; if (same) L = true; }
+    else if (back && lk===k) L = true; });
+  return (T ? to : "") + (L ? ld : "");
 }
 function flightKind(i){
   if (i.type!=="vuelo") return "";
@@ -2264,7 +2272,7 @@ function dayRow(s){
   const i = info(s), p = planned(s), rec = getDay(s), t = today(), n1 = night(s), tw = trainWin(s,p);
   let main, sub = "";
   if (i.type==="vuelo"){ const d = i.duty; main = chain(d); sub = `${timeTxt(d)} · jornada ${hDur(d.e-d.s)}${lastDest(d)!=="SCL"?` · pernocta en ${city(lastDest(d))}`:""}`; }
-  else main = {fuera: i.place?`En ${city(i.place)}`:"Fuera de base", blanco:"Día blanco", guardia:`Turno en casa · ${i.hs}–${i.he}`, reunion:`Reunión con tu jefa · ${i.hs}–${i.he}`, libre: i.code==="DR" ? "Día requerido (DR)" : "Sin vuelos", tierra:"Feriado devuelto", sininfo:"Sin programación cargada"}[i.type];
+  else main = {fuera: i.place?`En ${city(i.place)}`:"Fuera de base", blanco:"Día blanco", guardia:`Turno en casa · ${i.hs}–${i.he}`, reunion:`Reunión con tu jefa · ${i.hs}–${i.he}`, libre: i.code==="DR" ? "Día requerido (DR)" : i.code==="LA" ? "Libre adicional (LA)" : "Sin vuelos", tierra:"Feriado devuelto", sininfo:"Sin programación cargada"}[i.type];
   let ses = "";
   if (isTrain(p) && p.auto!=="out"){
     const done = rec.st==="hecha" || rec.st==="parcial";
@@ -2370,12 +2378,12 @@ function vCal(){
       const i = info(k), p = planned(k), r = getDay(k), out = k.slice(0,7)!==curM;
       const trn = isTrain(p) && p.auto!=="out", ok = r.st==="hecha"||r.st==="parcial";
       const lbl = `${fDay.format(noon(k))}: ${KIND[i.type]}${i.type==="vuelo"?`, ${flightKind(i)}`:""}${p?`, ${p.name}`:""}${ok?", hecha":""}`;
-      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
+      g += `<button type="button" class="mday${out?" out":""}${k===t?" today":""}${k===sel&&!out?" sel":""}" style="--t:${TONE[i.type]}" ${out?`data-nav="dia" data-s="${k}"`:`data-act="csel" data-v="${k}"`} aria-label="${esc(lbl)}" aria-pressed="${k===sel&&!out}"><span class="n">${dnum(k)}</span><span class="ics">${flightIcons(k)}</span><span class="c">${i.type==="sininfo" || (i.type==="libre" && !i.code) ? "" : esc(codeOf(i)||"")}</span><span class="tb"></span>${trn?`<i class="mk${ok?" ok":""}"></i>`:""}</button>`;
     }
     body = `<div class="wnav"><button type="button" class="iconb" data-act="mon" data-v="-1" aria-label="Mes anterior"${curM<=minM?" disabled":""}>${FI.left}</button><div><b>${monthLabel(curM)}</b><small>${st.fl ? `${st.fl} días de vuelo` : "Sin vuelos cargados"}</small></div><button type="button" class="iconb" data-act="mon" data-v="1" aria-label="Mes siguiente"${curM>=maxM()?" disabled":""}>${FI.right}</button></div>
       ${statRow([[`${Math.round(st.dh)} h`,"de servicio"],[st.away,"noches fuera"],[st.free,"días libres"],[`${st.done}/${st.trn}`,"sesiones"]])}
       <div class="card mcard"><div class="mgrid">${g}</div>
-        <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Pernocta</span><span style="--t:var(--res)"><i></i>B o HSB</span><span style="--t:var(--off)"><i></i>Libre</span><span><i class="dotx"></i>Entreno</span></div></div>
+        <div class="mlegend"><span style="--t:var(--fly)"><i></i>Vuelo</span><span style="--t:var(--away)"><i></i>Pernocta</span><span style="--t:var(--res)"><i></i>B o HSB</span><span style="--t:var(--off)"><i></i>Libre</span><span><i class="dotx"></i>Entreno</span></div><div class="mlegend ic2"><span><b class="fl">${FI.to}</b>Sale</span><span><b class="fl">${FI.ld}</b>Vuelve</span><span><b class="fl">${FI.to}${FI.ld}</b>Va y vuelve el mismo día</span></div></div>
       ${dayPlanCard(sel, true, cap(fDay.format(noon(sel))))}`;
   }
   return `${bar("Agenda", moreBtn, true)}
@@ -2477,7 +2485,7 @@ function vDia(s){
       : i.type==="blanco" ? `Hasta las 21:00 del día anterior te pueden asignar actividad. Si no te activan, entrenas normal.`
       : i.type==="guardia" ? `Turno en casa (${i.code||"HSB"}) de ${i.hs} a ${i.he}. Pueden llamarte a volar en ese horario; el gimnasio queda ${i.hs >= "10:00" ? "para la mañana, antes del turno" : "para después del turno"}.`
       : i.type==="reunion" ? `Reunión con tu jefa de ${i.hs} a ${i.he}.`
-      : i.type==="libre" ? (i.code==="DR" ? "DR: día requerido, libre que solicitaste." : `Sin vuelos. Día libre en Santiago.${i.note?` ${esc(i.note)}`:""}`)
+      : i.type==="libre" ? (i.code==="DR" ? "DR: día requerido, libre que solicitaste." : i.code==="LA" ? "LA: libre adicional, día libre extra que solicitaste." : `Sin vuelos. Día libre en Santiago.${i.note?` ${esc(i.note)}`:""}`)
       : i.type==="tierra" ? "Feriado devuelto, sin vuelos." : "Este día no está en la programación cargada.";
     top = `<div class="kcard" style="--t:${TONE[i.type]}"><b>${KIND[i.type]}</b><p>${txt}</p></div>`;
   }
